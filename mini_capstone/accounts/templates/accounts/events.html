@@ -19,6 +19,8 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
+            <button class="sidebar-close" id="sidebarClose">&times;</button>
+
             <div class="logo">
                 <div class="logo-icon">✦</div>
                 <h2>Event Management</h2>
@@ -66,33 +68,7 @@
 
         </aside>
 
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
-                </div>
-                <div class="avatar">A</div>
-            </div>
-
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
         </header>
         
         <!-- MAIN CONTENT -->
@@ -100,6 +76,9 @@
 
             <!-- TOPBAR -->
             <header class="topbar">
+                <button class="menu-toggle" id="sidebarToggle">
+    ☰
+</button>
                 <div>
                     <h2>Events</h2>
                     <p>Welcome, {{ request.user.username }}! Manage your school events here.</p>
@@ -260,6 +239,28 @@
                                 </td>
                             </tr>
                             {% endfor %}
+
+                            <script>
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('active');
+    });
+
+    sidebarClose.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+    });
+
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+    });
+</script>
 
                         </tbody>
 

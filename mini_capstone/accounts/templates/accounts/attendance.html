@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -77,51 +76,25 @@
 
     </aside>
 
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
-                </div>
-                <div class="avatar">A</div>
-            </div>
-
-        </header>
-
+    
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <!-- TOPBAR -->
         <header class="topbar">
 
-            <button type="button" id="sidebar-toggle"
+            <button type="button"
+                    class="menu-toggle"
+                    id="sidebar-toggle"
                     onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
+                    aria-label="Open menu"
                     aria-expanded="false">
-                &#9776;
+                ☰
             </button>
 
-            <div class="page-heading">
-                <h2>Attendance Management</h2>
-                <p>Monitor and manage student attendance records.</p>
+            <div>
+                <h2>Attendance</h2>
+                <p>Welcome, {{ request.user.username }}! Monitor student attendance here.</p>
             </div>
 
             <div class="admin-profile">
@@ -130,11 +103,12 @@
                     <small>Administrator</small>
                 </div>
 
-                <div class="avatar">A</div>
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
             </div>
 
         </header>
-
 
         <!-- SUMMARY CARDS -->
         <section class="attendance-stats">
@@ -172,6 +146,12 @@
             </div>
 
         </section>
+
+        <!-- KEEP YOUR EXISTING ATTENDANCE RECORDS SECTION HERE -->
+
+    </main>
+</div>
+
 
 
         <!-- ATTENDANCE RECORDS -->
@@ -319,9 +299,9 @@
 
 
 <!-- SIDEBAR SCRIPT -->
+ 
 <script>
 function toggleSidebar() {
-
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebar-overlay');
     const toggleButton = document.getElementById('sidebar-toggle');
@@ -332,13 +312,16 @@ function toggleSidebar() {
     const isOpen = sidebar.classList.contains('open');
 
     toggleButton.setAttribute('aria-expanded', isOpen);
+    toggleButton.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+    );
+
     document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
 document.addEventListener('keydown', function(event) {
-
     if (event.key === 'Escape') {
-
         const sidebar = document.getElementById('sidebar');
 
         if (sidebar.classList.contains('open')) {

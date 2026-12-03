@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -76,42 +75,32 @@
 
         <header class="topbar">
 
-            <button type="button" id="sidebar-toggle"
-                    class="sidebar-toggle" onclick="toggleSidebar()">
-                ☰
-            </button>
+    <button type="button"
+            id="sidebar-toggle"
+            class="menu-toggle"
+            onclick="toggleSidebar()"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
 
-            <h2>Manage Sections</h2>
+    <div class="page-heading">
+        <h2>Settings</h2>
+        <p>Manage student registration approvals.</p>
+    </div>
 
-        </header>
+    <div class="admin-profile">
+        <div>
+            <strong>{{ request.user.username }}</strong>
+            <small>Administrator</small>
+        </div>
 
-        <section class="content">
+        <div class="avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+    </div>
 
-            <!-- BACK BUTTON -->
-            <a href="{% url 'departments' %}" class="cancel-btn">
-                ← Back to Departments
-            </a>
-
-            <!-- DEPARTMENT INFORMATION -->
-            <div class="page-heading" style="margin-top: 25px;">
-                <div>
-                    <h1>{{ department.name }}</h1>
-                    <p>Manage the sections under this department.</p>
-                </div>
-            </div>
-            
-    <main class="main-content">
-
-        <header class="topbar">
-            <div class="topbar-left">
-                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-                <h2>Settings</h2>
-            </div>
-
-            <div class="admin-profile">
-                <span>Administrator</span>
-            </div>
-        </header>
+</header>
 
         <section class="settings-content">
 
@@ -209,9 +198,36 @@
 
 <script>
 function toggleSidebar() {
-    document.getElementById("sidebar").classList.toggle("active");
-    document.getElementById("sidebar-overlay").classList.toggle("active");
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const toggleButton = document.getElementById('sidebar-toggle');
+
+    const isOpen = sidebar.classList.toggle('open');
+
+    overlay.classList.toggle('active', isOpen);
+
+    toggleButton.setAttribute('aria-expanded', isOpen);
+
+    toggleButton.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+    );
+
+    document.body.style.overflow = isOpen ? 'hidden' : '';
 }
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+
+        const sidebar = document.getElementById('sidebar');
+
+        if (sidebar.classList.contains('open')) {
+            toggleSidebar();
+        }
+    }
+});
 </script>
 
 </body>
