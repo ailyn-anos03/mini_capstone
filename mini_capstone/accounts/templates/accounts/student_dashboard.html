@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Dashboard</title>
+    <title>Student Dashboard | Event Connect</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/student_dashboard.css' %}">
 </head>
@@ -21,8 +21,8 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
-        <!-- CLOSE BUTTON -->
-        <button type="button" class="sidebar-close"
+        <button type="button"
+                class="sidebar-close"
                 onclick="toggleSidebar()"
                 aria-label="Close menu">
             &times;
@@ -35,8 +35,8 @@
 
         <nav>
             <a href="{% url 'student_dashboard' %}" class="active">Dashboard</a>
-            <a href="{% url 'events' %}">Events</a>
-            <a href="{% url 'announcements' %}">Announcements</a>
+            <a href="{% url 'student_events' %}">Events</a>
+            <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}">My Attendance</a>
             <a href="#">My Profile</a>
         </nav>
@@ -55,7 +55,6 @@
         <!-- HEADER -->
         <header class="topbar">
 
-            <!-- HAMBURGER BUTTON -->
             <button type="button"
                     id="sidebar-toggle"
                     onclick="toggleSidebar()"
@@ -66,7 +65,10 @@
 
             <div class="dashboard-heading">
                 <h2>Dashboard</h2>
-                <p>Welcome back, {{ request.user.first_name|default:request.user.username }}!</p>
+                <p>
+                    Welcome back,
+                    {{ request.user.first_name|default:request.user.username }}!
+                </p>
             </div>
 
             <div class="student-info">
@@ -85,7 +87,7 @@
             <div class="stat-card">
                 <div class="stat-icon blue">▦</div>
                 <div>
-                    <h3>{{ total_events }}</h3>
+                    <h3>{{ total_events|default:0 }}</h3>
                     <p>Total Events</p>
                 </div>
             </div>
@@ -93,7 +95,7 @@
             <div class="stat-card">
                 <div class="stat-icon orange">◷</div>
                 <div>
-                    <h3>{{ upcoming_count }}</h3>
+                    <h3>{{ upcoming_count|default:0 }}</h3>
                     <p>Upcoming Events</p>
                 </div>
             </div>
@@ -101,7 +103,7 @@
             <div class="stat-card">
                 <div class="stat-icon green">✓</div>
                 <div>
-                    <h3>{{ ongoing_count }}</h3>
+                    <h3>{{ ongoing_count|default:0 }}</h3>
                     <p>Ongoing Events</p>
                 </div>
             </div>
@@ -119,13 +121,14 @@
                 </div>
 
                 <a href="{% url 'events' %}" class="view-all">
-                    View Events
+                    View All Events
                 </a>
             </div>
 
             <div class="event-list">
 
                 {% for event in upcoming_events %}
+
                     <div class="event-card">
 
                         <div class="event-date">
@@ -134,15 +137,21 @@
                         </div>
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
 
                             <p>
+                                <strong>Time:</strong>
                                 {{ event.start_time|time:"h:i A" }}
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
 
-                            <p>{{ event.venue }}</p>
+                            <p>
+                                <strong>Venue:</strong>
+                                {{ event.venue }}
+                            </p>
+
                         </div>
 
                         <span class="status upcoming">
@@ -152,13 +161,19 @@
                     </div>
 
                 {% empty %}
+
                     <div class="empty-state">
                         <h3>No Upcoming Events</h3>
-                        <p>There are currently no scheduled events.</p>
+                        <p>
+                            There are currently no upcoming events.
+                            Please check again later.
+                        </p>
                     </div>
+
                 {% endfor %}
 
             </div>
+
         </section>
 
 
@@ -170,11 +185,13 @@
                     <h2>Ongoing Events</h2>
                     <p>Events currently taking place.</p>
                 </div>
+
             </div>
 
             <div class="event-list">
 
                 {% for event in ongoing_events %}
+
                     <div class="event-card">
 
                         <div class="event-date ongoing-date">
@@ -183,13 +200,21 @@
                         </div>
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
-                            <p>{{ event.venue }}</p>
+
                             <p>
+                                <strong>Time:</strong>
                                 {{ event.start_time|time:"h:i A" }}
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
+
+                            <p>
+                                <strong>Venue:</strong>
+                                {{ event.venue }}
+                            </p>
+
                         </div>
 
                         <span class="status active">
@@ -199,13 +224,35 @@
                     </div>
 
                 {% empty %}
+
                     <div class="empty-state">
                         <h3>No Ongoing Events</h3>
-                        <p>No events are currently taking place.</p>
+                        <p>
+                            There are currently no ongoing events.
+                        </p>
                     </div>
+
                 {% endfor %}
 
             </div>
+
+        </section>
+
+
+        <!-- VIEW ALL EVENTS -->
+        <section class="content-section dashboard-footer">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Discover More Events</h2>
+                    <p>Explore all campus activities and upcoming events.</p>
+                </div>
+
+                <a href="{% url 'events' %}" class="view-all">
+                    Browse Events
+                </a>
+            </div>
+
         </section>
 
     </main>
