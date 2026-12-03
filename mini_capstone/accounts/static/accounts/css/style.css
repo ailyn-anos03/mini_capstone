@@ -159,3 +159,222 @@ button:hover {
 .welcome-section h2 span {
     color: #d552a3;
 }
+
+
+
+
+
+/* ================================
+   EVENTSYS REGISTRATION PAGE
+================================ */
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #e8f0ff, #f5eaff);
+    font-family: 'Poppins', Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* LEFT FORM PANEL */
+
+.form-panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 800;
+    color: #5145cd;
+    margin-bottom: 25px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 430px;
+}
+
+.form-content h1 {
+    font-size: 32px;
+    color: #25233a;
+    margin-bottom: 10px;
+}
+
+.form-content p {
+    color: #77758a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.input-group {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+    color: #38364b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dedced;
+    border-radius: 10px;
+    background: #fafaff;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #7467e8;
+    box-shadow: 0 0 0 3px rgba(116, 103, 232, 0.12);
+    background: white;
+}
+
+/* PASSWORD HELP TEXT */
+
+.helptext {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 6px;
+}
+
+/* REGISTER BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6658df, #8974ed);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 88, 223, 0.3);
+}
+
+/* LOGIN LINK */
+
+.form-content a {
+    color: #6658df;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-content a:hover {
+    text-decoration: underline;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+
+.errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    padding-left: 18px;
+    margin-top: 5px;
+}
+
+.messages,
+.message {
+    color: #287a4b;
+    background: #e5f7ed;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* RIGHT VISUAL PANEL */
+
+.visual-panel {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #6558df, #a18af5);
+}
+
+.register-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.register-visual h2 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.register-visual p {
+    max-width: 420px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 850px) {
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .form-panel {
+        width: 100%;
+        padding: 35px 20px;
+        box-sizing: border-box;
+    }
+
+    .visual-panel {
+        display: none;
+    }
+
+    .form-content {
+        max-width: 500px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .form-panel {
+        padding: 25px 18px;
+    }
+
+    .form-content h1 {
+        font-size: 26px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+}

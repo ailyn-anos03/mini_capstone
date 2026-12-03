@@ -74,20 +74,49 @@
                         </div>
 
                         <div class="event-actions">
+
                             <span class="status">{{ event.status }}</span>
 
                             {% if event.status == 'Ongoing' %}
-                                <button
-                                    type="button"
-                                    class="check-in-btn"
-                                    data-event-id="{{ event.id }}">
-                                    Check In
-                                </button>
+
+                                {% if event.student_attendance and event.student_attendance.check_in_time %}
+
+                                    {% if event.student_attendance.check_out_time %}
+
+                                        <button type="button" disabled>
+                                            Already Checked Out
+                                        </button>
+
+                                    {% else %}
+
+                                        <button
+                                            type="button"
+                                            class="attendance-btn check-out-btn"
+                                            data-event-id="{{ event.id }}">
+                                            Check Out
+                                        </button>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <button
+                                        type="button"
+                                        class="attendance-btn check-in-btn"
+                                        data-event-id="{{ event.id }}">
+                                        Check In
+                                    </button>
+
+                                {% endif %}
+
                             {% else %}
+
                                 <button type="button" disabled>
                                     Not Yet Available
                                 </button>
+
                             {% endif %}
+
                         </div>
                     </div>
                 {% empty %}
@@ -155,24 +184,33 @@
 
 
 <script>
-document.querySelectorAll('.check-in-btn').forEach(button => {
+
+document.querySelectorAll('.attendance-btn').forEach(button => {
 
     button.addEventListener('click', function () {
 
         const eventId = this.dataset.eventId;
-        const checkInButton = this;
+        const isCheckOut = this.classList.contains('check-out-btn');
+
+        const action = isCheckOut ? 'Check Out' : 'Check In';
+
+        const endpoint = isCheckOut
+            ? "{% url 'student_check_out' %}"
+            : "{% url 'student_check_in' %}";
+
+        const currentButton = this;
 
         if (!navigator.geolocation) {
             alert("Your browser does not support GPS location.");
             return;
         }
 
-        if (!confirm("Allow Event Connect to access your current location for attendance?")) {
+        if (!confirm(`Allow Event Connect to access your location for ${action}?`)) {
             return;
         }
 
-        checkInButton.disabled = true;
-        checkInButton.textContent = "Checking location...";
+        currentButton.disabled = true;
+        currentButton.textContent = "Getting location...";
 
         navigator.geolocation.getCurrentPosition(
 
@@ -184,7 +222,7 @@ document.querySelectorAll('.check-in-btn').forEach(button => {
                 formData.append('latitude', position.coords.latitude);
                 formData.append('longitude', position.coords.longitude);
 
-                fetch("{% url 'student_check_in' %}", {
+                fetch(endpoint, {
                     method: "POST",
                     headers: {
                         "X-CSRFToken": "{{ csrf_token }}"
@@ -201,8 +239,8 @@ document.querySelectorAll('.check-in-btn').forEach(button => {
                     if (data.success) {
                         location.reload();
                     } else {
-                        checkInButton.disabled = false;
-                        checkInButton.textContent = "Check In";
+                        currentButton.disabled = false;
+                        currentButton.textContent = action;
                     }
 
                 })
@@ -213,8 +251,8 @@ document.querySelectorAll('.check-in-btn').forEach(button => {
 
                     alert("Something went wrong. Please try again.");
 
-                    checkInButton.disabled = false;
-                    checkInButton.textContent = "Check In";
+                    currentButton.disabled = false;
+                    currentButton.textContent = action;
 
                 });
 
@@ -222,10 +260,12 @@ document.querySelectorAll('.check-in-btn').forEach(button => {
 
             function (error) {
 
-                alert("Unable to detect your location. Please allow location access and try again.");
+                alert(
+                    "Unable to detect your location. Please allow GPS access and try again."
+                );
 
-                checkInButton.disabled = false;
-                checkInButton.textContent = "Check In";
+                currentButton.disabled = false;
+                currentButton.textContent = action;
 
             },
 
@@ -240,6 +280,7 @@ document.querySelectorAll('.check-in-btn').forEach(button => {
     });
 
 });
+
 </script>
 
 

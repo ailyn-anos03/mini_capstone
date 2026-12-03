@@ -3,7 +3,7 @@ from django.db import models
 from django.http import JsonResponse
 from math import radians, sin, cos, sqrt, atan2
 from .models import Event, Announcement, Attendance, Department, Section, StudentProfile 
-from .forms import EventForm, AnnouncementForm, DepartmentForm, SectionForm
+from .forms import EventForm, AnnouncementForm, DepartmentForm, SectionForm, StudentRegistrationForm
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -17,11 +17,20 @@ from django.db.models import ProtectedError
 from django.views.decorators.http import require_POST
 
 
+
 def login_view(request):
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('admin_dashboard')
-        return redirect('student_dashboard')
+
+        try:
+            profile = request.user.student_profile
+            if profile.approval_status == 'Approved':
+                return redirect('student_dashboard')
+        except StudentProfile.DoesNotExist:
+            pass
+
+        logout(request)
 
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -34,16 +43,51 @@ def login_view(request):
         )
 
         if user is not None:
-            login(request, user)
 
+            # Admin accounts do not need student approval
             if user.is_staff:
+                login(request, user)
                 return redirect('admin_dashboard')
-            else:
+
+            # Check the student's registration
+            try:
+                profile = StudentProfile.objects.get(student=user)
+
+            except StudentProfile.DoesNotExist:
+                messages.error(
+                    request,
+                    'Your student registration was not found.'
+                )
+                return render(request, 'accounts/login.html')
+
+            # Block pending students
+            if profile.approval_status == 'Pending':
+                messages.warning(
+                    request,
+                    'Your registration is still pending admin approval.'
+                )
+                return render(request, 'accounts/login.html')
+
+            # Block rejected students
+            if profile.approval_status == 'Rejected':
+                messages.error(
+                    request,
+                    'Your registration was rejected. Please contact the administrator.'
+                )
+                return render(request, 'accounts/login.html')
+
+            # Allow approved students
+            if profile.approval_status == 'Approved':
+                login(request, user)
                 return redirect('student_dashboard')
 
-        messages.error(request, 'Invalid username or password.')
+        messages.error(
+            request,
+            'Invalid username or password.'
+        )
 
     return render(request, 'accounts/login.html')
+
 
 
 def admin_dashboard(request):
@@ -115,6 +159,12 @@ def student_attendance_view(request):
         event_date__gte=today
     ).order_by('event_date', 'start_time')
 
+    for event in available_events:
+        event.student_attendance = Attendance.objects.filter(
+        student=request.user,
+        event=event
+    ).first()
+
     # Attendance records of the logged-in student
     attendance_records = Attendance.objects.filter(
         student=request.user
@@ -132,8 +182,44 @@ def student_attendance_view(request):
     )
 
 
+
+def get_validated_event_location(event, student_lat, student_lon):
+    """
+    Calculate the distance between the student's GPS location
+    and the registered event location.
+    """
+
+    if event.latitude is None or event.longitude is None:
+        return None
+
+    event_lat = radians(float(event.latitude))
+    event_lon = radians(float(event.longitude))
+
+    student_lat_rad = radians(student_lat)
+    student_lon_rad = radians(student_lon)
+
+    lat_difference = student_lat_rad - event_lat
+    lon_difference = student_lon_rad - event_lon
+
+    a = (
+        sin(lat_difference / 2) ** 2
+        + cos(event_lat) * cos(student_lat_rad)
+        * sin(lon_difference / 2) ** 2
+    )
+
+    c = 2 * atan2(sqrt(a), sqrt(1 - a))
+
+    distance = 6371000 * c
+
+    if distance > event.attendance_radius:
+        return None
+
+    return distance
+
+
 @login_required
 def student_check_in_view(request):
+
     if request.user.is_staff:
         return JsonResponse({
             'success': False,
@@ -162,7 +248,10 @@ def student_check_in_view(request):
         student_lat = float(student_lat)
         student_lon = float(student_lon)
 
-        if not (-90 <= student_lat <= 90 and -180 <= student_lon <= 180):
+        if not (
+            -90 <= student_lat <= 90
+            and -180 <= student_lon <= 180
+        ):
             raise ValueError
 
     except (ValueError, TypeError):
@@ -181,48 +270,31 @@ def student_check_in_view(request):
             'message': 'This event is not currently available for check-in.'
         }, status=400)
 
-    if event.latitude is None or event.longitude is None:
-        return JsonResponse({
-            'success': False,
-            'message': 'This event has no registered location.'
-        }, status=400)
-
-    # Calculate distance between student and event
-    event_lat = radians(float(event.latitude))
-    event_lon = radians(float(event.longitude))
-    student_lat_rad = radians(student_lat)
-    student_lon_rad = radians(student_lon)
-
-    lat_difference = student_lat_rad - event_lat
-    lon_difference = student_lon_rad - event_lon
-
-    a = (
-        sin(lat_difference / 2) ** 2
-        + cos(event_lat) * cos(student_lat_rad)
-        * sin(lon_difference / 2) ** 2
+    distance = get_validated_event_location(
+        event,
+        student_lat,
+        student_lon
     )
 
-    c = 2 * atan2(sqrt(a), sqrt(1 - a))
-
-    distance = 6371000 * c  # Distance in meters
-
-    if distance > event.attendance_radius:
+    if distance is None:
         return JsonResponse({
             'success': False,
-            'message': 'You are outside the allowed attendance area.'
+            'message': 'You are outside the allowed attendance area or the event has no registered location.'
         }, status=400)
 
-    # Save attendance
     attendance, created = Attendance.objects.get_or_create(
         student=request.user,
         event=event,
         defaults={
             'status': 'Present',
-            'check_in_time': timezone.now()
+            'check_in_time': timezone.now(),
+            'check_in_latitude': student_lat,
+            'check_in_longitude': student_lon,
         }
     )
 
     if not created:
+
         if attendance.check_in_time is not None:
             return JsonResponse({
                 'success': False,
@@ -231,13 +303,119 @@ def student_check_in_view(request):
 
         attendance.status = 'Present'
         attendance.check_in_time = timezone.now()
+        attendance.check_in_latitude = student_lat
+        attendance.check_in_longitude = student_lon
+
         attendance.save()
 
     return JsonResponse({
         'success': True,
-        'message': 'Attendance successfully recorded!',
+        'message': 'Check-in successful! Your attendance has been recorded.',
         'distance': round(distance, 2)
     })
+
+
+@login_required
+def student_check_out_view(request):
+
+    if request.user.is_staff:
+        return JsonResponse({
+            'success': False,
+            'message': 'Students only.'
+        }, status=403)
+
+    if request.method != 'POST':
+        return JsonResponse({
+            'success': False,
+            'message': 'Invalid request method.'
+        }, status=405)
+
+    from django.utils import timezone
+
+    event_id = request.POST.get('event_id')
+    student_lat = request.POST.get('latitude')
+    student_lon = request.POST.get('longitude')
+
+    if not event_id or not student_lat or not student_lon:
+        return JsonResponse({
+            'success': False,
+            'message': 'Missing event or location information.'
+        }, status=400)
+
+    try:
+        student_lat = float(student_lat)
+        student_lon = float(student_lon)
+
+        if not (
+            -90 <= student_lat <= 90
+            and -180 <= student_lon <= 180
+        ):
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return JsonResponse({
+            'success': False,
+            'message': 'Invalid GPS coordinates.'
+        }, status=400)
+
+    event = get_object_or_404(Event, id=event_id)
+
+    today = timezone.localdate()
+
+    if event.status != 'Ongoing' or event.event_date != today:
+        return JsonResponse({
+            'success': False,
+            'message': 'This event is not currently available for check-out.'
+        }, status=400)
+
+    distance = get_validated_event_location(
+        event,
+        student_lat,
+        student_lon
+    )
+
+    if distance is None:
+        return JsonResponse({
+            'success': False,
+            'message': 'You are outside the allowed attendance area or the event has no registered location.'
+        }, status=400)
+
+    try:
+        attendance = Attendance.objects.get(
+            student=request.user,
+            event=event
+        )
+
+    except Attendance.DoesNotExist:
+        return JsonResponse({
+            'success': False,
+            'message': 'You must check in before checking out.'
+        }, status=400)
+
+    if attendance.check_in_time is None:
+        return JsonResponse({
+            'success': False,
+            'message': 'You must check in before checking out.'
+        }, status=400)
+
+    if attendance.check_out_time is not None:
+        return JsonResponse({
+            'success': False,
+            'message': 'You have already checked out for this event.'
+        }, status=400)
+
+    attendance.check_out_time = timezone.now()
+    attendance.check_out_latitude = student_lat
+    attendance.check_out_longitude = student_lon
+
+    attendance.save()
+
+    return JsonResponse({
+        'success': True,
+        'message': 'Check-out successful! Your departure has been recorded.',
+        'distance': round(distance, 2)
+    })
+
 
 
 def logout_view(request):
@@ -1207,15 +1385,21 @@ def edit_section_view(request, department_id, section_id):
         context
     )
 
+
+
 @staff_member_required(login_url='login')
 @require_POST
 def approve_student(request, student_id):
+
     student_profile = get_object_or_404(
         StudentProfile,
         id=student_id
     )
 
     student_profile.approval_status = 'Approved'
+    student_profile.student.is_active = True
+
+    student_profile.student.save()
     student_profile.save()
 
     messages.success(
@@ -1229,12 +1413,16 @@ def approve_student(request, student_id):
 @staff_member_required(login_url='login')
 @require_POST
 def reject_student(request, student_id):
+
     student_profile = get_object_or_404(
         StudentProfile,
         id=student_id
     )
 
     student_profile.approval_status = 'Rejected'
+    student_profile.student.is_active = False
+
+    student_profile.student.save()
     student_profile.save()
 
     messages.success(
@@ -1243,3 +1431,38 @@ def reject_student(request, student_id):
     )
 
     return redirect('settings')
+
+
+def student_register(request):
+    if request.method == 'POST':
+        form = StudentRegistrationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'Registration successful! Please wait for admin approval before logging in.'
+            )
+            return redirect('login')
+    else:
+        form = StudentRegistrationForm()
+
+    return render(request, 'accounts/register.html', {'form': form})
+
+
+def load_sections(request):
+    department_id = request.GET.get('department_id')
+
+    if not department_id:
+        return JsonResponse({'sections': []})
+
+    sections = Section.objects.filter(
+        department_id=department_id
+    ).order_by('name')
+
+    data = [
+        {'id': section.id, 'name': section.name}
+        for section in sections
+    ]
+
+    return JsonResponse({'sections': data})

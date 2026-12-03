@@ -50,6 +50,8 @@ urlpatterns = [
 
     path('student-check-in/',views.student_check_in_view,name='student_check_in'),
 
+    path('student/check-out/',views.student_check_out_view,name='student_check_out'),
+
     path('departments/',views.departments_view,name='departments'),
 
     path('departments/add/', views.add_department_view,name='add_department'),
@@ -67,5 +69,11 @@ urlpatterns = [
    path('settings/approve/<int:student_id>/',views.approve_student, name='approve_student'),
    
    path('settings/reject/<int:student_id>/',views.reject_student,name='reject_student'),
+
+   path('register/', views.student_register, name='student_register'),
+
+   path('load-sections/',views.load_sections,name='load_sections'),
+
+   
 
 ]

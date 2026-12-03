@@ -1,0 +1,329 @@
+
+/* ================================
+   EVENTSYS REGISTRATION PAGE
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #e8f0ff, #f5eaff);
+    overflow: hidden;
+}
+
+/* LEFT FORM PANEL */
+
+.form-panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #5145cd;
+    margin-bottom: 25px;
+}
+
+.brand span {
+    color: #8974ed;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6658df, #8974ed);
+    color: white;
+    font-size: 24px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 430px;
+}
+
+.form-content h4 {
+    color: #7467e8;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.form-content h1 {
+    font-size: 32px;
+    color: #25233a;
+    margin-bottom: 10px;
+}
+
+.form-content p {
+    color: #77758a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.input-group {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+    color: #38364b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dedced;
+    border-radius: 10px;
+    background: #fafaff;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #7467e8;
+    box-shadow: 0 0 0 3px rgba(116, 103, 232, 0.12);
+    background: white;
+}
+
+/* PASSWORD HELP TEXT */
+
+.helptext {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 6px;
+}
+
+/* REGISTER BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6658df, #8974ed);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 88, 223, 0.3);
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.form-content a {
+    color: #6658df;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-content a:hover {
+    text-decoration: underline;
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+
+.errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    padding-left: 18px;
+    margin-top: 5px;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 13px;
+}
+
+.message {
+    color: #287a4b;
+    background: #e5f7ed;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* RIGHT VISUAL PANEL */
+
+.visual-panel {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #6558df, #a18af5);
+}
+
+.register-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    width: 100%;
+}
+
+.visual-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.register-visual h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.register-visual p {
+    max-width: 420px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* DECORATIVE CIRCLES */
+
+.visual-decoration {
+    position: relative;
+    height: 160px;
+    margin-top: 35px;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.circle-one {
+    width: 130px;
+    height: 130px;
+    top: 10px;
+    left: 25%;
+}
+
+.circle-two {
+    width: 90px;
+    height: 90px;
+    top: 30px;
+    left: 48%;
+}
+
+.circle-three {
+    width: 55px;
+    height: 55px;
+    top: 50px;
+    left: 65%;
+}
+
+/* VISUAL BOTTOM */
+
+.visual-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 850px) {
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .form-panel {
+        width: 100%;
+        padding: 35px 20px;
+    }
+
+    .visual-panel {
+        display: none;
+    }
+
+    .form-content {
+        max-width: 500px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .form-panel {
+        padding: 25px 18px;
+    }
+
+    .form-content h1 {
+        font-size: 26px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+}
