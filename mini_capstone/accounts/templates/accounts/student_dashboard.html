@@ -1,32 +1,33 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Dashboard</title>
-</head>
-<body>
-    <h1>Welcome, Student!</h1>
-    <p>You are logged in as a student.</p>
-
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Dashboard</title>
+
     <link rel="stylesheet" href="{% static 'accounts/css/student_dashboard.css' %}">
 </head>
 <body>
 
 <div class="dashboard-container">
 
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar"> 
+    <aside class="sidebar" id="sidebar">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()"
+                aria-label="Close menu">
+            &times;
+        </button>
+
         <div class="logo">
             <h2>EVENT CONNECT</h2>
             <p>Student Portal</p>
@@ -41,17 +42,29 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="{% url 'change_password' %}"> Change Password</a>
+            <a href="{% url 'change_password' %}">Change Password</a>
             <a href="{% url 'logout' %}" class="logout">Logout</a>
         </div>
+
     </aside>
 
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- HEADER -->
         <header class="topbar">
-            <div>
+
+            <!-- HAMBURGER BUTTON -->
+            <button type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div class="dashboard-heading">
                 <h2>Dashboard</h2>
                 <p>Welcome back, {{ request.user.first_name|default:request.user.username }}!</p>
             </div>
@@ -62,6 +75,7 @@
                 </div>
                 <span>{{ request.user.username }}</span>
             </div>
+
         </header>
 
 
@@ -97,6 +111,7 @@
 
         <!-- UPCOMING EVENTS -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>Upcoming Events</h2>
@@ -149,6 +164,7 @@
 
         <!-- ONGOING EVENTS -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>Ongoing Events</h2>
@@ -193,7 +209,46 @@
         </section>
 
     </main>
+
 </div>
+
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        const isOpen = sidebar.classList.toggle('open');
+
+        overlay.classList.toggle('active', isOpen);
+
+        toggleButton.setAttribute('aria-expanded', isOpen);
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    }
+
+
+    // CLOSE SIDEBAR USING ESCAPE KEY
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
