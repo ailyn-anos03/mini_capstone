@@ -1,0 +1,247 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | Event Connect</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/student_attendance.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>EVENT CONNECT</h2>
+            <p>Student Portal</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'events' %}">Events</a>
+            <a href="{% url 'announcements' %}">Announcements</a>
+            <a href="{% url 'student_attendance' %}" class="active">My Attendance</a>
+            <a href="#">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'change_password' %}">Change Password</a>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>My Attendance</h2>
+                <p>View your attendance records and check in to events.</p>
+            </div>
+
+            <div class="student-info">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+        <!-- AVAILABLE EVENTS -->
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Available Events</h2>
+                    <p>Events scheduled for today.</p>
+                </div>
+            </div>
+
+            <div class="event-list">
+                {% for event in available_events %}
+                    <div class="event-card">
+                        <div class="event-details">
+                            <h3>{{ event.event_name }}</h3>
+                            <p>{{ event.venue }}</p>
+                            <p>
+                                {{ event.start_time|time:"h:i A" }}
+                                -
+                                {{ event.end_time|time:"h:i A" }}
+                            </p>
+                        </div>
+
+                        <div class="event-actions">
+                            <span class="status">{{ event.status }}</span>
+
+                            {% if event.status == 'Ongoing' %}
+                                <button
+                                    type="button"
+                                    class="check-in-btn"
+                                    data-event-id="{{ event.id }}">
+                                    Check In
+                                </button>
+                            {% else %}
+                                <button type="button" disabled>
+                                    Not Yet Available
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>No Available Events</h3>
+                        <p>There are no events scheduled for today.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ATTENDANCE HISTORY -->
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Attendance History</h2>
+                    <p>Your previous event attendance records.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Event Date</th>
+                            <th>Check-in Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in attendance_records %}
+                            <tr>
+                                <td>{{ record.event.event_name }}</td>
+                                <td>{{ record.event.event_date|date:"M d, Y" }}</td>
+                                <td>
+                                    {% if record.check_in_time %}
+                                        {{ record.check_in_time|date:"M d, Y - h:i A" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="status {{ record.status|lower }}">
+                                        {{ record.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty-table">
+                                    You don't have any attendance records yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+
+<script>
+document.querySelectorAll('.check-in-btn').forEach(button => {
+
+    button.addEventListener('click', function () {
+
+        const eventId = this.dataset.eventId;
+        const checkInButton = this;
+
+        if (!navigator.geolocation) {
+            alert("Your browser does not support GPS location.");
+            return;
+        }
+
+        if (!confirm("Allow Event Connect to access your current location for attendance?")) {
+            return;
+        }
+
+        checkInButton.disabled = true;
+        checkInButton.textContent = "Checking location...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function (position) {
+
+                const formData = new FormData();
+
+                formData.append('event_id', eventId);
+                formData.append('latitude', position.coords.latitude);
+                formData.append('longitude', position.coords.longitude);
+
+                fetch("{% url 'student_check_in' %}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: formData
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    alert(data.message);
+
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        checkInButton.disabled = false;
+                        checkInButton.textContent = "Check In";
+                    }
+
+                })
+
+                .catch(error => {
+
+                    console.error(error);
+
+                    alert("Something went wrong. Please try again.");
+
+                    checkInButton.disabled = false;
+                    checkInButton.textContent = "Check In";
+
+                });
+
+            },
+
+            function (error) {
+
+                alert("Unable to detect your location. Please allow location access and try again.");
+
+                checkInButton.disabled = false;
+                checkInButton.textContent = "Check In";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Participants | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/participants.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'departments' %}" class="nav-link">
+                🏢 Departments
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link active">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+                <div>
+                    <h2>Participants</h2>
+                    <p>Manage registered students.</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+            </div>
+
+        </header>
+
+        <section class="participants-content">
+
+            <div class="participants-heading">
+                <div>
+                    <h1>Registered Students</h1>
+                    <p>View and manage all student registrations.</p>
+                </div>
+            </div>
+
+            <div class="participants-summary">
+                <div class="summary-card">
+                    <h3>{{ students.count }}</h3>
+                    <p>Total Registrations</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>{{ students|length }}</h3>
+                    <p>Student Profiles</p>
+                </div>
+            </div>
+
+            <div class="participants-table-container">
+
+                <div class="table-heading">
+                    <h2>Student List</h2>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="participants-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Section</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for profile in students %}
+
+                                <tr>
+                                    <td>
+                                        {{ profile.student.get_full_name|default:profile.student.username }}
+                                    </td>
+
+                                    <td>{{ profile.student.username }}</td>
+
+                                    <td>
+                                        {{ profile.student.email|default:"—" }}
+                                    </td>
+
+                                    <td>{{ profile.department.name }}</td>
+
+                                    <td>{{ profile.section.name }}</td>
+
+                                    <td>
+                                        {{ profile.created_at|date:"M d, Y" }}
+                                    </td>
+
+                                    <td>
+                                        {% if profile.approval_status == 'Approved' %}
+                                            <span class="status approved">Approved</span>
+                                        {% elif profile.approval_status == 'Pending' %}
+                                            <span class="status pending">Pending</span>
+                                        {% else %}
+                                            <span class="status rejected">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="7" class="empty-table">
+                                        No registered students found.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("sidebar-overlay")?.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

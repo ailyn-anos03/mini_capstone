@@ -1,0 +1,161 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f1f5;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 950px;
+    min-height: 480px;
+    display: flex;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.welcome-section {
+    width: 50%;
+    background: linear-gradient(135deg, #831c91, #d552a3);
+    color: white;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome-section h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.illustration {
+    margin: 45px auto;
+    font-size: 130px;
+    position: relative;
+}
+
+.check {
+    position: absolute;
+    right: -15px;
+    top: 20px;
+    background: #36c58a;
+    border-radius: 50%;
+    padding: 10px 20px;
+    font-size: 25px;
+}
+
+.welcome-text {
+    text-align: center;
+}
+
+.form-section {
+    width: 50%;
+    padding: 65px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-section h2 {
+    font-size: 27px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+form input:focus {
+    border-color: #d552a3;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.options a,
+.contact a {
+    color: #831c91;
+    text-decoration: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #831c91;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #831c91;
+}
+
+.contact {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .welcome-section,
+    .form-section {
+        width: 100%;
+    }
+
+    .welcome-section {
+        padding: 35px 25px;
+    }
+
+    .form-section {
+        padding: 40px 25px;
+    }
+}
+
+.welcome-section h2 {
+    color: #831c91;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.welcome-section h2 span {
+    color: #d552a3;
+}

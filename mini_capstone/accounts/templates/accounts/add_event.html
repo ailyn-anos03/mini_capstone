@@ -1,0 +1,260 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Event | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/events.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>Event Management</h2>
+        </div>
+
+        <nav>
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link active">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Add New Event</h2>
+                <p>Create a new school event.</p>
+            </div>
+        </header>
+
+
+        <!-- EVENT FORM -->
+        <section class="events-content">
+
+            <div class="event-form-container">
+
+                <h2>Event Information</h2>
+                <p>Fill in the details below to create an event.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="form-error">
+                            Please check the information you entered.
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="{{ form.event_name.id_for_label }}">
+                            Event Name
+                        </label>
+                        {{ form.event_name }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">
+                            Description
+                        </label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.event_date.id_for_label }}">
+                                Event Date
+                            </label>
+                            {{ form.event_date }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.start_time.id_for_label }}">
+                                Start Time
+                            </label>
+                            {{ form.start_time }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.end_time.id_for_label }}">
+                                End Time
+                            </label>
+                            {{ form.end_time }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.venue.id_for_label }}">
+                            Venue
+                        </label>
+                        {{ form.venue }}
+                    </div>
+
+
+   
+                    <h3>GPS Attendance Location</h3>
+                    <p class="form-note">
+                        Detect your current location to automatically fill in the GPS coordinates of the event venue.
+                    </p>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.latitude.id_for_label }}">
+                                Latitude
+                            </label>
+                            {{ form.latitude }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.longitude.id_for_label }}">
+                                Longitude
+                            </label>
+                            {{ form.longitude }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.attendance_radius.id_for_label }}">
+                                Attendance Radius (meters)
+                            </label>
+                            {{ form.attendance_radius }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <button type="button" id="detect-location-btn">
+                            Detect My Location
+                        </button>
+
+                        <p id="location-message" class="form-note"></p>
+                    </div>
+
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="{{ form.status.id_for_label }}">
+                            Event Status
+                        </label>
+                        {{ form.status }}
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a href="{% url 'events' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="save-event-btn">
+                            Save Event
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+document.getElementById("detect-location-btn").addEventListener("click", function () {
+
+    const message = document.getElementById("location-message");
+
+    if (!navigator.geolocation) {
+        message.textContent = "Your browser does not support location detection.";
+        return;
+    }
+
+    message.textContent = "Detecting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function (position) {
+            document.getElementById("id_latitude").value =
+                position.coords.latitude.toFixed(6);
+
+            document.getElementById("id_longitude").value =
+                position.coords.longitude.toFixed(6);
+
+            message.textContent = "Location detected successfully!";
+        },
+
+        function (error) {
+            message.textContent = "Unable to detect location. Please allow location access or enter coordinates manually.";
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+
+    );
+
+});
+</script>
+</body>
+</html>
+
+
+</body>
+</html>

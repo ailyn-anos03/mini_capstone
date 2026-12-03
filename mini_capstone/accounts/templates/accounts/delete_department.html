@@ -1,0 +1,163 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Department | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/departments.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'departments' %}" class="nav-link active">
+                🏢 Departments
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" id="sidebar-toggle"
+                    class="sidebar-toggle" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h2>Delete Department</h2>
+        </header>
+
+        <section class="content">
+
+            <div class="delete-confirm-card">
+
+                <h2>Delete Department?</h2>
+
+                <p>
+                    Are you sure you want to delete
+                    <strong>{{ department.name }}</strong>?
+                </p>
+
+                <p class="warning-text">
+                    This action cannot be undone.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-actions">
+
+                        <a href="{% url 'departments' %}"
+                           class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="confirm-delete-btn">
+                            Confirm Delete
+                        </button>
+
+                    </div>
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+
+        const isOpen = sidebar.classList.contains('open');
+
+        if (toggleButton) {
+            toggleButton.setAttribute('aria-expanded', isOpen);
+        }
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

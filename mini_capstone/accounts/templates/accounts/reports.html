@@ -1,0 +1,436 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/reports.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link active">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button type="button" id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div class="page-heading">
+                <h2>Reports & Analytics</h2>
+                <p>Monitor event performance and student attendance.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- EVENT SUMMARY -->
+        <section class="report-section">
+
+            <div class="section-heading">
+                <h3>Event Overview</h3>
+                <p>Summary of all registered events.</p>
+            </div>
+
+            <div class="report-stats">
+
+                <div class="report-card purple">
+                    <p>Total Events</p>
+                    <h2>{{ total_events }}</h2>
+                    <span>All registered events</span>
+                </div>
+
+                <div class="report-card blue">
+                    <p>Upcoming Events</p>
+                    <h2>{{ upcoming_events }}</h2>
+                    <span>Scheduled events</span>
+                </div>
+
+                <div class="report-card orange">
+                    <p>Ongoing Events</p>
+                    <h2>{{ ongoing_events }}</h2>
+                    <span>Currently ongoing</span>
+                </div>
+
+                <div class="report-card green">
+                    <p>Completed Events</p>
+                    <h2>{{ completed_events }}</h2>
+                    <span>Finished events</span>
+                </div>
+
+                <div class="report-card red">
+                    <p>Cancelled Events</p>
+                    <h2>{{ cancelled_events }}</h2>
+                    <span>Cancelled events</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE SUMMARY -->
+        <section class="report-section">
+
+            <div class="section-heading">
+                <h3>Attendance Overview</h3>
+                <p>Attendance statistics based on the selected filters.</p>
+            </div>
+
+            <div class="report-stats">
+
+                <div class="report-card purple">
+                    <p>Total Records</p>
+                    <h2>{{ total_records }}</h2>
+                    <span>Filtered attendance records</span>
+                </div>
+
+                <div class="report-card green">
+                    <p>Present</p>
+                    <h2>{{ present_count }}</h2>
+                    <span>Students present</span>
+                </div>
+
+                <div class="report-card orange">
+                    <p>Late</p>
+                    <h2>{{ late_count }}</h2>
+                    <span>Students late</span>
+                </div>
+
+                <div class="report-card red">
+                    <p>Absent</p>
+                    <h2>{{ absent_count }}</h2>
+                    <span>Students absent</span>
+                </div>
+
+            </div>
+
+            <div class="attendance-rate-card">
+                <div>
+                    <h3>Attendance Rate</h3>
+                    <p>Percentage of Present and Late records.</p>
+                </div>
+
+                <h2>{{ attendance_rate }}%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT SUMMARY -->
+        <section class="report-section">
+
+            <div class="report-card student-total">
+                <p>Approved Students</p>
+                <h2>{{ total_students }}</h2>
+                <span>Registered and approved students</span>
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE REPORTS -->
+        <section class="reports-container">
+
+            <div class="reports-header">
+                <div>
+                    <h3>Attendance Reports</h3>
+                    <p>Filter and review student attendance records.</p>
+                </div>
+            </div>
+
+
+            <!-- FILTERS -->
+            <form method="GET" class="report-filters">
+
+                <select name="event">
+                    <option value="">All Events</option>
+
+                    {% for event in events %}
+                        <option value="{{ event.id }}"
+                            {% if selected_event == event.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ event.event_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+
+                <select name="department">
+                    <option value="">All Departments</option>
+
+                    {% for department in departments %}
+                        <option value="{{ department.id }}"
+                            {% if selected_department == department.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ department.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+
+                <select name="section">
+                    <option value="">All Sections</option>
+
+                    {% for section in sections %}
+                        <option value="{{ section.id }}"
+                            {% if selected_section == section.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ section.department.name }} - {{ section.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+
+                <select name="status">
+                    <option value="">All Status</option>
+
+                    <option value="Present"
+                        {% if selected_status == 'Present' %}selected{% endif %}>
+                        Present
+                    </option>
+
+                    <option value="Late"
+                        {% if selected_status == 'Late' %}selected{% endif %}>
+                        Late
+                    </option>
+
+                    <option value="Absent"
+                        {% if selected_status == 'Absent' %}selected{% endif %}>
+                        Absent
+                    </option>
+                </select>
+
+
+                <div class="date-filter">
+                    <label>From</label>
+                    <input type="date" name="start_date"
+                           value="{{ start_date }}">
+                </div>
+
+                <div class="date-filter">
+                    <label>To</label>
+                    <input type="date" name="end_date"
+                           value="{{ end_date }}">
+                </div>
+
+
+                <button type="submit" class="filter-btn">
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'reports' %}" class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+
+            <!-- ATTENDANCE TABLE -->
+            <div class="table-responsive">
+
+                <table class="reports-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Department</th>
+                            <th>Section</th>
+                            <th>Event</th>
+                            <th>Event Date</th>
+                            <th>Check-in Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in attendance_records %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ record.student.get_full_name|default:record.student.username }}
+                                </strong>
+                                <small>@{{ record.student.username }}</small>
+                            </td>
+
+                            <td>
+                                {% if record.student.student_profile %}
+                                    {{ record.student.student_profile.department.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if record.student.student_profile %}
+                                    {{ record.student.student_profile.section.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>{{ record.event.event_name }}</td>
+
+                            <td>{{ record.event.event_date|date:"M d, Y" }}</td>
+
+                            <td>
+                                {% if record.check_in_time %}
+                                    {{ record.check_in_time|date:"h:i A" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="status {{ record.status|lower }}">
+                                    {{ record.status }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty-records">
+                                No attendance records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="report-footer">
+                Showing {{ total_records }} attendance records.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR SCRIPT -->
+<script>
+function toggleSidebar() {
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const toggleButton = document.getElementById('sidebar-toggle');
+
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+
+    const isOpen = sidebar.classList.contains('open');
+
+    toggleButton.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+
+        const sidebar = document.getElementById('sidebar');
+
+        if (sidebar.classList.contains('open')) {
+            toggleSidebar();
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+
+.events-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* PAGE HEADING */
+
+.events-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.events-heading h2 {
+    color: #292943;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.events-heading p {
+    color: #88889a;
+    font-size: 13px;
+}
+
+/* ADD EVENT BUTTON */
+
+.add-event-btn {
+    background: #5545c7;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-event-btn:hover {
+    background: #4435ad;
+}
+
+/* EVENT SUMMARY CARDS */
+
+.event-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eeeeF5;
+}
+
+.summary-card p {
+    color: #88889a;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    color: #5545c7;
+    font-size: 27px;
+}
+
+/* SEARCH AND FILTER */
+
+.event-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.event-controls input,
+.event-controls select {
+    padding: 12px 15px;
+    border: 1px solid #e3e3ed;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+    outline: none;
+}
+
+.event-controls input {
+    flex: 1;
+}
+
+.event-controls input:focus,
+.event-controls select:focus {
+    border-color: #5545c7;
+}
+
+/* EVENTS TABLE */
+
+.events-table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    text-align: left;
+}
+
+.events-table th {
+    background: #f5f4ff;
+    color: #5545c7;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 15px;
+}
+
+.events-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #66677c;
+    font-size: 12px;
+}
+
+.events-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* EMPTY TABLE MESSAGE */
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px !important;
+    color: #88889a !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .events-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .event-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .event-controls {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =================================
+   ADD EVENT FORM
+================================= */
+
+.event-form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.event-form-container h2 {
+    color: #292943;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.event-form-container > p {
+    color: #88889a;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.event-form-container h3 {
+    color: #292943;
+    font-size: 16px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.form-note {
+    color: #88889a;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.form-group label {
+    color: #44445b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e3e3ed;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #5545c7;
+}
+
+.form-row {
+    display: flex;
+    gap: 18px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.save-event-btn,
+.cancel-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.save-event-btn {
+    background: #5545c7;
+    color: white;
+    border: none;
+}
+
+.save-event-btn:hover {
+    background: #4435ad;
+}
+
+.cancel-btn {
+    background: #f1f1f5;
+    color: #66677c;
+}
+
+.form-error {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE FORM */
+
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .event-form-container {
+        padding: 20px;
+    }
+}
+
+
+/* EVENT ACTION BUTTONS */
+
+.view-btn,
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin: 2px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+/* VIEW - SOFT BLUE */
+.view-btn {
+    background: #E8F0FF;
+    color: #4169C1;
+}
+
+.view-btn:hover {
+    background: #4169C1;
+    color: white;
+}
+
+/* EDIT - PURPLE */
+.edit-btn {
+    background: #EFEDFF;
+    color: #5545C7;
+}
+
+.edit-btn:hover {
+    background: #5545C7;
+    color: white;
+}
+
+/* DELETE - SOFT RED */
+.delete-btn {
+    background: #FCE8EC;
+    color: #C2415D;
+}
+
+.delete-btn:hover {
+    background: #C2415D;
+    color: white;
+}

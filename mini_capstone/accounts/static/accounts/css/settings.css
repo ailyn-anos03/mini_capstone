@@ -1,0 +1,206 @@
+
+/* SETTINGS PAGE */
+.settings-content {
+    padding: 30px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    color: #292943;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* REGISTRATION SECTIONS */
+.registration-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.registration-section h2 {
+    font-size: 19px;
+    color: #292943;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+/* STUDENT CARDS */
+.student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    transition: 0.2s ease;
+}
+
+.student-card:last-child {
+    margin-bottom: 0;
+}
+
+.student-card:hover {
+    border-color: #d8d2ff;
+    background: #fcfbff;
+}
+
+.student-info h3 {
+    color: #292943;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.student-info p {
+    color: #777;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* ACTION BUTTONS */
+.student-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.student-actions form {
+    margin: 0;
+}
+
+.approve-btn,
+.reject-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.approve-btn {
+    background: #e7f7ed;
+    color: #21834b;
+}
+
+.approve-btn:hover {
+    background: #21834b;
+    color: #fff;
+}
+
+.reject-btn {
+    background: #fdeaea;
+    color: #d43d3d;
+}
+
+.reject-btn:hover {
+    background: #d43d3d;
+    color: #fff;
+}
+
+/* STATUS LABELS */
+.status-approved,
+.status-rejected {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-approved {
+    color: #21834b;
+    background: #e7f7ed;
+}
+
+.status-rejected {
+    color: #d43d3d;
+    background: #fdeaea;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+    color: #999;
+    background: #fafafa;
+    border: 1px dashed #ddd;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* DJANGO MESSAGES */
+.message {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #e7f7ed;
+    color: #21834b;
+}
+
+.message.error {
+    background: #fdeaea;
+    color: #d43d3d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .settings-content {
+        padding: 20px 15px;
+    }
+
+    .student-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-actions {
+        width: 100%;
+    }
+
+    .student-actions form {
+        flex: 1;
+    }
+
+    .approve-btn,
+    .reject-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .registration-section {
+        padding: 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .student-actions {
+        flex-direction: column;
+    }
+
+    .student-actions form {
+        width: 100%;
+    }
+}

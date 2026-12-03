@@ -1,0 +1,298 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Mini Capstone</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link active">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+            
+            <a href="{% url 'departments' %}" class="nav-link">
+                🏢 Departments
+            </a>
+            
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <!-- HAMBURGER BUTTON -->
+            <button type="button" id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, Administrator!</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div>
+                    <p>Total Events</p>
+                    <h2>12</h2>
+                    <small>Upcoming events</small>
+                </div>
+                <div class="stat-icon purple">▣</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Total Participants</p>
+                    <h2>256</h2>
+                    <small>Registered students</small>
+                </div>
+                <div class="stat-icon green">♙</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Attendance Today</p>
+                    <h2>128</h2>
+                    <small>Present students</small>
+                </div>
+                <div class="stat-icon orange">▤</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Announcements</p>
+                    <h2>8</h2>
+                    <small>Published notices</small>
+                </div>
+                <div class="stat-icon red">📢</div>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-grid">
+
+            <!-- UPCOMING EVENTS -->
+            <div class="content-card events-card">
+
+                <div class="card-header">
+                    <h3>Upcoming Events</h3>
+                    <a href="{% url 'events' %}">View all</a>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">
+                        <span>MAR</span>
+                        <strong>24</strong>
+                    </div>
+
+                    <div class="event-details">
+                        <h4>IT Seminar 2026</h4>
+                        <p>University Gymnasium</p>
+                        <small>8:00 AM - 12:00 PM</small>
+                    </div>
+
+                    <span class="registered">150 Registered</span>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">
+                        <span>MAR</span>
+                        <strong>30</strong>
+                    </div>
+
+                    <div class="event-details">
+                        <h4>Web Development Workshop</h4>
+                        <p>Computer Laboratory 1</p>
+                        <small>9:00 AM - 4:00 PM</small>
+                    </div>
+
+                    <span class="registered">80 Registered</span>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-date">
+                        <span>APR</span>
+                        <strong>05</strong>
+                    </div>
+
+                    <div class="event-details">
+                        <h4>Leadership Training</h4>
+                        <p>Audio Visual Room</p>
+                        <small>8:00 AM - 3:00 PM</small>
+                    </div>
+
+                    <span class="registered">60 Registered</span>
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE OVERVIEW -->
+            <div class="content-card attendance-card">
+
+                <div class="card-header">
+                    <h3>Attendance Overview</h3>
+                </div>
+
+                <div class="chart-container">
+
+                    <div class="donut-chart">
+                        <div class="chart-center">
+                            <h2>128</h2>
+                            <p>Present</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+
+                        <div>
+                            <span class="dot present"></span>
+                            Present
+                            <strong>128 (80%)</strong>
+                        </div>
+
+                        <div>
+                            <span class="dot absent"></span>
+                            Absent
+                            <strong>24 (15%)</strong>
+                        </div>
+
+                        <div>
+                            <span class="dot pending"></span>
+                            Pending
+                            <strong>8 (5%)</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+
+        const isOpen = sidebar.classList.contains('open');
+
+        toggleButton.setAttribute('aria-expanded', isOpen);
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    }
+
+    // Close sidebar using Escape key
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

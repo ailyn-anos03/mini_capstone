@@ -1,0 +1,226 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departments | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/departments.css' %}">
+</head>
+
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+        onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'departments' %}" class="nav-link active">
+                🏢 Departments
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Department Management</h2>
+        </header>
+
+        <section class="content">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            <div class="page-heading">
+                <div>
+                    <h1>Departments</h1>
+                    <p>Manage the departments registered in your school.</p>
+                </div>
+
+                    <a href="{% url 'add_department' %}" class="add-btn">
+                        + Add Department
+                    </a>
+            </div>
+
+            <div class="department-card">
+
+                <div class="card-header">
+                    <h3>Department List</h3>
+                    <span>{{ departments|length }} Departments</span>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Department Name</th>
+                                <th>Status</th>
+                                <th>Date Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for department in departments %}
+
+                            <tr>
+                                <td>{{ department.name }}</td>
+
+                                <td>
+                                    {% if department.is_active %}
+                                        <span class="status-active">Active</span>
+                                    {% else %}
+                                        <span class="status-inactive">Inactive</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ department.created_at|date:"M d, Y" }}</td>
+
+                                <td>
+                                    <a href="{% url 'manage_sections' department.id %}"
+                                    class="edit-btn">
+                                        Manage Sections
+                                    </a>
+
+                                    <a href="{% url 'edit_department' department.id %}"
+                                    class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <a href="{% url 'delete_department' department.id %}"
+                                    class="delete-btn">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    No departments have been added yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+
+        const isOpen = sidebar.classList.contains('open');
+
+        if (toggleButton) {
+            toggleButton.setAttribute('aria-expanded', isOpen);
+        }
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+        }
+    });
+</script>
+
+
+</body>
+</html>

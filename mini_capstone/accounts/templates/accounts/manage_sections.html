@@ -1,0 +1,236 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Sections | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/departments.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button" class="sidebar-close"
+                onclick="toggleSidebar()" aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'departments' %}" class="nav-link active">
+                🏢 Departments
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button" id="sidebar-toggle"
+                    class="sidebar-toggle" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h2>Manage Sections</h2>
+
+        </header>
+
+        <section class="content">
+
+            <!-- BACK BUTTON -->
+            <a href="{% url 'departments' %}" class="cancel-btn">
+                ← Back to Departments
+            </a>
+
+            <!-- DEPARTMENT INFORMATION -->
+            <div class="page-heading" style="margin-top: 25px;">
+                <div>
+                    <h1>{{ department.name }}</h1>
+                    <p>Manage the sections under this department.</p>
+                </div>
+            </div>
+
+            <!-- MESSAGES -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- ADD SECTION FORM -->
+            <div class="department-card">
+
+                <div class="card-header">
+                    <h3>Add New Section</h3>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label for="{{ form.name.id_for_label }}">
+                            Section Name
+                        </label>
+
+                        {{ form.name }}
+
+                        {% for error in form.name.errors %}
+                            <span class="error-message">{{ error }}</span>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="add-btn">
+                            + Add Section
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- SECTION LIST -->
+            <div class="department-card" style="margin-top: 25px;">
+
+                <div class="card-header">
+                    <h3>Sections</h3>
+                    <span>{{ sections.count }} section(s)</span>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Section Name</th>
+                                <th>Department</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for section in sections %}
+
+                                <tr>
+                                    <td>{{ section.name }}</td>
+                                    <td>{{ department.name }}</td>
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="2" class="empty-message">
+                                        No sections have been added to this department yet.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+
+        const isOpen = sidebar.classList.contains('open');
+
+        if (toggleButton) {
+            toggleButton.setAttribute('aria-expanded', isOpen);
+        }
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fc;
+    color: #292943;
+}
+
+/* DASHBOARD LAYOUT */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 235px;
+    background: #fff;
+    padding: 25px 15px;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    color: #5545c7;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a,
+.sidebar-bottom a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #666;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar-bottom a:hover,
+.sidebar nav a.active {
+    background: #eeeaff;
+    color: #5545c7;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-bottom .logout {
+    color: #e05252;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    color: #888;
+    font-size: 14px;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #5545c7;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CONTENT SECTIONS */
+.content-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* EVENT CARDS */
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.event-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+}
+
+.event-details {
+    flex: 1;
+}
+
+.event-details h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.event-details p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #eeeaff;
+    color: #5545c7;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* ATTENDANCE STATUS */
+.status.present {
+    background: #e5f8ec;
+    color: #249653;
+}
+
+.status.late {
+    background: #fff3dc;
+    color: #c88716;
+}
+
+.status.absent {
+    background: #ffe8e8;
+    color: #d34b4b;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+    color: #888;
+}
+
+.empty-state h3 {
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+/* ATTENDANCE TABLE */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f7f7fc;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    color: #555;
+    font-weight: bold;
+}
+
+td {
+    color: #666;
+}
+
+.empty-table {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .content-section {
+        padding: 18px;
+    }
+
+    .event-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* MATCH STUDENT DASHBOARD SIDEBAR */
+
+.sidebar {
+    width: 235px;
+    background: #1b3153;
+    border-right: none;
+    color: white;
+}
+
+.logo h2 {
+    color: white;
+}
+
+.logo p {
+    color: #c5d2e5;
+}
+
+.sidebar nav a,
+.sidebar-bottom a {
+    color: #ffffff;
+}
+
+.sidebar nav a:hover,
+.sidebar-bottom a:hover,
+.sidebar nav a.active {
+    background: #2d4b73;
+    color: white;
+}
+
+.sidebar-bottom .logout {
+    color: #ff7777;
+}
+
+/* MATCH DASHBOARD CONTENT SPACING */
+
+.main-content {
+    padding: 40px 43px;
+}

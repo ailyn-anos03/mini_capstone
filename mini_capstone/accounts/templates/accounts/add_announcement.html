@@ -1,0 +1,253 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Announcement | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/events.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/announcement.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>Event Management</h2>
+        </div>
+
+        <nav>
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">▦ Dashboard</a>
+            <a href="{% url 'events' %}" class="nav-link">▣ Events</a>
+            <a href="{% url 'announcements' %}" class="nav-link active">📢 Announcements</a>
+            <a href="{% url 'participants' %}" class="nav-link">♙ Participants</a>
+            <a href="{% url 'attendance' %}" class="nav-link">▤ Attendance</a>
+            <a href="{% url 'reports' %}" class="nav-link">▧ Reports</a>
+            <a href="{% url 'settings' %}" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Add Announcement</h2>
+                <p>Create and publish a new announcement for students.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+            </div>
+        </header>
+
+        <section class="events-content">
+
+            <div class="announcement-container">
+
+                <div class="announcement-header">
+                    <h2>Announcement Information</h2>
+                    <p>Choose the type of announcement you want to publish.</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.errors or event_form.errors %}
+                        <div class="form-error">
+                            Please check the information you entered.
+                            {{ form.errors }}
+                            {{ event_form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- ANNOUNCEMENT TYPE -->
+                    <div class="form-group">
+                        <label for="{{ form.announcement_type.id_for_label }}">
+                            Announcement Type
+                        </label>
+                        {{ form.announcement_type }}
+                    </div>
+
+                    <!-- EXISTING EVENT SELECTION -->
+                    <div id="existing-event-section" style="display: none;">
+
+                        <div class="form-group">
+                            <label for="{{ form.existing_event.id_for_label }}">
+                                Select Existing Event
+                            </label>
+                            {{ form.existing_event }}
+                        </div>
+
+                    </div>
+
+                    <!-- NEW EVENT INFORMATION -->
+                    <div id="new-event-section" style="display: none;">
+
+                        <hr style="margin: 25px 0;">
+
+                        <h3>New Event Information</h3>
+                        <p>Fill in the details of the event you want to create.</p>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.event_name.id_for_label }}">
+                                Event Name
+                            </label>
+                            {{ event_form.event_name }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.description.id_for_label }}">
+                                Event Description
+                            </label>
+                            {{ event_form.description }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.event_date.id_for_label }}">
+                                Event Date
+                            </label>
+                            {{ event_form.event_date }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.start_time.id_for_label }}">
+                                Start Time
+                            </label>
+                            {{ event_form.start_time }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.end_time.id_for_label }}">
+                                End Time
+                            </label>
+                            {{ event_form.end_time }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.venue.id_for_label }}">
+                                Venue
+                            </label>
+                            {{ event_form.venue }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.latitude.id_for_label }}">
+                                Latitude
+                            </label>
+                            {{ event_form.latitude }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.longitude.id_for_label }}">
+                                Longitude
+                            </label>
+                            {{ event_form.longitude }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.attendance_radius.id_for_label }}">
+                                Attendance Radius (meters)
+                            </label>
+                            {{ event_form.attendance_radius }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ event_form.status.id_for_label }}">
+                                Event Status
+                            </label>
+                            {{ event_form.status }}
+                        </div>
+
+                    </div>
+
+                    <!-- ANNOUNCEMENT DETAILS -->
+                    <hr style="margin: 25px 0;">
+
+                    <h3>Announcement Details</h3>
+
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">
+                            Announcement Title
+                        </label>
+                        {{ form.title }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.content.id_for_label }}">
+                            Announcement Content
+                        </label>
+                        {{ form.content }}
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="form-buttons">
+
+                        <a href="{% url 'announcements' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="publish-btn">
+                            Publish Announcement
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- SHOW AND HIDE FIELDS -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const announcementType = document.getElementById('announcement_type');
+
+        const existingEventSection = document.getElementById('existing-event-section');
+        const newEventSection = document.getElementById('new-event-section');
+
+        function updateAnnouncementFields() {
+
+            const selectedType = announcementType.value;
+
+            existingEventSection.style.display = 'none';
+            newEventSection.style.display = 'none';
+
+            if (selectedType === 'existing_event') {
+                existingEventSection.style.display = 'block';
+            }
+
+            else if (selectedType === 'new_event') {
+                newEventSection.style.display = 'block';
+            }
+        }
+
+        announcementType.addEventListener('change', updateAnnouncementFields);
+
+        updateAnnouncementFields();
+
+    });
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,162 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Announcement | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/events.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/announcement.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>Event Management</h2>
+        </div>
+
+        <nav>
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">▦ Dashboard</a>
+            <a href="{% url 'events' %}" class="nav-link">▣ Events</a>
+            <a href="{% url 'announcements' %}" class="nav-link active">📢 Announcements</a>
+            <a href="{% url 'participants' %}" class="nav-link">♙ Participants</a>
+            <a href="{% url 'attendance' %}" class="nav-link">▤ Attendance</a>
+            <a href="{% url 'reports' %}" class="nav-link">▧ Reports</a>
+            <a href="{% url 'settings' %}" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Edit Announcement</h2>
+                <p>Update the details of your announcement.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+            </div>
+        </header>
+
+        <section class="events-content">
+
+            <div class="announcement-container">
+
+                <div class="announcement-header">
+                    <h2>Update Announcement Information</h2>
+                    <p>Make changes to the selected announcement.</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="form-error">
+                            Please check the information you entered.
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- ANNOUNCEMENT TYPE -->
+                    <div class="form-group">
+                        <label for="{{ form.announcement_type.id_for_label }}">
+                            Announcement Type
+                        </label>
+                        {{ form.announcement_type }}
+                    </div>
+
+                    <!-- EXISTING EVENT -->
+                    <div id="existing-event-section" style="display: none;">
+
+                        <div class="form-group">
+                            <label for="{{ form.existing_event.id_for_label }}">
+                                Select Existing Event
+                            </label>
+                            {{ form.existing_event }}
+                        </div>
+
+                    </div>
+
+                    <!-- ANNOUNCEMENT TITLE -->
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">
+                            Announcement Title
+                        </label>
+                        {{ form.title }}
+                    </div>
+
+                    <!-- ANNOUNCEMENT CONTENT -->
+                    <div class="form-group">
+                        <label for="{{ form.content.id_for_label }}">
+                            Announcement Content
+                        </label>
+                        {{ form.content }}
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="form-buttons">
+
+                        <a href="{% url 'announcements' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="publish-btn">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- SHOW AND HIDE EXISTING EVENT FIELD -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const announcementType = document.getElementById('announcement_type');
+        const existingEventSection = document.getElementById('existing-event-section');
+
+        function updateAnnouncementFields() {
+
+            if (announcementType.value === 'existing_event') {
+                existingEventSection.style.display = 'block';
+            } else {
+                existingEventSection.style.display = 'none';
+            }
+
+        }
+
+        announcementType.addEventListener('change', updateAnnouncementFields);
+
+        updateAnnouncementFields();
+
+    });
+</script>
+
+</body>
+</html>
+```

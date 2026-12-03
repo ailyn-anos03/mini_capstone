@@ -1,0 +1,351 @@
+
+/* ==============================
+   DEPARTMENT MANAGEMENT
+============================== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #292943;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ==============================
+   ADD DEPARTMENT BUTTON
+============================== */
+
+.add-btn {
+    display: inline-block;
+    background: #5545c7;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.add-btn:hover {
+    background: #4435ad;
+}
+
+/* ==============================
+   DEPARTMENT CARD
+============================== */
+
+.department-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h3 {
+    color: #292943;
+    font-size: 17px;
+}
+
+.card-header span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* ==============================
+   DEPARTMENT TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f8fc;
+    color: #555;
+    font-weight: 600;
+}
+
+td {
+    color: #444;
+}
+
+tbody tr:hover {
+    background: #fafaff;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+/* ==============================
+   EDIT AND DELETE BUTTONS
+============================== */
+
+.edit-btn,
+.delete-btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.edit-btn {
+    background: #e9e6ff;
+    color: #5545c7;
+}
+
+.edit-btn:hover {
+    background: #dcd7ff;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #d93636;
+}
+
+.delete-btn:hover {
+    background: #ffd6d6;
+}
+
+/* ==============================
+   DEPARTMENT FORM
+============================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    max-width: 600px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #292943;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: #5545c7;
+    box-shadow: 0 0 0 3px rgba(85, 69, 199, 0.1);
+}
+
+/* ==============================
+   FORM ACTIONS
+============================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    background: #eee;
+    color: #444;
+    font-size: 14px;
+}
+
+.cancel-btn:hover {
+    background: #ddd;
+}
+
+/* ==============================
+   SUCCESS AND ERROR MESSAGES
+============================== */
+
+.success-message {
+    color: #218838;
+    background: #eaf7ed;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #d93636;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .department-card {
+        padding: 15px;
+    }
+
+    th,
+    td {
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        text-align: center;
+    }
+
+}
+
+
+/* DELETE CONFIRMATION */
+.delete-confirm-card {
+    background: white;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.delete-confirm-card h2 {
+    color: #292943;
+    margin-bottom: 18px;
+}
+
+.delete-confirm-card p {
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.delete-confirm-card .warning-text {
+    color: #d93636;
+    font-size: 13px;
+}
+
+.confirm-delete-btn {
+    background: #d93636;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.confirm-delete-btn:hover {
+    background: #b92b2b;
+}
+
+.error-message {
+    color: #d93636;
+    background: #ffe8e8;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    width: 16px;
+    height: 16px;
+    accent-color: #5545c7;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* DEPARTMENT STATUS */
+.status-active,
+.status-inactive {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #e5f8eb;
+    color: #218838;
+}
+
+.status-inactive {
+    background: #ffe8e8;
+    color: #d93636;
+}

@@ -1,0 +1,183 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Attendance | EventSys</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/attendance.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <h2>EventSys</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link active">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Edit Attendance</h2>
+                <p>Update student attendance information.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- EDIT FORM -->
+        <section class="attendance-container">
+
+            <div class="attendance-header">
+                <h3>Attendance Information</h3>
+                <p>Review the student and event details before updating.</p>
+            </div>
+
+            <form method="POST" class="edit-attendance-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input
+                        type="text"
+                        value="{{ attendance.student.get_full_name|default:attendance.student.username }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        value="{{ attendance.student.username }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input
+                        type="text"
+                        value="{{ attendance.event.event_name }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Attendance Date</label>
+                    <input
+                        type="text"
+                        value="{{ attendance.event.event_date|date:'F d, Y' }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Attendance Status</label>
+
+                    <select name="status" id="status" required>
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}"
+                                {% if attendance.status == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="check_in_time">Check-in Time</label>
+
+                    <input
+                        type="datetime-local"
+                        name="check_in_time"
+                        id="check_in_time"
+                        value="{{ attendance.check_in_time|date:'Y-m-d\\TH:i' }}"
+                    >
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="{% url 'attendance' %}" class="reset-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="filter-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.event_name }} | Event Details</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/events.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Event Management</h2>
+        </div>
+
+        <nav>
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'events' %}" class="nav-link active">Events</a>
+            <a href="{% url 'announcements' %}" class="nav-link">Announcements</a>
+            <a href="{% url 'participants' %}" class="nav-link">Participants</a>
+            <a href="{% url 'attendance' %}" class="nav-link">Attendance</a>
+            <a href="{% url 'reports' %}" class="nav-link">Reports</a>
+            <a href="{% url 'settings' %}" class="nav-link">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Event Details</h2>
+            <p>Welcome, {{ request.user.username }}</p>
+        </header>
+
+        <section class="events-content">
+
+            <div class="event-form-container">
+
+                <h2>{{ event.event_name }}</h2>
+                <p>Complete information about this event.</p>
+
+                <h3>Basic Information</h3>
+
+                <p><strong>Description:</strong>
+                    {{ event.description|default:"No description provided" }}
+                </p>
+
+                <p><strong>Date:</strong>
+                    {{ event.event_date|date:"F d, Y" }}
+                </p>
+
+                <p><strong>Start Time:</strong>
+                    {{ event.start_time|time:"h:i A" }}
+                </p>
+
+                <p><strong>End Time:</strong>
+                    {{ event.end_time|time:"h:i A" }}
+                </p>
+
+                <h3>Event Location</h3>
+
+                <p><strong>Venue:</strong> {{ event.venue }}</p>
+
+                <p><strong>Latitude:</strong> {{ event.latitude }}</p>
+
+                <p><strong>Longitude:</strong> {{ event.longitude }}</p>
+
+                <p><strong>Attendance Radius:</strong>
+                    {{ event.attendance_radius }} meters
+                </p>
+
+                <h3>Event Status</h3>
+
+                <p><strong>Status:</strong> {{ event.status }}</p>
+
+                <div class="form-actions">
+                    <a href="{% url 'events' %}" class="cancel-btn">
+                        Back to Events
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

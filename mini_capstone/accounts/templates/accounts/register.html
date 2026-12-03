@@ -1,0 +1,115 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- REGISTER FORM -->
+    <div class="form-panel">
+
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <h2>Regis<span>ter</span></h2>
+                <p>CREATE YOUR ACCOUNT</p>
+            </div>
+        </div>
+
+        <div class="form-content">
+
+            <h1>Create Account</h1>
+            <p class="subtitle">
+                Join us today and get started.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="input-group">
+
+                        <label>{{ field.label }}</label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </p>
+
+        </div>
+
+        <p class="footer-text">
+            © 2026 Glassify. All rights reserved.
+        </p>
+
+    </div>
+
+    <!-- RIGHT INFORMATION PANEL -->
+    <div class="visual-panel register-visual">
+
+        <div class="visual-overlay"></div>
+
+        <div class="visual-content">
+
+            <span class="tagline">A NEW EXPERIENCE</span>
+
+            <h1>
+                Start Your<br>
+                Journey Today.
+            </h1>
+
+            <p>
+                Create your account and discover a simpler,
+                more beautiful way to get started.
+            </p>
+
+            <div class="visual-decoration">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+            </div>
+
+            <div class="visual-bottom">
+                <span>01 — CREATE</span>
+                <span>WELCOME ABOARD</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

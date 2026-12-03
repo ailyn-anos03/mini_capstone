@@ -1,0 +1,371 @@
+
+/* ==============================
+   REPORTS PAGE
+============================== */
+
+.report-section {
+    margin-bottom: 28px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h3,
+.reports-header h3 {
+    font-size: 20px;
+    color: #292943;
+    margin-bottom: 5px;
+}
+
+.section-heading p,
+.reports-header p {
+    font-size: 13px;
+    color: #888;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.report-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.report-card p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.report-card h2 {
+    font-size: 29px;
+    color: #292943;
+    margin-bottom: 8px;
+}
+
+.report-card span {
+    font-size: 12px;
+    color: #999;
+}
+
+.report-card.purple {
+    border-top: 4px solid #5545c7;
+}
+
+.report-card.blue {
+    border-top: 4px solid #4285e8;
+}
+
+.report-card.green {
+    border-top: 4px solid #28a879;
+}
+
+.report-card.orange {
+    border-top: 4px solid #f0a33a;
+}
+
+.report-card.red {
+    border-top: 4px solid #e35b5b;
+}
+
+
+/* ==============================
+   ATTENDANCE RATE
+============================== */
+
+.attendance-rate-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.attendance-rate-card h3 {
+    color: #292943;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.attendance-rate-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+.attendance-rate-card h2 {
+    color: #5545c7;
+    font-size: 30px;
+}
+
+.student-total {
+    max-width: 350px;
+}
+
+
+/* ==============================
+   REPORTS CONTAINER
+============================== */
+
+.reports-container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+.reports-header {
+    margin-bottom: 22px;
+}
+
+
+/* ==============================
+   FILTERS
+============================== */
+
+.report-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 22px;
+}
+
+.report-filters select,
+.report-filters input {
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #444;
+    background: #fff;
+    min-width: 145px;
+    outline: none;
+}
+
+.report-filters select:focus,
+.report-filters input:focus {
+    border-color: #5545c7;
+}
+
+.date-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.date-filter label {
+    font-size: 12px;
+    color: #777;
+}
+
+.filter-btn,
+.reset-btn {
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.filter-btn {
+    background: #5545c7;
+    color: white;
+}
+
+.filter-btn:hover {
+    background: #4435ae;
+}
+
+.reset-btn {
+    background: #f1f1f5;
+    color: #555;
+}
+
+.reset-btn:hover {
+    background: #e6e6ed;
+}
+
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.reports-table thead {
+    background: #f7f7fb;
+}
+
+.reports-table th {
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 12px;
+    color: #777;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reports-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #555;
+}
+
+.reports-table td strong {
+    display: block;
+    color: #292943;
+    margin-bottom: 4px;
+}
+
+.reports-table td small {
+    display: block;
+    color: #999;
+    font-size: 11px;
+}
+
+.reports-table tbody tr:hover {
+    background: #fafaff;
+}
+
+
+/* ==============================
+   STATUS
+============================== */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status.present {
+    background: #e4f7ee;
+    color: #21966a;
+}
+
+.status.late {
+    background: #fff2df;
+    color: #d58a24;
+}
+
+.status.absent {
+    background: #fdeaea;
+    color: #d94b4b;
+}
+
+
+/* ==============================
+   EMPTY RECORDS
+============================== */
+
+.empty-records {
+    text-align: center;
+    padding: 35px !important;
+    color: #999 !important;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.report-footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+
+    .report-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .report-card {
+        padding: 17px;
+    }
+
+    .report-card h2 {
+        font-size: 24px;
+    }
+
+    .reports-container {
+        padding: 17px;
+    }
+
+    .report-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-filters select,
+    .report-filters input,
+    .filter-btn,
+    .reset-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .attendance-rate-card h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-rate-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
