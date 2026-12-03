@@ -304,58 +304,160 @@ body {
     font-size: 13px;
 }
 
-/* RESPONSIVE DESIGN */
+
+/* HAMBURGER BUTTON */
+
+#sidebar-toggle {
+    display: none;
+    border: none;
+    background: #2459a6;
+    color: white;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* SIDEBAR CLOSE BUTTON */
+
+.sidebar-close {
+    display: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* SIDEBAR OVERLAY */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* TABLET */
 
 @media (max-width: 900px) {
-    .sidebar {
-        width: 210px;
-    }
-
-    .main-content {
-        padding: 25px;
-    }
-
     .stats-container {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 600px) {
+/* MOBILE AND TABLET SIDEBAR */
+
+@media (max-width: 768px) {
+
     .dashboard-container {
-        flex-direction: column;
+        display: block;
+        width: 100%;
     }
+
+    /* SIDEBAR DRAWER */
 
     .sidebar {
-        width: 100%;
-        padding: 18px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        max-width: 85%;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 1001;
+        padding: 25px 20px;
+        overflow-y: auto;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition: transform 0.3s ease,
+                    visibility 0.3s ease;
+
+        box-shadow: none;
     }
 
+    .sidebar.open {
+        transform: translateX(0);
+        visibility: visible;
+        box-shadow: 5px 0 25px rgba(0,0,0,0.2);
+    }
+
+    /* SIDEBAR CONTENT */
+
     .logo {
-        margin-bottom: 18px;
+        margin-bottom: 30px;
     }
 
     .sidebar nav {
-        flex-direction: row;
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .sidebar-bottom {
-        margin-top: 15px;
-        flex-direction: row;
+        margin-top: auto;
+        flex-direction: column;
+        gap: 8px;
     }
 
+    .sidebar-close {
+        display: block;
+        margin-left: auto;
+        margin-bottom: 15px;
+    }
+
+    /* OVERLAY */
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 1000;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: opacity 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* MAIN CONTENT */
+
     .main-content {
-        padding: 20px 15px;
+        width: 100%;
+        padding: 25px;
+    }
+
+    /* TOPBAR */
+
+    #sidebar-toggle {
+        display: inline-flex;
     }
 
     .topbar {
-        align-items: flex-start;
+        align-items: center;
+        justify-content: flex-start;
         gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .student-info {
+        margin-left: auto;
     }
 
     .student-info span {
         display: none;
     }
+
+    /* EVENT CARDS */
 
     .event-card {
         gap: 12px;
@@ -367,6 +469,40 @@ body {
         padding: 6px 8px;
     }
 }
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .stats-container {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .event-card {
+        flex-wrap: wrap;
+    }
+}
+
 
 
 

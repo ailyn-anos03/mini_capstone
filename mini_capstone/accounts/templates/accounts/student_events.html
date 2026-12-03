@@ -1,0 +1,210 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Events | Event Connect</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/student_events.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebar-overlay"
+        onclick="closeSidebar()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button
+            type="button"
+            class="sidebar-close"
+            onclick="closeSidebar()"
+            aria-label="Close navigation menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <h2>EVENT CONNECT</h2>
+            <p>Student Portal</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_events' %}" class="active">Events</a>
+            <a href="{% url 'student_announcements' %}">Announcements</a>
+            <a href="{% url 'student_attendance' %}">My Attendance</a>
+            <a href="#">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'change_password' %}">Change Password</a>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="dashboard-heading">
+
+                <button
+                    type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <div>
+                    <h2>Student Events</h2>
+                    <p>Explore upcoming and ongoing campus events.</p>
+                </div>
+
+            </div>
+
+            <div class="student-info">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="welcome-section">
+            <h2>Discover Events</h2>
+            <p>
+                Stay updated with campus activities, explore upcoming events,
+                and see what's happening in your school.
+            </p>
+        </section>
+
+        <!-- EVENTS SECTION -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Events</h2>
+                    <p>Browse the events organized by your campus.</p>
+                </div>
+            </div>
+
+            <div class="event-list">
+
+                {% for event in events %}
+
+                    <div class="event-card">
+
+                        <div class="event-date">
+                            <strong>{{ event.event_date|date:"d" }}</strong>
+                            <span>{{ event.event_date|date:"M" }}</span>
+                        </div>
+
+                        <div class="event-details">
+
+                            <h3>{{ event.event_name }}</h3>
+
+                            <p>
+                                <span class="detail-icon">&#128197;</span>
+                                {{ event.event_date|date:"F d, Y" }}
+                            </p>
+
+                            <p>
+                                <span class="detail-icon">&#128336;</span>
+                                {{ event.start_time|time:"h:i A" }}
+                                -
+                                {{ event.end_time|time:"h:i A" }}
+                            </p>
+
+                            <p>
+                                <span class="detail-icon">&#128205;</span>
+                                {{ event.venue }}
+                            </p>
+
+                        </div>
+
+                        <div class="event-status">
+                            <span class="status {{ event.status|lower }}">
+                                {{ event.status }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        <div class="empty-icon">&#128197;</div>
+                        <h3>No Events Available</h3>
+                        <p>
+                            There are currently no events to display.
+                            Please check again later.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SIDEBAR SCRIPT -->
+<script>
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+const sidebarToggle = document.getElementById("sidebar-toggle");
+
+function toggleSidebar() {
+    if (sidebar.classList.contains("open")) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("active");
+    sidebarToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+</script>
+
+</body>
+</html>

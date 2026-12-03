@@ -1,32 +1,33 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Dashboard</title>
-</head>
-<body>
-    <h1>Welcome, Student!</h1>
-    <p>You are logged in as a student.</p>
-
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
+
+    <title>Student Dashboard | Event Connect</title>
+
     <link rel="stylesheet" href="{% static 'accounts/css/student_dashboard.css' %}">
 </head>
 <body>
 
 <div class="dashboard-container">
 
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar"> 
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button"
+                class="sidebar-close"
+                onclick="toggleSidebar()"
+                aria-label="Close menu">
+            &times;
+        </button>
+
         <div class="logo">
             <h2>EVENT CONNECT</h2>
             <p>Student Portal</p>
@@ -34,26 +35,40 @@
 
         <nav>
             <a href="{% url 'student_dashboard' %}" class="active">Dashboard</a>
-            <a href="{% url 'events' %}">Events</a>
-            <a href="{% url 'announcements' %}">Announcements</a>
+            <a href="{% url 'student_events' %}">Events</a>
+            <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}">My Attendance</a>
             <a href="#">My Profile</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="{% url 'change_password' %}"> Change Password</a>
+            <a href="{% url 'change_password' %}">Change Password</a>
             <a href="{% url 'logout' %}" class="logout">Logout</a>
         </div>
+
     </aside>
 
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- HEADER -->
         <header class="topbar">
-            <div>
+
+            <button type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div class="dashboard-heading">
                 <h2>Dashboard</h2>
-                <p>Welcome back, {{ request.user.first_name|default:request.user.username }}!</p>
+                <p>
+                    Welcome back,
+                    {{ request.user.first_name|default:request.user.username }}!
+                </p>
             </div>
 
             <div class="student-info">
@@ -62,6 +77,7 @@
                 </div>
                 <span>{{ request.user.username }}</span>
             </div>
+
         </header>
 
 
@@ -71,7 +87,7 @@
             <div class="stat-card">
                 <div class="stat-icon blue">▦</div>
                 <div>
-                    <h3>{{ total_events }}</h3>
+                    <h3>{{ total_events|default:0 }}</h3>
                     <p>Total Events</p>
                 </div>
             </div>
@@ -79,7 +95,7 @@
             <div class="stat-card">
                 <div class="stat-icon orange">◷</div>
                 <div>
-                    <h3>{{ upcoming_count }}</h3>
+                    <h3>{{ upcoming_count|default:0 }}</h3>
                     <p>Upcoming Events</p>
                 </div>
             </div>
@@ -87,7 +103,7 @@
             <div class="stat-card">
                 <div class="stat-icon green">✓</div>
                 <div>
-                    <h3>{{ ongoing_count }}</h3>
+                    <h3>{{ ongoing_count|default:0 }}</h3>
                     <p>Ongoing Events</p>
                 </div>
             </div>
@@ -97,6 +113,7 @@
 
         <!-- UPCOMING EVENTS -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>Upcoming Events</h2>
@@ -104,13 +121,14 @@
                 </div>
 
                 <a href="{% url 'events' %}" class="view-all">
-                    View Events
+                    View All Events
                 </a>
             </div>
 
             <div class="event-list">
 
                 {% for event in upcoming_events %}
+
                     <div class="event-card">
 
                         <div class="event-date">
@@ -119,15 +137,21 @@
                         </div>
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
 
                             <p>
+                                <strong>Time:</strong>
                                 {{ event.start_time|time:"h:i A" }}
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
 
-                            <p>{{ event.venue }}</p>
+                            <p>
+                                <strong>Venue:</strong>
+                                {{ event.venue }}
+                            </p>
+
                         </div>
 
                         <span class="status upcoming">
@@ -137,28 +161,37 @@
                     </div>
 
                 {% empty %}
+
                     <div class="empty-state">
                         <h3>No Upcoming Events</h3>
-                        <p>There are currently no scheduled events.</p>
+                        <p>
+                            There are currently no upcoming events.
+                            Please check again later.
+                        </p>
                     </div>
+
                 {% endfor %}
 
             </div>
+
         </section>
 
 
         <!-- ONGOING EVENTS -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>Ongoing Events</h2>
                     <p>Events currently taking place.</p>
                 </div>
+
             </div>
 
             <div class="event-list">
 
                 {% for event in ongoing_events %}
+
                     <div class="event-card">
 
                         <div class="event-date ongoing-date">
@@ -167,13 +200,21 @@
                         </div>
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
-                            <p>{{ event.venue }}</p>
+
                             <p>
+                                <strong>Time:</strong>
                                 {{ event.start_time|time:"h:i A" }}
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
+
+                            <p>
+                                <strong>Venue:</strong>
+                                {{ event.venue }}
+                            </p>
+
                         </div>
 
                         <span class="status active">
@@ -183,17 +224,78 @@
                     </div>
 
                 {% empty %}
+
                     <div class="empty-state">
                         <h3>No Ongoing Events</h3>
-                        <p>No events are currently taking place.</p>
+                        <p>
+                            There are currently no ongoing events.
+                        </p>
                     </div>
+
                 {% endfor %}
 
             </div>
+
+        </section>
+
+
+        <!-- VIEW ALL EVENTS -->
+        <section class="content-section dashboard-footer">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Discover More Events</h2>
+                    <p>Explore all campus activities and upcoming events.</p>
+                </div>
+
+                <a href="{% url 'events' %}" class="view-all">
+                    Browse Events
+                </a>
+            </div>
+
         </section>
 
     </main>
+
 </div>
+
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        const isOpen = sidebar.classList.toggle('open');
+
+        overlay.classList.toggle('active', isOpen);
+
+        toggleButton.setAttribute('aria-expanded', isOpen);
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    }
+
+
+    // CLOSE SIDEBAR USING ESCAPE KEY
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
