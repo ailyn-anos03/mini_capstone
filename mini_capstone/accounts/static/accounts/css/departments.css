@@ -13,12 +13,14 @@
 .page-heading h1 {
     color: #292943;
     font-size: 25px;
+    font-weight: 600;
     margin-bottom: 6px;
 }
 
+
 .page-heading p {
     color: #777;
-    font-size: 14px;
+    font-size: 20px;
 }
 
 /* ==============================
@@ -348,4 +350,490 @@ tbody tr:hover {
 .status-inactive {
     background: #ffe8e8;
     color: #d93636;
+}
+
+
+/* MAIN LAYOUT */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+    padding: 25px;
+}
+
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.header-left h2 {
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+/* AVATAR - STAY ON THE RIGHT */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.admin-profile > div:first-child {
+    text-align: right;
+}
+
+.admin-profile strong {
+    display: block;
+    white-space: nowrap;
+}
+
+.admin-profile small {
+    display: block;
+    color: #888;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #51418b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* HAMBURGER */
+#sidebar-toggle {
+    display: none;
+    background: #51418b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    #sidebar-toggle {
+        display: block;
+    }
+
+    .topbar {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .header-left {
+        flex: 1;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .header-left h2 {
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    .admin-profile {
+        flex-shrink: 0;
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .admin-profile strong {
+        font-size: 11px;
+    }
+
+    .admin-profile small {
+        font-size: 9px;
+    }
+
+    .avatar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .header-left h2 {
+        font-size: 14px;
+    }
+
+    .admin-profile strong {
+        font-size: 10px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+}
+
+/* AVATAR RIGHT */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.admin-profile strong {
+    display: block;
+}
+
+.admin-profile small {
+    display: block;color: #888;
+    margin-top: 4px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #51418b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* HAMBURGER */
+#sidebar-toggle {
+    display: none;
+    background: #51418b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* DEPARTMENT CONTENT */
+.content {
+    width: 100%;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.department-card {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    #sidebar-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .topbar {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .header-left {
+        flex: 1;
+    }
+
+    .header-left h2 {
+        font-size: 17px;
+    }
+
+    .header-left p {
+        font-size: 11px;
+    }
+
+    .admin-profile {
+        gap: 7px;
+    }
+
+    .admin-profile strong {
+        font-size: 12px;
+    }
+
+    .admin-profile small {
+        font-size: 10px;
+    }
+
+    .avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .page-heading {
+        flex-wrap: wrap;
+    }
+
+    .department-card {
+        padding: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .topbar {
+        gap: 8px;
+    }
+
+    .header-left {
+        gap: 8px;
+    }
+
+    .header-left h2 {
+        font-size: 15px;
+    }
+
+    .admin-profile {
+        gap: 5px;
+    }
+
+    .admin-profile strong {
+        font-size: 10px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .add-btn {
+        font-size: 12px;
+    }
+}
+
+
+/* MAIN LAYOUT */
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+    padding: 25px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.header-left h2 {
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+/* AVATAR - STAY ON THE RIGHT */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.admin-profile > div:first-child {
+    text-align: right;
+}
+
+.admin-profile strong {
+    display: block;
+    white-space: nowrap;
+}
+
+.admin-profile small {
+    display: block;
+    color: #888;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #51418b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* HAMBURGER */
+#sidebar-toggle {
+    display: none;
+    background: #51418b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    #sidebar-toggle {
+        display: block;
+    }
+
+    .topbar {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .header-left {
+        flex: 1;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .header-left h2 {
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    .admin-profile {
+        flex-shrink: 0;
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .admin-profile strong {
+        font-size: 11px;
+    }
+
+    .admin-profile small {
+        font-size: 9px;
+    }
+
+    .avatar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .header-left h2 {
+        font-size: 14px;
+    }
+
+    .admin-profile strong {
+        font-size: 10px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
 }

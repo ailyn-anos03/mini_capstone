@@ -5,79 +5,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Announcements | EventSys</title>
+    <title>Settings | EventSys</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
-    <link rel="stylesheet" href="{% static 'accounts/css/events.css' %}">
-    <link rel="stylesheet" href="{% static 'accounts/css/announcement.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/settings.css' %}">
 </head>
+
 <body>
 
 <div class="dashboard-container">
 
-    <aside class="sidebar">
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay"
+         id="sidebar-overlay"
+         onclick="toggleSidebar()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button"
+                class="sidebar-close"
+                onclick="toggleSidebar()"
+                aria-label="Close menu">
+            &times;
+        </button>
+
         <div class="logo">
             <div class="logo-icon">✦</div>
-            <h2>Event Management</h2>
+            <h2>EventSys</h2>
         </div>
 
-        <nav>
-            <a href="{% url 'admin_dashboard' %}" class="nav-link">▦ Dashboard</a>
-            <a href="{% url 'events' %}" class="nav-link">▣ Events</a>
-            <a href="{% url 'announcements' %}" class="nav-link active">📢 Announcements</a>
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{% url 'events' %}" class="nav-link">
+                ▣ Events
+            </a>
+
+            <a href="{% url 'announcements' %}" class="nav-link">
+                📢 Announcements
+            </a>
+
             <a href="{% url 'departments' %}" class="nav-link">
                 🏢 Departments
             </a>
-            <a href="{% url 'participants' %}" class="nav-link">♙ Participants</a>
-            <a href="{% url 'attendance' %}" class="nav-link">▤ Attendance</a>
-            <a href="{% url 'reports' %}" class="nav-link">▧ Reports</a>
-            <a href="{% url 'settings' %}" class="nav-link">⚙ Settings</a>
+
+            <a href="{% url 'participants' %}" class="nav-link">
+                ♙ Participants
+            </a>
+
+            <a href="{% url 'attendance' %}" class="nav-link">
+                ▤ Attendance
+            </a>
+
+            <a href="{% url 'reports' %}" class="nav-link">
+                ▧ Reports
+            </a>
+
+            <a href="{% url 'settings' %}" class="nav-link active">
+                ⚙ Settings
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
         </div>
+
     </aside>
 
-     <!-- MAIN CONTENT -->
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- HEADER -->
+        <!-- TOPBAR -->
         <header class="topbar">
 
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
+            <div class="topbar-left">
 
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
+                <button type="button"
+                        id="sidebar-toggle"
+                        class="menu-toggle"
+                        onclick="toggleSidebar()"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false">
+                    ☰
+                </button>
 
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
+                <div class="page-title">
+                    <h2>Settings</h2>
+                    <p>Manage student registration approvals.</p>
                 </div>
-                <div class="avatar">A</div>
+
             </div>
 
-        </header>
-        
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h2>Announcements</h2>
-                <p>Manage and publish announcements for students.</p>
-            </div>
-
+            <!-- ADMIN PROFILE -->
             <div class="admin-profile">
-                <div>
+
+                <div class="admin-info">
                     <strong>{{ request.user.username }}</strong>
                     <small>Administrator</small>
                 </div>
@@ -85,88 +116,226 @@
                 <div class="avatar">
                     {{ request.user.username|first|upper }}
                 </div>
+
             </div>
+
         </header>
 
-        <section class="events-content">
 
-            <div class="announcement-container">
+        <!-- SETTINGS CONTENT -->
+        <section class="settings-content">
 
-                <div class="announcement-heading">
-                    <div>
-                        <h2>Published Announcements</h2>
-                        <p>View all announcements published by the administrator.</p>
+            <div class="page-heading">
+                <h1>Student Registration Approval</h1>
+                <p>Review and manage student registration requests.</p>
+            </div>
+
+
+            <!-- MESSAGES -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <!-- PENDING REGISTRATIONS -->
+            <div class="registration-section">
+
+                <h2>Pending Registrations</h2>
+
+                {% for profile in pending_students %}
+
+                    <div class="student-card">
+
+                        <div class="student-info">
+
+                            <h3>
+                                {{ profile.student.get_full_name|default:profile.student.username }}
+                            </h3>
+
+                            <p>Username: {{ profile.student.username }}</p>
+
+                            <p>
+                                Email:
+                                {{ profile.student.email|default:"Not provided" }}
+                            </p>
+
+                            <p>Department: {{ profile.department.name }}</p>
+
+                            <p>Section: {{ profile.section.name }}</p>
+
+                            <p>
+                                Registered:
+                                {{ profile.created_at|date:"M d, Y" }}
+                            </p>
+
+                        </div>
+
+                        <div class="student-actions">
+
+                            <form method="POST"
+                                  action="{% url 'approve_student' profile.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="approve-btn">
+                                    Approve
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{% url 'reject_student' profile.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="reject-btn">
+                                    Reject
+                                </button>
+                            </form>
+
+                        </div>
+
                     </div>
 
-                    <a href="{% url 'add_announcement' %}" class="publish-btn">
-                        + Add Announcement
-                    </a>
-                </div>
+                {% empty %}
 
-                <div class="announcement-list">
+                    <div class="empty-state">
+                        No pending student registrations.
+                    </div>
 
-                    {% for announcement in announcements %}
+                {% endfor %}
 
-                        <div class="announcement-card">
+            </div>
 
-                            <h3>{{ announcement.title }}</h3>
 
-                            <p>{{ announcement.content }}</p>
+            <!-- APPROVED STUDENTS -->
+            <div class="registration-section">
 
-                            {% if announcement.event %}
-                                <small>
-                                    Related Event: {{ announcement.event.event_name }}
-                                </small>
-                                <br>
-                            {% endif %}
+                <h2>Approved Students</h2>
 
-                            <small>
-                                Posted on:
-                                {{ announcement.created_at|date:"F d, Y - h:i A" }}
-                            </small>
+                {% for profile in approved_students %}
 
-                            <!-- ANNOUNCEMENT ACTIONS -->
-                            <div class="announcement-actions">
+                    <div class="student-card">
 
-                                <a href="{% url 'edit_announcement' announcement.id %}"
-                                   class="edit-announcement-btn">
-                                    Edit
-                                </a>
+                        <div class="student-info">
 
-                                <form method="POST"
-                                      action="{% url 'delete_announcement' announcement.id %}"
-                                      onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+                            <h3>
+                                {{ profile.student.get_full_name|default:profile.student.username }}
+                            </h3>
 
-                                    {% csrf_token %}
+                            <p>Username: {{ profile.student.username }}</p>
 
-                                    <button type="submit" class="delete-announcement-btn">
-                                        Delete
-                                    </button>
+                            <p>
+                                Email:
+                                {{ profile.student.email|default:"Not provided" }}
+                            </p>
 
-                                </form>
+                            <p>Department: {{ profile.department.name }}</p>
 
-                            </div>
+                            <p>Section: {{ profile.section.name }}</p>
 
                         </div>
 
-                    {% empty %}
+                        <span class="status-approved">
+                            Approved
+                        </span>
 
-                        <div class="announcement-empty">
-                            <h3>No Announcements Yet</h3>
-                            <p>There are currently no published announcements.</p>
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        No approved students yet.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- REJECTED REGISTRATIONS -->
+            <div class="registration-section">
+
+                <h2>Rejected Registrations</h2>
+
+                {% for profile in rejected_students %}
+
+                    <div class="student-card">
+
+                        <div class="student-info">
+
+                            <h3>
+                                {{ profile.student.get_full_name|default:profile.student.username }}
+                            </h3>
+
+                            <p>Username: {{ profile.student.username }}</p>
+
+                            <p>
+                                Email:
+                                {{ profile.student.email|default:"Not provided" }}
+                            </p>
+
+                            <p>Department: {{ profile.department.name }}</p>
+
+                            <p>Section: {{ profile.section.name }}</p>
+
                         </div>
 
-                    {% endfor %}
+                        <span class="status-rejected">
+                            Rejected
+                        </span>
 
-                </div>
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        No rejected registrations.
+                    </div>
+
+                {% endfor %}
 
             </div>
 
         </section>
 
     </main>
+
 </div>
+
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+
+function toggleSidebar() {
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    const button = document.getElementById("sidebar-toggle");
+
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("active");
+
+    const isOpen = sidebar.classList.contains("open");
+
+    button.setAttribute("aria-expanded", isOpen);
+
+    document.body.style.overflow = isOpen ? "hidden" : "";
+
+}
+
+
+// CLOSE SIDEBAR USING ESCAPE KEY
+document.addEventListener("keydown", function(event) {
+
+    const sidebar = document.getElementById("sidebar");
+
+    if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        toggleSidebar();
+    }
+
+});
+
+</script>
 
 </body>
 </html>
-```
