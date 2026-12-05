@@ -177,3 +177,148 @@
     }
 
 }
+
+
+/* PARTICIPANTS PAGE RESPONSIVE FIX */
+
+.participants-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.participants-heading h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.participants-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.summary-card {
+    min-width: 0;
+}
+
+.participants-table-container {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.participants-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.participants-table th,
+.participants-table td {
+    padding: 14px;
+    white-space: nowrap;
+}
+
+/* TABLET */
+@media screen and (max-width: 1024px) {
+
+    .participants-content {
+        padding: 22px;
+    }
+
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+
+    .participants-content {
+        padding: 18px 12px;
+    }
+
+    .participants-heading h1 {
+        font-size: 21px;
+    }
+
+    .participants-heading p {
+        font-size: 13px;
+    }
+
+    .participants-summary {
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .participants-table-container {
+        padding: 14px;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar-left h2 {
+        font-size: 17px;
+    }
+
+    .topbar-left p {
+        font-size: 11px;
+    }
+
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 480px) {
+
+    .participants-content {
+        padding: 14px 10px;
+    }
+
+    .participants-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .summary-card h3 {
+        font-size: 21px;
+    }
+
+    .summary-card p {
+        font-size: 11px;
+    }
+
+    .participants-heading h1 {
+        font-size: 19px;
+    }
+
+    .participants-table-container {
+        padding: 10px;
+    }
+
+    .admin-profile small {
+        font-size: 10px;
+    }
+
+}

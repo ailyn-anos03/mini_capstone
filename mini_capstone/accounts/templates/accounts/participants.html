@@ -11,10 +11,16 @@
     <link rel="stylesheet" href="{% static 'accounts/css/admin_layout.css' %}">
     <link rel="stylesheet" href="{% static 'accounts/css/participants.css' %}">
 </head>
+
 <body>
 
 <div class="dashboard-container">
 
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
         <button type="button" class="sidebar-close"
@@ -64,25 +70,39 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="{% url 'logout' %}" class="nav-link">↪ Logout</a>
+            <a href="{% url 'logout' %}" class="nav-link">
+                ↪ Logout
+            </a>
         </div>
 
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
 
             <div class="topbar-left">
-                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="sidebar-toggle"
+                        onclick="toggleSidebar()"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false">
+                    ☰
+                </button>
 
                 <div>
                     <h2>Participants</h2>
                     <p>Manage registered students.</p>
                 </div>
+
             </div>
 
             <div class="admin-profile">
+
                 <div>
                     <strong>{{ request.user.username }}</strong>
                     <small>Administrator</small>
@@ -91,10 +111,12 @@
                 <div class="avatar">
                     {{ request.user.username|first|upper }}
                 </div>
+
             </div>
 
         </header>
 
+        <!-- PARTICIPANTS CONTENT -->
         <section class="participants-content">
 
             <div class="participants-heading">
@@ -104,7 +126,9 @@
                 </div>
             </div>
 
+            <!-- SUMMARY CARDS -->
             <div class="participants-summary">
+
                 <div class="summary-card">
                     <h3>{{ students.count }}</h3>
                     <p>Total Registrations</p>
@@ -114,8 +138,10 @@
                     <h3>{{ students|length }}</h3>
                     <p>Student Profiles</p>
                 </div>
+
             </div>
 
+            <!-- STUDENT TABLE -->
             <div class="participants-table-container">
 
                 <div class="table-heading">
@@ -142,43 +168,43 @@
 
                             {% for profile in students %}
 
-                                <tr>
-                                    <td>
-                                        {{ profile.student.get_full_name|default:profile.student.username }}
-                                    </td>
+                            <tr>
+                                <td>
+                                    {{ profile.student.get_full_name|default:profile.student.username }}
+                                </td>
 
-                                    <td>{{ profile.student.username }}</td>
+                                <td>{{ profile.student.username }}</td>
 
-                                    <td>
-                                        {{ profile.student.email|default:"—" }}
-                                    </td>
+                                <td>
+                                    {{ profile.student.email|default:"—" }}
+                                </td>
 
-                                    <td>{{ profile.department.name }}</td>
+                                <td>{{ profile.department.name|default:"—" }}</td>
 
-                                    <td>{{ profile.section.name }}</td>
+                                <td>{{ profile.section.name|default:"—" }}</td>
 
-                                    <td>
-                                        {{ profile.created_at|date:"M d, Y" }}
-                                    </td>
+                                <td>
+                                    {{ profile.created_at|date:"M d, Y" }}
+                                </td>
 
-                                    <td>
-                                        {% if profile.approval_status == 'Approved' %}
-                                            <span class="status approved">Approved</span>
-                                        {% elif profile.approval_status == 'Pending' %}
-                                            <span class="status pending">Pending</span>
-                                        {% else %}
-                                            <span class="status rejected">Rejected</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
+                                <td>
+                                    {% if profile.approval_status == 'Approved' %}
+                                        <span class="status approved">Approved</span>
+                                    {% elif profile.approval_status == 'Pending' %}
+                                        <span class="status pending">Pending</span>
+                                    {% else %}
+                                        <span class="status rejected">Rejected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
 
                             {% empty %}
 
-                                <tr>
-                                    <td colspan="7" class="empty-table">
-                                        No registered students found.
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    No registered students found.
+                                </td>
+                            </tr>
 
                             {% endfor %}
 
@@ -196,11 +222,39 @@
 
 </div>
 
+<!-- SIDEBAR JAVASCRIPT -->
 <script>
 function toggleSidebar() {
-    document.getElementById("sidebar").classList.toggle("active");
-    document.getElementById("sidebar-overlay")?.classList.toggle("active");
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    const button = document.getElementById("sidebar-toggle");
+
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("active");
+
+    const isOpen = sidebar.classList.contains("open");
+
+    if (button) {
+        button.setAttribute("aria-expanded", isOpen);
+    }
+
+    document.body.style.overflow = isOpen ? "hidden" : "";
 }
+
+// Close sidebar using Escape key
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        const sidebar = document.getElementById("sidebar");
+
+        if (sidebar.classList.contains("open")) {
+            toggleSidebar();
+        }
+    }
+
+});
 </script>
 
 </body>
