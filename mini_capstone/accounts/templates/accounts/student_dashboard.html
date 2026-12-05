@@ -109,26 +109,7 @@
             </div>
 
         </section>
-
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
+        
             <div class="admin-profile">
                 <div>
                     <strong>{{ request.user.username }}</strong>
@@ -152,22 +133,7 @@
             <h2>Manage Sections</h2>
 
         </header>
-
-        <section class="content">
-
-            <!-- BACK BUTTON -->
-            <a href="{% url 'departments' %}" class="cancel-btn">
-                ← Back to Departments
-            </a>
-
-            <!-- DEPARTMENT INFORMATION -->
-            <div class="page-heading" style="margin-top: 25px;">
-                <div>
-                    <h1>{{ department.name }}</h1>
-                    <p>Manage the sections under this department.</p>
-                </div>
-            </div>
-            
+        
         <!-- UPCOMING EVENTS -->
         <section class="content-section">
 
