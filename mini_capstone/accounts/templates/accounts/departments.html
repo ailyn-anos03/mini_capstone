@@ -1,6 +1,5 @@
 
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,22 +12,17 @@
     <link rel="stylesheet" href="{% static 'accounts/css/departments.css' %}">
 </head>
 
-
-
 <body>
 
 <div class="dashboard-container">
 
-    <!-- SIDEBAR -->
-
     <!-- SIDEBAR OVERLAY -->
     <div class="sidebar-overlay" id="sidebar-overlay"
-        onclick="toggleSidebar()"></div>
+         onclick="toggleSidebar()"></div>
 
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 
-        <!-- CLOSE BUTTON -->
         <button type="button" class="sidebar-close"
                 onclick="toggleSidebar()" aria-label="Close menu">
             &times;
@@ -83,23 +77,23 @@
 
     </aside>
 
-     <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- HEADER -->
+        <!-- TOPBAR -->
         <header class="topbar">
 
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
+            <div class="header-left">
 
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
+                <button type="button" id="sidebar-toggle"
+                        onclick="toggleSidebar()"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <h2>Department Management</h2>
+
             </div>
 
             <div class="admin-profile">
@@ -107,39 +101,24 @@
                     <strong>{{ request.user.username }}</strong>
                     <small>Administrator</small>
                 </div>
-                <div class="avatar">A</div>
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
             </div>
 
         </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <header class="topbar">
-            <h2>Department Management</h2>
-        </header>
-
-        <section class="content">
-
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
+        <!-- PAGE CONTENT -->
+        <div class="department-content">
 
             <div class="page-heading">
-                <div>
-                    <h1>Departments</h1>
-                    <p>Manage the departments registered in your school.</p>
-                </div>
-
-                    <a href="{% url 'add_department' %}" class="add-btn">
-                        + Add Department
-                    </a>
+                <a href="{% url 'add_department' %}" class="add-btn">
+                    + Add Department
+                </a>
             </div>
 
+            <!-- DEPARTMENT CARD -->
             <div class="department-card">
 
                 <div class="card-header">
@@ -165,6 +144,7 @@
                             {% for department in departments %}
 
                             <tr>
+                                <td>{{ forloop.counter }}</td>
                                 <td>{{ department.name }}</td>
 
                                 <td>
@@ -175,30 +155,34 @@
                                     {% endif %}
                                 </td>
 
-                                <td>{{ department.created_at|date:"M d, Y" }}</td>
-
                                 <td>
+                                    {{ department.created_at|date:"M d, Y" }}
+                                </td>
+
+                                <td class="action-buttons">
+
                                     <a href="{% url 'manage_sections' department.id %}"
-                                    class="edit-btn">
+                                       class="edit-btn">
                                         Manage Sections
                                     </a>
 
                                     <a href="{% url 'edit_department' department.id %}"
-                                    class="edit-btn">
+                                       class="edit-btn">
                                         Edit
                                     </a>
 
                                     <a href="{% url 'delete_department' department.id %}"
-                                    class="delete-btn">
+                                       class="delete-btn">
                                         Delete
                                     </a>
+
                                 </td>
                             </tr>
 
                             {% empty %}
 
                             <tr>
-                                <td colspan="4" class="empty-message">
+                                <td colspan="5" class="empty-message">
                                     No departments have been added yet.
                                 </td>
                             </tr>
@@ -209,15 +193,13 @@
                     </table>
 
                 </div>
-
             </div>
 
-        </section>
+        </div>
 
     </main>
 
 </div>
-
 
 <script>
     function toggleSidebar() {
@@ -248,7 +230,6 @@
         }
     });
 </script>
-
 
 </body>
 </html>
