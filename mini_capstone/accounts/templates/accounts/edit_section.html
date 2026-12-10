@@ -76,6 +76,35 @@
 
     </aside>
 
+     <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <!-- HAMBURGER BUTTON -->
+            <button type="button" id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, Administrator!</p>
+            </div>
+
+            <div class="admin-profile">
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
     <main class="main-content">
 
         <header class="topbar">

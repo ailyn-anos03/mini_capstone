@@ -47,6 +47,10 @@
                 📢 Announcements
             </a>
 
+            <a href="{% url 'departments' %}" class="nav-link">
+                🏢 Departments
+            </a>
+
             <a href="{% url 'participants' %}" class="nav-link">
                 ♙ Participants
             </a>
@@ -74,6 +78,35 @@
     </aside>
 
 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button" id="sidebar-toggle"
+                    class="sidebar-toggle" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h2>Manage Sections</h2>
+
+        </header>
+
+        <section class="content">
+
+            <!-- BACK BUTTON -->
+            <a href="{% url 'departments' %}" class="cancel-btn">
+                ← Back to Departments
+            </a>
+
+            <!-- DEPARTMENT INFORMATION -->
+            <div class="page-heading" style="margin-top: 25px;">
+                <div>
+                    <h1>{{ department.name }}</h1>
+                    <p>Manage the sections under this department.</p>
+                </div>
+            </div>
+            
     <!-- MAIN CONTENT -->
     <main class="main-content">
 

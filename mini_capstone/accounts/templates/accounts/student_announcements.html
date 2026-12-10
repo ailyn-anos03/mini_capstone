@@ -1,0 +1,212 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Event Connect</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/student_announcements.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebar-overlay"
+        onclick="closeSidebar()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button
+            type="button"
+            class="sidebar-close"
+            onclick="closeSidebar()"
+            aria-label="Close navigation menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <h2>EVENT CONNECT</h2>
+            <p>Student Portal</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_events' %}">Events</a>
+            <a href="{% url 'student_announcements' %}" class="active">Announcements</a>
+            <a href="{% url 'student_attendance' %}">My Attendance</a>
+            <a href="#">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'change_password' %}">Change Password</a>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="dashboard-heading">
+
+                <button
+                    type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <div>
+                    <h2>Announcements</h2>
+                    <p>Stay updated with the latest campus announcements.</p>
+                </div>
+
+            </div>
+
+            <!-- STUDENT PROFILE -->
+            <div class="student-info">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="welcome-section">
+            <h2>Stay Informed!</h2>
+
+            <p>
+                Check the latest announcements, important reminders,
+                and updates from your campus administrator.
+            </p>
+        </section>
+
+        <!-- ANNOUNCEMENTS SECTION -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Latest Announcements</h2>
+                    <p>
+                        Read the latest updates and important
+                        information from your administrator.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ANNOUNCEMENT LIST -->
+            <div class="announcement-list">
+
+                {% for announcement in announcements %}
+
+                    <div class="announcement-card">
+
+                        <h3>{{ announcement.title }}</h3>
+
+                        <p>
+                            {{ announcement.content|linebreaksbr }}
+                        </p>
+
+                        {% if announcement.event %}
+                            <div class="announcement-event">
+                                <small>
+                                    &#128197; Related Event:
+                                    {{ announcement.event.event_name }}
+                                </small>
+                            </div>
+                        {% endif %}
+
+                        <div class="announcement-date">
+                            <small>
+                                Posted on:
+                                {{ announcement.created_at|date:"F d, Y - h:i A" }}
+                            </small>
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <!-- EMPTY STATE -->
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            &#128227;
+                        </div>
+
+                        <h3>No Announcements Yet</h3>
+
+                        <p>
+                            There are currently no published announcements.
+                            Please check again later for campus updates.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SIDEBAR SCRIPT -->
+<script>
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+const sidebarToggle = document.getElementById("sidebar-toggle");
+
+function toggleSidebar() {
+    if (sidebar.classList.contains("open")) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("active");
+    sidebarToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+</script>
+
+</body>
+</html>

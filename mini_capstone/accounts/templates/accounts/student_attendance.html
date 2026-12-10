@@ -13,8 +13,24 @@
 
 <div class="dashboard-container">
 
+    <!-- SIDEBAR OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebar-overlay"
+        onclick="closeSidebar()">
+    </div>
+
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
+
+        <button
+            type="button"
+            class="sidebar-close"
+            onclick="closeSidebar()"
+            aria-label="Close navigation menu">
+            &times;
+        </button>
+
         <div class="logo">
             <h2>EVENT CONNECT</h2>
             <p>Student Portal</p>
@@ -22,8 +38,8 @@
 
         <nav>
             <a href="{% url 'student_dashboard' %}">Dashboard</a>
-            <a href="{% url 'events' %}">Events</a>
-            <a href="{% url 'announcements' %}">Announcements</a>
+            <a href="{% url 'student_events' %}">Events</a>
+            <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}" class="active">My Attendance</a>
             <a href="#">My Profile</a>
         </nav>
@@ -32,15 +48,32 @@
             <a href="{% url 'change_password' %}">Change Password</a>
             <a href="{% url 'logout' %}" class="logout">Logout</a>
         </div>
+
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
-            <div>
-                <h2>My Attendance</h2>
-                <p>View your attendance records and check in to events.</p>
+
+            <div class="dashboard-heading">
+
+                <button
+                    type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                    &#9776;
+                </button>
+
+                <div>
+                    <h2>My Attendance</h2>
+                    <p>View your attendance records and check in to events.</p>
+                </div>
+
             </div>
 
             <div class="student-info">
@@ -49,10 +82,42 @@
                 </div>
                 <span>{{ request.user.username }}</span>
             </div>
+
         </header>
 
+        
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button" id="sidebar-toggle"
+                    class="sidebar-toggle" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h2>Manage Sections</h2>
+
+        </header>
+
+        <section class="content">
+
+            <!-- BACK BUTTON -->
+            <a href="{% url 'departments' %}" class="cancel-btn">
+                ← Back to Departments
+            </a>
+
+            <!-- DEPARTMENT INFORMATION -->
+            <div class="page-heading" style="margin-top: 25px;">
+                <div>
+                    <h1>{{ department.name }}</h1>
+                    <p>Manage the sections under this department.</p>
+                </div>
+            </div>
+            
         <!-- AVAILABLE EVENTS -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>Available Events</h2>
@@ -61,11 +126,15 @@
             </div>
 
             <div class="event-list">
+
                 {% for event in available_events %}
+
                     <div class="event-card">
+
                         <div class="event-details">
                             <h3>{{ event.event_name }}</h3>
                             <p>{{ event.venue }}</p>
+
                             <p>
                                 {{ event.start_time|time:"h:i A" }}
                                 -
@@ -108,6 +177,18 @@
                                     </button>
 
                                 {% endif %}
+                            <span class="status">
+                                {{ event.status }}
+                            </span>
+
+                            {% if event.status == 'Ongoing' %}
+
+                                <button
+                                    type="button"
+                                    class="check-in-btn"
+                                    data-event-id="{{ event.id }}">
+                                    Check In
+                                </button>
 
                             {% else %}
 
@@ -118,18 +199,25 @@
                             {% endif %}
 
                         </div>
+
                     </div>
+
                 {% empty %}
+
                     <div class="empty-state">
                         <h3>No Available Events</h3>
                         <p>There are no events scheduled for today.</p>
                     </div>
+
                 {% endfor %}
+
             </div>
+
         </section>
 
         <!-- ATTENDANCE HISTORY -->
         <section class="content-section">
+
             <div class="section-heading">
                 <div>
                     <h2>My Attendance History</h2>
@@ -138,7 +226,9 @@
             </div>
 
             <div class="table-container">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Event</th>
@@ -149,10 +239,16 @@
                     </thead>
 
                     <tbody>
+
                         {% for record in attendance_records %}
+
                             <tr>
                                 <td>{{ record.event.event_name }}</td>
-                                <td>{{ record.event.event_date|date:"M d, Y" }}</td>
+
+                                <td>
+                                    {{ record.event.event_date|date:"M d, Y" }}
+                                </td>
+
                                 <td>
                                     {% if record.check_in_time %}
                                         {{ record.check_in_time|date:"M d, Y - h:i A" }}
@@ -160,34 +256,87 @@
                                         —
                                     {% endif %}
                                 </td>
+
                                 <td>
                                     <span class="status {{ record.status|lower }}">
                                         {{ record.status }}
                                     </span>
                                 </td>
                             </tr>
+
                         {% empty %}
+
                             <tr>
                                 <td colspan="4" class="empty-table">
                                     You don't have any attendance records yet.
                                 </td>
                             </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
 
     </main>
+
 </div>
 
 
-
+<!-- SIDEBAR SCRIPT -->
 <script>
 
-document.querySelectorAll('.attendance-btn').forEach(button => {
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+const sidebarToggle = document.getElementById("sidebar-toggle");
 
-    button.addEventListener('click', function () {
+function toggleSidebar() {
+    const isOpen = sidebar.classList.contains("open");
+
+    if (isOpen) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("active");
+    sidebarToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
+
+// Close sidebar when pressing Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+// Close sidebar after selecting a navigation link on mobile
+document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+</script>
+
+
+<!-- ATTENDANCE CHECK-IN SCRIPT -->
+<script>
+document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
 
         const eventId = this.dataset.eventId;
         const isCheckOut = this.classList.contains('check-out-btn');
@@ -214,13 +363,13 @@ document.querySelectorAll('.attendance-btn').forEach(button => {
 
         navigator.geolocation.getCurrentPosition(
 
-            function (position) {
+            function(position) {
 
                 const formData = new FormData();
 
-                formData.append('event_id', eventId);
-                formData.append('latitude', position.coords.latitude);
-                formData.append('longitude', position.coords.longitude);
+                formData.append("event_id", eventId);
+                formData.append("latitude", position.coords.latitude);
+                formData.append("longitude", position.coords.longitude);
 
                 fetch(endpoint, {
                     method: "POST",
@@ -258,7 +407,7 @@ document.querySelectorAll('.attendance-btn').forEach(button => {
 
             },
 
-            function (error) {
+            function(error) {
 
                 alert(
                     "Unable to detect your location. Please allow GPS access and try again."
@@ -282,7 +431,6 @@ document.querySelectorAll('.attendance-btn').forEach(button => {
 });
 
 </script>
-
 
 </body>
 </html>

@@ -1,4 +1,3 @@
-from django import forms
 from django.db import models
 from django.http import JsonResponse
 from math import radians, sin, cos, sqrt, atan2
@@ -101,9 +100,8 @@ def admin_dashboard(request):
 
 
 
+@login_required(login_url='login')
 def student_dashboard(request):
-    if not request.user.is_authenticated:
-        return redirect('login')
 
     if request.user.is_staff:
         return redirect('admin_dashboard')
@@ -112,29 +110,38 @@ def student_dashboard(request):
 
     today = timezone.localdate()
 
-    events = Event.objects.all().order_by('event_date', 'start_time')
+    # Get all events created by the admin
+    all_events = Event.objects.all()
 
-    upcoming_events = events.filter(
-        status='Upcoming',
+    # Get upcoming events
+    upcoming_events = all_events.filter(
+        status__iexact='Upcoming',
         event_date__gte=today
-    )
+    ).order_by('event_date', 'start_time')
 
-    ongoing_events = events.filter(
-        status='Ongoing'
-    )
+    # Get ongoing events
+    ongoing_events = all_events.filter(
+        status__iexact='Ongoing'
+    ).order_by('event_date', 'start_time')
 
+    # Get student's attendance history
     attendance_records = Attendance.objects.filter(
         student=request.user
     ).select_related('event').order_by('-check_in_time')
 
+    # Dashboard data
     context = {
-        'total_events': events.count(),
-        'upcoming_count': upcoming_events.count(),
-        'ongoing_count': ongoing_events.count(),
-        'upcoming_events': upcoming_events[:5],
-        'ongoing_events': ongoing_events[:5],
-        'attendance_records': attendance_records,
+        'total_events': all_events.count(),
 
+        'upcoming_count': upcoming_events.count(),
+
+        'ongoing_count': ongoing_events.count(),
+
+        'upcoming_events': upcoming_events[:5],
+
+        'ongoing_events': ongoing_events[:5],
+
+        'attendance_records': attendance_records,
     }
 
     return render(
@@ -142,6 +149,7 @@ def student_dashboard(request):
         'accounts/student_dashboard.html',
         context
     )
+
 
 
 @login_required
@@ -789,38 +797,59 @@ def settings_view(request):
     return render(request, 'accounts/settings.html', context)
 
 
+
 @staff_member_required(login_url='login')
 def events_view(request):
-    events = Event.objects.all().order_by('-event_date')
+    events = Event.objects.all().order_by('-event_date', 'start_time')
 
     search_query = request.GET.get('search', '')
     selected_status = request.GET.get('status', '')
 
-    # Search by event name or venue
     if search_query:
         events = events.filter(
-            event_name__icontains=search_query
-        ) | events.filter(
-            venue__icontains=search_query
+            Q(event_name__icontains=search_query) |
+            Q(venue__icontains=search_query)
         )
 
-    # Filter by status
-    if selected_status:
+    if selected_status in ['Upcoming', 'Ongoing', 'Completed', 'Cancelled']:
         events = events.filter(status=selected_status)
 
-    # Summary counts
-    total_events = Event.objects.count()
-    upcoming_events = Event.objects.filter(status='Upcoming').count()
-    completed_events = Event.objects.filter(status='Completed').count()
-
-    return render(request, 'accounts/events.html', {
+    context = {
         'events': events,
-        'total_events': total_events,
-        'upcoming_events': upcoming_events,
-        'completed_events': completed_events,
+        'total_events': Event.objects.count(),
+        'upcoming_events': Event.objects.filter(status='Upcoming').count(),
+        'ongoing_events': Event.objects.filter(status='Ongoing').count(),
+        'completed_events': Event.objects.filter(status='Completed').count(),
+        'cancelled_events': Event.objects.filter(status='Cancelled').count(),
         'search_query': search_query,
         'selected_status': selected_status,
-    })
+    }
+
+    return render(request, 'accounts/events.html', context)
+
+
+@login_required(login_url='login')
+def events(request):
+
+    if request.user.is_staff:
+        return redirect('events')
+
+    from django.utils import timezone
+
+    today = timezone.localdate()
+
+    all_events = Event.objects.filter(
+        Q(status='Upcoming', event_date__gte=today) |
+        Q(status='Ongoing', event_date=today)
+    ).order_by('event_date', 'start_time')
+
+    return render(
+        request,
+        'accounts/student_events.html',
+        {
+            'events': all_events
+        }
+    )
 
 @staff_member_required(login_url='login')
 def event_detail_view(request, event_id):
@@ -1240,24 +1269,6 @@ def delete_department_view(request, department_id):
         {'department': department}
     )
 
-class SectionForm(forms.ModelForm):
-
-    class Meta:
-        model = Section
-
-        fields = ['name']
-
-        labels = {
-            'name': 'Section Name'
-        }
-
-        widgets = {
-            'name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Enter section name'
-            })
-        }
-
 @staff_member_required(login_url='login')
 def manage_sections_view(request, department_id):
 
@@ -1466,3 +1477,17 @@ def load_sections(request):
     ]
 
     return JsonResponse({'sections': data})
+
+@login_required(login_url='login')
+def student_announcements_view(request):
+
+    if request.user.is_staff:
+        return redirect('announcements')
+
+    announcements = Announcement.objects.all().order_by('-created_at')
+
+    return render(
+        request,
+        'accounts/student_announcements.html',
+        {'announcements': announcements}
+    )
