@@ -5,10 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Attendance | Event Connect</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/student_attendance.css' %}">
 </head>
+
 <body>
 
 <div class="dashboard-container">
@@ -41,7 +43,7 @@
             <a href="{% url 'student_events' %}">Events</a>
             <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}" class="active">My Attendance</a>
-            <a href="#">My Profile</a>
+            <a href="{% url 'student_profile' %}">My Profile</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -50,6 +52,7 @@
         </div>
 
     </aside>
+
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -80,41 +83,13 @@
                 <div class="avatar">
                     {{ request.user.username|first|upper }}
                 </div>
+
                 <span>{{ request.user.username }}</span>
             </div>
 
         </header>
 
-        
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <header class="topbar">
-
-            <button type="button" id="sidebar-toggle"
-                    class="sidebar-toggle" onclick="toggleSidebar()">
-                ☰
-            </button>
-
-            <h2>Manage Sections</h2>
-
-        </header>
-
-        <section class="content">
-
-            <!-- BACK BUTTON -->
-            <a href="{% url 'departments' %}" class="cancel-btn">
-                ← Back to Departments
-            </a>
-
-            <!-- DEPARTMENT INFORMATION -->
-            <div class="page-heading" style="margin-top: 25px;">
-                <div>
-                    <h1>{{ department.name }}</h1>
-                    <p>Manage the sections under this department.</p>
-                </div>
-            </div>
-            
         <!-- AVAILABLE EVENTS -->
         <section class="content-section">
 
@@ -132,7 +107,9 @@
                     <div class="event-card">
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
+
                             <p>{{ event.venue }}</p>
 
                             <p>
@@ -140,11 +117,14 @@
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
+
                         </div>
 
                         <div class="event-actions">
 
-                            <span class="status">{{ event.status }}</span>
+                            <span class="status {{ event.status|lower }}">
+                                {{ event.status }}
+                            </span>
 
                             {% if event.status == 'Ongoing' %}
 
@@ -177,18 +157,6 @@
                                     </button>
 
                                 {% endif %}
-                            <span class="status">
-                                {{ event.status }}
-                            </span>
-
-                            {% if event.status == 'Ongoing' %}
-
-                                <button
-                                    type="button"
-                                    class="check-in-btn"
-                                    data-event-id="{{ event.id }}">
-                                    Check In
-                                </button>
 
                             {% else %}
 
@@ -214,6 +182,7 @@
             </div>
 
         </section>
+
 
         <!-- ATTENDANCE HISTORY -->
         <section class="content-section">
@@ -243,7 +212,10 @@
                         {% for record in attendance_records %}
 
                             <tr>
-                                <td>{{ record.event.event_name }}</td>
+
+                                <td>
+                                    {{ record.event.event_name }}
+                                </td>
 
                                 <td>
                                     {{ record.event.event_date|date:"M d, Y" }}
@@ -262,6 +234,7 @@
                                         {{ record.status }}
                                     </span>
                                 </td>
+
                             </tr>
 
                         {% empty %}
@@ -295,6 +268,7 @@ const sidebarOverlay = document.getElementById("sidebar-overlay");
 const sidebarToggle = document.getElementById("sidebar-toggle");
 
 function toggleSidebar() {
+
     const isOpen = sidebar.classList.contains("open");
 
     if (isOpen) {
@@ -302,46 +276,62 @@ function toggleSidebar() {
     } else {
         openSidebar();
     }
+
 }
 
 function openSidebar() {
+
     sidebar.classList.add("open");
     sidebarOverlay.classList.add("active");
+
     sidebarToggle.setAttribute("aria-expanded", "true");
+
     document.body.style.overflow = "hidden";
+
 }
 
 function closeSidebar() {
+
     sidebar.classList.remove("open");
     sidebarOverlay.classList.remove("active");
+
     sidebarToggle.setAttribute("aria-expanded", "false");
+
     document.body.style.overflow = "";
+
 }
 
 // Close sidebar when pressing Escape
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeSidebar();
     }
+
 });
 
 // Close sidebar after selecting a navigation link on mobile
 document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
+
     link.addEventListener("click", closeSidebar);
+
 });
+
 </script>
 
 
-<!-- ATTENDANCE CHECK-IN SCRIPT -->
+<!-- ATTENDANCE CHECK-IN AND CHECK-OUT SCRIPT -->
 <script>
+
 document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
 
     button.addEventListener("click", function() {
 
         const eventId = this.dataset.eventId;
-        const isCheckOut = this.classList.contains('check-out-btn');
 
-        const action = isCheckOut ? 'Check Out' : 'Check In';
+        const isCheckOut = this.classList.contains("check-out-btn");
+
+        const action = isCheckOut ? "Check Out" : "Check In";
 
         const endpoint = isCheckOut
             ? "{% url 'student_check_out' %}"
@@ -349,18 +339,27 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
 
         const currentButton = this;
 
+
+        // Check GPS support
         if (!navigator.geolocation) {
+
             alert("Your browser does not support GPS location.");
             return;
+
         }
 
+
+        // Ask permission
         if (!confirm(`Allow Event Connect to access your location for ${action}?`)) {
             return;
         }
 
+
         currentButton.disabled = true;
         currentButton.textContent = "Getting location...";
 
+
+        // Get current location
         navigator.geolocation.getCurrentPosition(
 
             function(position) {
@@ -371,12 +370,18 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
                 formData.append("latitude", position.coords.latitude);
                 formData.append("longitude", position.coords.longitude);
 
+
+                // Send attendance request
                 fetch(endpoint, {
+
                     method: "POST",
+
                     headers: {
                         "X-CSRFToken": "{{ csrf_token }}"
                     },
+
                     body: formData
+
                 })
 
                 .then(response => response.json())
@@ -386,10 +391,14 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
                     alert(data.message);
 
                     if (data.success) {
+
                         location.reload();
+
                     } else {
+
                         currentButton.disabled = false;
                         currentButton.textContent = action;
+
                     }
 
                 })
@@ -407,6 +416,8 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
 
             },
 
+
+            // GPS error
             function(error) {
 
                 alert(
@@ -417,6 +428,7 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
                 currentButton.textContent = action;
 
             },
+
 
             {
                 enableHighAccuracy: true,

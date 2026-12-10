@@ -327,3 +327,47 @@ body {
         font-size: 24px;
     }
 }
+
+
+.back-login {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #5545c7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.back-login:hover {
+    color: #392da0;
+    transform: translateX(-3px);
+}
+
+.section-title {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 17px;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+.input-group input[type="file"] {
+    padding: 10px;
+}

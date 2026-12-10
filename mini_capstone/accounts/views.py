@@ -2,7 +2,6 @@ from django.db import models
 from django.http import JsonResponse
 from math import radians, sin, cos, sqrt, atan2
 from .models import Event, Announcement, Attendance, Department, Section, StudentProfile 
-from .forms import EventForm, AnnouncementForm, DepartmentForm, SectionForm, StudentRegistrationForm
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -15,6 +14,43 @@ from django.db import transaction
 from django.db.models import ProtectedError
 from django.views.decorators.http import require_POST
 
+from .forms import (
+    EventForm,
+    AnnouncementForm,
+    DepartmentForm,
+    SectionForm,
+    StudentRegistrationForm,
+    StudentAccountUpdateForm,
+    StudentProfileUpdateForm,
+)
+
+
+def get_student_visible_events(user):
+    profile = StudentProfile.objects.filter(
+        student=user
+    ).first()
+
+    if not profile:
+        return Event.objects.none()
+
+    return Event.objects.filter(
+        Q(department__isnull=True) |
+        Q(department_id=profile.department_id)
+    )
+
+
+def get_student_visible_announcements(user):
+    profile = StudentProfile.objects.filter(
+        student=user
+    ).first()
+
+    if not profile:
+        return Announcement.objects.none()
+
+    return Announcement.objects.filter(
+        Q(department__isnull=True) |
+        Q(department_id=profile.department_id)
+    )
 
 
 def login_view(request):
@@ -110,8 +146,8 @@ def student_dashboard(request):
 
     today = timezone.localdate()
 
-    # Get all events created by the admin
-    all_events = Event.objects.all()
+    # Get only events for the student's department and whole school
+    all_events = get_student_visible_events(request.user)
 
     # Get upcoming events
     upcoming_events = all_events.filter(
@@ -162,7 +198,7 @@ def student_attendance_view(request):
     today = timezone.localdate()
 
     # Events students can see
-    available_events = Event.objects.filter(
+    available_events = get_student_visible_events(request.user).filter(
         status__in=['Upcoming', 'Ongoing'],
         event_date__gte=today
     ).order_by('event_date', 'start_time')
@@ -268,7 +304,10 @@ def student_check_in_view(request):
             'message': 'Invalid GPS coordinates.'
         }, status=400)
 
-    event = get_object_or_404(Event, id=event_id)
+    event = get_object_or_404(
+        get_student_visible_events(request.user),
+        id=event_id
+    )
 
     today = timezone.localdate()
 
@@ -366,7 +405,10 @@ def student_check_out_view(request):
             'message': 'Invalid GPS coordinates.'
         }, status=400)
 
-    event = get_object_or_404(Event, id=event_id)
+    event = get_object_or_404(
+        get_student_visible_events(request.user),
+        id=event_id
+    )
 
     today = timezone.localdate()
 
@@ -838,7 +880,7 @@ def events(request):
 
     today = timezone.localdate()
 
-    all_events = Event.objects.filter(
+    all_events = get_student_visible_events(request.user).filter(
         Q(status='Upcoming', event_date__gte=today) |
         Q(status='Ongoing', event_date=today)
     ).order_by('event_date', 'start_time')
@@ -1446,7 +1488,7 @@ def reject_student(request, student_id):
 
 def student_register(request):
     if request.method == 'POST':
-        form = StudentRegistrationForm(request.POST)
+        form = StudentRegistrationForm(request.POST, request.FILES)
 
         if form.is_valid():
             form.save()
@@ -1484,10 +1526,65 @@ def student_announcements_view(request):
     if request.user.is_staff:
         return redirect('announcements')
 
-    announcements = Announcement.objects.all().order_by('-created_at')
+    announcements = get_student_visible_announcements(
+        request.user
+    ).order_by('-created_at')
 
     return render(
         request,
         'accounts/student_announcements.html',
         {'announcements': announcements}
+    )
+
+
+@login_required(login_url='login')
+def student_profile_view(request):
+
+    # Prevent admin accounts from accessing the student profile.
+    if request.user.is_staff:
+        return redirect('admin_dashboard')
+
+    # Get the profile belonging to the currently logged-in student.
+    profile = StudentProfile.objects.filter(
+        student=request.user
+    ).select_related(
+        'student',
+        'department',
+        'section'
+    ).first()
+
+    if not profile:
+        return redirect('student_dashboard')
+
+    # Forms for account and personal information.
+    account_form = StudentAccountUpdateForm(
+        request.POST or None,
+        instance=request.user
+    )
+
+    profile_form = StudentProfileUpdateForm(
+        request.POST or None,
+        request.FILES or None,
+        instance=profile
+    )
+
+    if request.method == 'POST':
+
+        if account_form.is_valid() and profile_form.is_valid():
+
+            account_form.save()
+            profile_form.save()
+
+            return redirect('student_profile')
+
+    context = {
+        'profile': profile,
+        'account_form': account_form,
+        'profile_form': profile_form,
+    }
+
+    return render(
+        request,
+        'accounts/student_profile.html',
+        context
     )

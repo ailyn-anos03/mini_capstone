@@ -1,0 +1,350 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Event Connect</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/student_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/student_profile.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="sidebar-overlay" id="sidebar-overlay"
+         onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button"
+                class="sidebar-close"
+                onclick="toggleSidebar()"
+                aria-label="Close menu">
+            &times;
+        </button>
+
+        <div class="logo">
+            <h2>EVENT CONNECT</h2>
+            <p>Student Portal</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_events' %}">Events</a>
+            <a href="{% url 'student_announcements' %}">Announcements</a>
+            <a href="{% url 'student_attendance' %}">My Attendance</a>
+            <a href="{% url 'student_profile' %}" class="active">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'change_password' %}">Change Password</a>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button"
+                    id="sidebar-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <div class="dashboard-heading">
+                <h2>My Profile</h2>
+                <p>View and manage your student information.</p>
+            </div>
+
+            <div class="student-info">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+        <section class="profile-container">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="profile-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- PROFILE HEADER -->
+                <div class="profile-header">
+
+                    <div class="profile-picture">
+
+                        {% if profile.profile_picture %}
+                            <img src="{{ profile.profile_picture.url }}"
+                                 alt="Student Profile Picture">
+                        {% else %}
+                            <div class="default-picture">
+                                {{ request.user.username|first|upper }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="profile-heading">
+                        <h2>
+                            {{ request.user.first_name }}
+                            {{ profile.middle_name }}
+                            {{ request.user.last_name }}
+                            {{ profile.suffix }}
+                        </h2>
+
+                        <p>{{ request.user.username }}</p>
+
+                        <span class="approval-status">
+                            {{ profile.approval_status }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- PROFILE PICTURE -->
+                <section class="profile-section">
+
+                    <h3>Profile Picture</h3>
+
+                    <div class="form-group">
+                        <label for="{{ profile_form.profile_picture.id_for_label }}">
+                            Upload New Profile Picture
+                        </label>
+
+                        {{ profile_form.profile_picture }}
+
+                        {% for error in profile_form.profile_picture.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                </section>
+
+                <!-- ACCOUNT INFORMATION -->
+                <section class="profile-section">
+
+                    <h3>Account Information</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text"
+                                   value="{{ request.user.username }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>School ID</label>
+                            <input type="text"
+                                   value="{{ profile.school_id|default:'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>First Name</label>
+                            {{ account_form.first_name }}
+                            {% for error in account_form.first_name.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Middle Name</label>
+                            {{ profile_form.middle_name }}
+                            {% for error in profile_form.middle_name.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            {{ account_form.last_name }}
+                            {% for error in account_form.last_name.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Suffix</label>
+                            {{ profile_form.suffix }}
+                            {% for error in profile_form.suffix.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            {{ account_form.email }}
+                            {% for error in account_form.email.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="profile-section">
+
+                    <h3>Personal Information</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            {{ profile_form.date_of_birth }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender</label>
+                            {{ profile_form.gender }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            {{ profile_form.contact_number }}
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Address</label>
+                            {{ profile_form.address }}
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ACADEMIC INFORMATION -->
+                <section class="profile-section">
+
+                    <h3>Academic Information</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text"
+                                   value="{{ profile.department.name }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Section</label>
+                            <input type="text"
+                                   value="{{ profile.section.name }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Course</label>
+                            <input type="text"
+                                   value="{{ profile.course|default:'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Year Level</label>
+                            <input type="text"
+                                   value="{{ profile.year_level|default:'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EMERGENCY CONTACT -->
+                <section class="profile-section">
+
+                    <h3>Emergency Contact Information</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="form-group">
+                            <label>Contact Name</label>
+                            {{ profile_form.emergency_contact_name }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            {{ profile_form.emergency_contact_relationship }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            {{ profile_form.emergency_contact_number }}
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- BUTTONS -->
+                <div class="profile-actions">
+                    <button type="submit" class="save-button">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const toggleButton = document.getElementById('sidebar-toggle');
+
+        const isOpen = sidebar.classList.toggle('open');
+
+        overlay.classList.toggle('active', isOpen);
+        toggleButton.setAttribute('aria-expanded', isOpen);
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+
+            const sidebar = document.getElementById('sidebar');
+
+            if (sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

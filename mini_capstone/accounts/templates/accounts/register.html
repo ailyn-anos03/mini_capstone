@@ -16,8 +16,12 @@
 
 <div class="auth-container">
 
-    <!-- REGISTER FORM -->
+    <!-- LEFT: REGISTRATION FORM -->
     <div class="form-panel">
+
+        <a href="{% url 'login' %}" class="back-login">
+            &larr; Back to Login
+        </a>
 
         <div class="brand">
             <div class="brand-icon">E</div>
@@ -27,12 +31,10 @@
         <div class="form-content">
 
             <h4>STUDENT REGISTRATION</h4>
-
             <h1>Create Your Account</h1>
 
             <p>Register as a student and join our events.</p>
 
-            <!-- SUCCESS AND ERROR MESSAGES -->
             {% if messages %}
                 {% for message in messages %}
                     <div class="message">
@@ -41,8 +43,7 @@
                 {% endfor %}
             {% endif %}
 
-            <!-- REGISTRATION FORM -->
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
 
                 {% csrf_token %}
 
@@ -52,31 +53,93 @@
                     </div>
                 {% endif %}
 
+                <!-- ACCOUNT INFORMATION -->
+                <h3 class="section-title">Account Information</h3>
+
                 {% for field in form %}
+                    {% if field.name == 'username' or field.name == 'first_name' or field.name == 'middle_name' or field.name == 'last_name' or field.name == 'suffix' or field.name == 'email' or field.name == 'password1' or field.name == 'password2' %}
 
-                    <div class="input-group">
+                        <div class="input-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
 
-                        <label for="{{ field.id_for_label }}">
-                            {{ field.label }}
-                        </label>
+                            {{ field }}
 
-                        {{ field }}
+                            {% for error in field.errors %}
+                                <small class="error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
 
-                        {% if field.help_text %}
-                            <small class="helptext">
-                                {{ field.help_text|safe }}
-                            </small>
-                        {% endif %}
-
-                        {% for error in field.errors %}
-                            <small class="error">
-                                {{ error }}
-                            </small>
-                        {% endfor %}
-
-                    </div>
-
+                    {% endif %}
                 {% endfor %}
+
+
+                <!-- PERSONAL INFORMATION -->
+                <h3 class="section-title">Personal Information</h3>
+
+                {% for field in form %}
+                    {% if field.name == 'school_id' or field.name == 'date_of_birth' or field.name == 'gender' or field.name == 'contact_number' or field.name == 'address' or field.name == 'profile_picture' %}
+
+                        <div class="input-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
+
+                <!-- ACADEMIC INFORMATION -->
+                <h3 class="section-title">Academic Information</h3>
+
+                {% for field in form %}
+                    {% if field.name == 'course' or field.name == 'year_level' or field.name == 'department' or field.name == 'section' %}
+
+                        <div class="input-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
+
+                <!-- EMERGENCY CONTACT -->
+                <h3 class="section-title">Emergency Contact Information</h3>
+
+                {% for field in form %}
+                    {% if field.name == 'emergency_contact_name' or field.name == 'emergency_contact_relationship' or field.name == 'emergency_contact_number' %}
+
+                        <div class="input-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
 
                 <button type="submit" class="submit-btn">
                     Register Account
@@ -97,39 +160,8 @@
 
     </div>
 
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
-                </div>
-                <div class="avatar">A</div>
-            </div>
-
-        </header>
-
-    <!-- RIGHT INFORMATION PANEL -->
-    <div class="visual-panel register-visual">
-
-    <!-- RIGHT VISUAL PANEL -->
+    <!-- RIGHT: VISUAL PANEL -->
     <div class="visual-panel register-visual">
 
         <div class="visual-content">
@@ -161,60 +193,81 @@
 </div>
 
 
+<!-- DEPARTMENT AND SECTION DROPDOWN -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const departmentSelect = document.getElementById('id_department');
     const sectionSelect = document.getElementById('id_section');
 
+    if (!departmentSelect || !sectionSelect) {
+        return;
+    }
+
     departmentSelect.addEventListener('change', function () {
 
         const departmentId = this.value;
 
-        sectionSelect.innerHTML = '<option value="">Loading sections...</option>';
+        sectionSelect.innerHTML =
+            '<option value="">Loading sections...</option>';
+
         sectionSelect.disabled = true;
 
         if (!departmentId) {
-            sectionSelect.innerHTML = '<option value="">Select Section</option>';
+            sectionSelect.innerHTML =
+                '<option value="">Select Section</option>';
+
             sectionSelect.disabled = false;
             return;
         }
 
-        fetch("{% url 'load_sections' %}?department_id=" + departmentId)
-            .then(response => response.json())
+        fetch("{% url 'load_sections' %}?department_id=" + encodeURIComponent(departmentId))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to load sections.');
+                }
+
+                return response.json();
+            })
             .then(data => {
 
-                sectionSelect.innerHTML = '<option value="">Select Section</option>';
+                sectionSelect.innerHTML =
+                    '<option value="">Select Section</option>';
 
                 data.sections.forEach(section => {
+
                     const option = document.createElement('option');
 
                     option.value = section.id;
                     option.textContent = section.name;
 
                     sectionSelect.appendChild(option);
+
                 });
 
-                sectionSelect.disabled = false;
-
                 if (data.sections.length === 0) {
-                    sectionSelect.innerHTML = '<option value="">No sections available</option>';
+                    sectionSelect.innerHTML =
+                        '<option value="">No sections available</option>';
                 }
+
+                sectionSelect.disabled = false;
 
             })
             .catch(error => {
+
                 console.error('Error loading sections:', error);
-                sectionSelect.innerHTML = '<option value="">Unable to load sections</option>';
+
+                sectionSelect.innerHTML =
+                    '<option value="">Unable to load sections</option>';
+
                 sectionSelect.disabled = false;
+
             });
 
     });
 
 });
 </script>
-</body>
-</html>
-
 
 </body>
 </html>

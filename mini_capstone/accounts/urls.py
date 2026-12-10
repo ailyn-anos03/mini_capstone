@@ -16,7 +16,7 @@ urlpatterns = [
     path('add-event/', views.add_event_view, name='add_event'),
 
     # EVENTS - STUDENT
-    path('student-events/', views.student_events_view, name='student_events'),
+    path('student-events/', views.events, name='student_events'),
 
     # ANNOUNCEMENTS
     path('announcements/', views.announcements_view, name='announcements'),
@@ -53,4 +53,7 @@ urlpatterns = [
     path('departments/delete/<int:department_id>/', views.delete_department_view, name='delete_department'),
     path('departments/<int:department_id>/sections/', views.manage_sections_view, name='manage_sections'),
     path('departments/<int:department_id>/sections/<int:section_id>/edit/', views.edit_section_view, name='edit_section'),
+
+    # STUDENT PROFILE
+    path('student-profile/',views.student_profile_view,name='student_profile'),
 ]

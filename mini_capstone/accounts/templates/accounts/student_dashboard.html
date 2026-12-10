@@ -1,5 +1,6 @@
 
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +11,7 @@
 
     <link rel="stylesheet" href="{% static 'accounts/css/student_dashboard.css' %}">
 </head>
+
 <body>
 
 <div class="dashboard-container">
@@ -34,16 +36,35 @@
         </div>
 
         <nav>
-            <a href="{% url 'student_dashboard' %}" class="active">Dashboard</a>
-            <a href="{% url 'student_events' %}">Events</a>
-            <a href="{% url 'student_announcements' %}">Announcements</a>
-            <a href="{% url 'student_attendance' %}">My Attendance</a>
-            <a href="#">My Profile</a>
+            <a href="{% url 'student_dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'student_events' %}">
+                Events
+            </a>
+
+            <a href="{% url 'student_announcements' %}">
+                Announcements
+            </a>
+
+            <a href="{% url 'student_attendance' %}">
+                My Attendance
+            </a>
+
+            <a href="{% url 'student_profile' %}">
+                My Profile
+            </a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="{% url 'change_password' %}">Change Password</a>
-            <a href="{% url 'logout' %}" class="logout">Logout</a>
+            <a href="{% url 'change_password' %}">
+                Change Password
+            </a>
+
+            <a href="{% url 'logout' %}" class="logout">
+                Logout
+            </a>
         </div>
 
     </aside>
@@ -65,6 +86,7 @@
 
             <div class="dashboard-heading">
                 <h2>Dashboard</h2>
+
                 <p>
                     Welcome back,
                     {{ request.user.first_name|default:request.user.username }}!
@@ -72,10 +94,13 @@
             </div>
 
             <div class="student-info">
+
                 <div class="avatar">
                     {{ request.user.username|first|upper }}
                 </div>
+
                 <span>{{ request.user.username }}</span>
+
             </div>
 
         </header>
@@ -85,102 +110,59 @@
         <section class="stats-container">
 
             <div class="stat-card">
+
                 <div class="stat-icon blue">▦</div>
+
                 <div>
                     <h3>{{ total_events|default:0 }}</h3>
                     <p>Total Events</p>
                 </div>
+
             </div>
 
+
             <div class="stat-card">
+
                 <div class="stat-icon orange">◷</div>
+
                 <div>
                     <h3>{{ upcoming_count|default:0 }}</h3>
                     <p>Upcoming Events</p>
                 </div>
+
             </div>
 
+
             <div class="stat-card">
+
                 <div class="stat-icon green">✓</div>
+
                 <div>
                     <h3>{{ ongoing_count|default:0 }}</h3>
                     <p>Ongoing Events</p>
                 </div>
+
             </div>
 
         </section>
 
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
-                </div>
-                <div class="avatar">A</div>
-            </div>
-
-        </header>
-        
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <header class="topbar">
-
-            <button type="button" id="sidebar-toggle"
-                    class="sidebar-toggle" onclick="toggleSidebar()">
-                ☰
-            </button>
-
-            <h2>Manage Sections</h2>
-
-        </header>
-
-        <section class="content">
-
-            <!-- BACK BUTTON -->
-            <a href="{% url 'departments' %}" class="cancel-btn">
-                ← Back to Departments
-            </a>
-
-            <!-- DEPARTMENT INFORMATION -->
-            <div class="page-heading" style="margin-top: 25px;">
-                <div>
-                    <h1>{{ department.name }}</h1>
-                    <p>Manage the sections under this department.</p>
-                </div>
-            </div>
-            
         <!-- UPCOMING EVENTS -->
         <section class="content-section">
 
             <div class="section-heading">
+
                 <div>
                     <h2>Upcoming Events</h2>
                     <p>Stay updated with the latest activities.</p>
                 </div>
 
-                <a href="{% url 'events' %}" class="view-all">
+                <a href="{% url 'student_events' %}" class="view-all">
                     View All Events
                 </a>
+
             </div>
+
 
             <div class="event-list">
 
@@ -221,6 +203,7 @@
 
                     <div class="empty-state">
                         <h3>No Upcoming Events</h3>
+
                         <p>
                             There are currently no upcoming events.
                             Please check again later.
@@ -238,12 +221,14 @@
         <section class="content-section">
 
             <div class="section-heading">
+
                 <div>
                     <h2>Ongoing Events</h2>
                     <p>Events currently taking place.</p>
                 </div>
 
             </div>
+
 
             <div class="event-list">
 
@@ -284,6 +269,7 @@
 
                     <div class="empty-state">
                         <h3>No Ongoing Events</h3>
+
                         <p>
                             There are currently no ongoing events.
                         </p>
@@ -296,18 +282,22 @@
         </section>
 
 
-        <!-- VIEW ALL EVENTS -->
+        <!-- DISCOVER MORE EVENTS -->
         <section class="content-section dashboard-footer">
 
             <div class="section-heading">
+
                 <div>
                     <h2>Discover More Events</h2>
-                    <p>Explore all campus activities and upcoming events.</p>
+                    <p>
+                        Explore all campus activities and upcoming events.
+                    </p>
                 </div>
 
-                <a href="{% url 'events' %}" class="view-all">
+                <a href="{% url 'student_events' %}" class="view-all">
                     Browse Events
                 </a>
+
             </div>
 
         </section>
