@@ -28,8 +28,11 @@
     --text: #29213A;
     --muted: #898398;
 
+    --glass: rgba(255, 255, 255, 0.90);
     --border: rgba(70, 44, 125, 0.12);
+
     --shadow: 0 8px 30px rgba(70, 44, 125, 0.09);
+    --radius: 16px;
 }
 
 input,
@@ -48,7 +51,6 @@ body:has(.login-container) {
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 30px 15px;
 
     background: linear-gradient(
@@ -68,8 +70,7 @@ body:has(.login-container) {
 
     display: flex;
 
-    background: rgba(255, 255, 255, 0.90);
-
+    background: var(--glass);
     border: 1px solid var(--border);
     border-radius: 18px;
 
@@ -90,7 +91,6 @@ body:has(.login-container) {
     );
 
     color: white;
-
     padding: 45px 35px;
 
     display: flex;
@@ -130,7 +130,6 @@ body:has(.login-container) {
 
     border-radius: 50%;
     padding: 10px 18px;
-
     font-size: 22px;
 }
 
@@ -151,7 +150,6 @@ body:has(.login-container) {
 
 .login-container .form-section {
     width: 50%;
-
     padding: 55px 45px;
 
     display: flex;
@@ -181,7 +179,6 @@ body:has(.login-container) {
 .login-container form input[type="password"],
 .login-container form input[type="email"] {
     width: 100%;
-
     padding: 13px 15px;
     margin-bottom: 18px;
 
@@ -189,7 +186,6 @@ body:has(.login-container) {
     border-radius: 9px;
 
     background: #FAF9FD;
-
     color: var(--text);
     font-size: 13px;
 
@@ -200,7 +196,6 @@ body:has(.login-container) {
 .login-container form input:focus {
     border-color: var(--secondary);
     background: white;
-
     box-shadow: 0 0 0 3px rgba(213, 82, 163, 0.10);
 }
 
@@ -210,7 +205,6 @@ body:has(.login-container) {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 10px;
 
     font-size: 12px;
@@ -297,10 +291,10 @@ body:has(.login-container) {
     );
 
     font-family: 'Poppins', Arial, sans-serif;
-    overflow: hidden;
+    overflow: auto;
 }
 
-/* LEFT FORM PANEL */
+/* REGISTRATION FORM PANEL */
 
 .form-panel {
     width: 50%;
@@ -313,9 +307,12 @@ body:has(.login-container) {
 
     padding: 40px 45px;
 
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border);
+    border-right: none;
 
     border-radius: 18px 0 0 18px;
+    box-shadow: var(--shadow);
 }
 
 /* BRAND */
@@ -357,11 +354,9 @@ body:has(.login-container) {
 
 .input-group label {
     display: block;
-
     color: var(--text);
     font-size: 13px;
     font-weight: 600;
-
     margin-bottom: 8px;
 }
 
@@ -371,14 +366,12 @@ body:has(.login-container) {
 .input-group select,
 .input-group textarea {
     width: 100%;
-
     padding: 12px 15px;
 
     border: 1px solid var(--border);
     border-radius: 9px;
 
     background: #FAF9FD;
-
     outline: none;
 
     font-size: 13px;
@@ -391,9 +384,7 @@ body:has(.login-container) {
 .input-group select:focus,
 .input-group textarea:focus {
     border-color: var(--secondary);
-
     box-shadow: 0 0 0 3px rgba(213, 82, 163, 0.10);
-
     background: white;
 }
 
@@ -405,10 +396,8 @@ body:has(.login-container) {
 
 .helptext {
     display: block;
-
     font-size: 11px;
     color: var(--muted);
-
     margin-top: 6px;
     line-height: 1.6;
 }
@@ -417,7 +406,6 @@ body:has(.login-container) {
 
 .submit-btn {
     width: 100%;
-
     padding: 14px;
     margin-top: 10px;
 
@@ -431,7 +419,6 @@ body:has(.login-container) {
     );
 
     color: white;
-
     font-size: 14px;
     font-weight: 700;
 
@@ -510,7 +497,11 @@ body:has(.login-container) {
         #D552A3
     );
 
+    border: 1px solid var(--border);
+    border-left: none;
     border-radius: 0 18px 18px 0;
+
+    box-shadow: var(--shadow);
 }
 
 .register-visual {
@@ -552,6 +543,7 @@ body:has(.login-container) {
         width: 100%;
         min-height: auto;
         padding: 40px 25px;
+        border: 1px solid var(--border);
         border-radius: 16px;
     }
 
@@ -562,7 +554,6 @@ body:has(.login-container) {
     .form-content {
         max-width: 500px;
     }
-
 }
 
 /* ==========================================
@@ -619,7 +610,6 @@ body:has(.login-container) {
     .login-container .form-section h2 {
         font-size: 23px;
     }
-
 }
 
 /* ==========================================
@@ -651,5 +641,4 @@ body:has(.login-container) {
     .options {
         font-size: 11px;
     }
-
 }

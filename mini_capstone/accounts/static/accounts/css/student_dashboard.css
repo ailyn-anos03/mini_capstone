@@ -1,12 +1,14 @@
 
 /* ==========================================
    EVENTSYS - STUDENT DASHBOARD
-   MATCHING ADMIN DASHBOARD DESIGN
-   Minimal Glassmorphism Theme
+   MATCHING STUDENT ANNOUNCEMENTS DESIGN
+   Minimal Glassmorphism
    Purple / Pink / Lavender
 ========================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ROOT VARIABLES */
 
 :root {
     --primary: #462C7D;
@@ -18,35 +20,43 @@
     --text: #29213A;
     --muted: #898398;
 
-    --glass: rgba(255, 255, 255, 0.78);
-    --border: rgba(70, 44, 125, 0.09);
+    --glass: rgba(255, 255, 255, 0.82);
+    --border: rgba(70, 44, 125, 0.10);
 
-    --shadow: 0 8px 28px rgba(70, 44, 125, 0.07);
+    --shadow: 0 8px 30px rgba(70, 44, 125, 0.07);
     --radius: 16px;
 }
 
-/* ==========================================
-   GLOBAL STYLES
-========================================== */
+/* GENERAL */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', Arial, sans-serif;
 }
 
 body {
-    min-height: 100vh;
     background: linear-gradient(
         135deg,
         #F2EFF9 0%,
         #EAE5F5 50%,
         #F7EFF6 100%
     );
+
     color: var(--text);
+    min-height: 100vh;
     overflow-x: hidden;
 }
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* DASHBOARD LAYOUT */
 
 .dashboard-container {
     display: flex;
@@ -67,48 +77,44 @@ body {
     height: 100vh;
     height: 100dvh;
 
-    padding: 27px 16px;
+    padding: 25px 15px;
 
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 
     background: rgba(255, 255, 255, 0.88);
+
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border-right: 1px solid rgba(255, 255, 255, 0.9);
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
 
-    box-shadow: 5px 0 25px rgba(70, 44, 125, 0.04);
+    box-shadow: 5px 0 25px rgba(70, 44, 125, 0.05);
 
+    color: var(--text);
     z-index: 1000;
     overflow-y: auto;
-    flex-shrink: 0;
 }
 
-/* ==========================================
-   LOGO
-========================================== */
+/* LOGO */
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding-left: 10px;
-    margin-bottom: 42px;
+    text-align: center;
+    margin-bottom: 40px;
 }
 
 .logo h2 {
     color: var(--primary);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 .logo p {
     color: var(--muted);
     font-size: 11px;
-    margin-top: 3px;
+    margin-top: 5px;
 }
 
 .logo-icon {
@@ -128,41 +134,41 @@ body {
     box-shadow: 0 4px 12px rgba(70, 44, 125, 0.20);
 }
 
-/* ==========================================
-   SIDEBAR NAVIGATION
-========================================== */
+/* SIDEBAR NAVIGATION */
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
 }
 
-.sidebar a {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+.sidebar nav a,
+.sidebar-bottom a {
+    display: block;
+    padding: 12px 15px;
 
-    padding: 12px 13px;
-
-    color: #777187;
     text-decoration: none;
+    color: var(--muted);
+
+    border-radius: 9px;
+    border-left: 3px solid transparent;
 
     font-size: 13px;
     font-weight: 500;
 
-    border-radius: 10px;
-
     transition: all 0.25s ease;
 }
 
-.sidebar a:hover {
-    background: rgba(70, 44, 125, 0.06);
+.sidebar nav a:hover,
+.sidebar-bottom a:hover {
+    background: rgba(70, 44, 125, 0.07);
     color: var(--primary);
     transform: translateX(3px);
 }
 
-.sidebar a.active {
+/* ACTIVE LINK */
+
+.sidebar nav a.active {
     background: linear-gradient(
         110deg,
         rgba(70, 44, 125, 0.12),
@@ -171,34 +177,36 @@ body {
 
     color: var(--primary);
     font-weight: 600;
-
     border-left: 3px solid var(--secondary);
 }
 
+/* SIDEBAR BOTTOM */
+
 .sidebar-bottom {
     margin-top: auto;
-    padding-top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.sidebar a.logout {
-    color: var(--secondary);
+.sidebar-bottom .logout {
+    color: #D65A78;
 }
 
-.sidebar a.logout:hover {
-    background: rgba(213, 82, 163, 0.09);
-    color: var(--accent);
+.sidebar-bottom .logout:hover {
+    background: rgba(214, 90, 120, 0.09);
+    color: #C43D62;
 }
 
-/* ==========================================
-   SIDEBAR CLOSE & OVERLAY
-========================================== */
+/* SIDEBAR CONTROLS */
 
 .sidebar-close {
     display: none;
     border: none;
     background: transparent;
     color: var(--primary);
-    font-size: 25px;
+    font-size: 28px;
     cursor: pointer;
 }
 
@@ -211,13 +219,11 @@ body {
 ========================================== */
 
 .main-content {
-    margin-left: 235px;
-
     flex: 1;
     width: calc(100% - 235px);
     min-width: 0;
-    min-height: 100vh;
 
+    margin-left: 235px;
     padding: 30px;
 }
 
@@ -230,38 +236,34 @@ body {
     justify-content: space-between;
     align-items: center;
 
-    width: 100%;
-    gap: 15px;
-
     margin-bottom: 30px;
+    gap: 15px;
 }
 
 .dashboard-heading {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: 15px;
 }
 
 .topbar h2 {
+    font-size: 24px;
+    font-weight: 700;
     color: var(--primary);
-    font-size: 25px;
-    font-weight: 600;
+    margin-bottom: 5px;
 }
 
 .topbar p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
-/* ==========================================
-   STUDENT PROFILE
-========================================== */
+/* STUDENT INFO */
 
 .student-info {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 11px;
+    gap: 10px;
 
     margin-left: auto;
     flex-shrink: 0;
@@ -280,58 +282,56 @@ body {
     height: 42px;
     min-width: 42px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-
     background: linear-gradient(
         135deg,
         #E8DDF7,
         #F7DCEC
     );
 
-    border: 2px solid white;
-
     color: var(--primary);
-    font-size: 15px;
-    font-weight: 700;
+    border: 2px solid white;
+    border-radius: 50%;
 
-    box-shadow: 0 3px 10px rgba(70, 44, 125, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 15px;
+
+    box-shadow: 0 4px 12px rgba(70, 44, 125, 0.10);
 }
 
-/* ==========================================
-   HAMBURGER MENU
-========================================== */
+/* HAMBURGER MENU */
 
 #sidebar-toggle,
 .menu-toggle {
     display: none;
 
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--primary);
+
+    font-size: 21px;
     width: 42px;
     height: 42px;
 
-    align-items: center;
-    justify-content: center;
-
-    border: none;
     border-radius: 10px;
-
-    background: var(--primary);
-    color: white;
-
-    font-size: 21px;
     cursor: pointer;
 
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
 
+    box-shadow: var(--shadow);
     transition: 0.2s ease;
 }
 
 #sidebar-toggle:hover,
 .menu-toggle:hover {
-    background: var(--accent);
+    background: var(--primary);
+    color: white;
 }
 
 /* ==========================================
@@ -355,21 +355,21 @@ body {
     padding: 22px;
 
     background: var(--glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid var(--border);
     border-radius: var(--radius);
 
     box-shadow: var(--shadow);
 
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(70, 44, 125, 0.12);
+    box-shadow: 0 12px 25px rgba(70, 44, 125, 0.10);
 }
 
 .stat-card p {
@@ -392,6 +392,8 @@ body {
     font-size: 11px;
 }
 
+/* STAT ICONS */
+
 .stat-icon {
     width: 45px;
     height: 45px;
@@ -403,10 +405,6 @@ body {
     font-size: 21px;
     flex-shrink: 0;
 }
-
-/* ==========================================
-   STAT ICON COLORS
-========================================== */
 
 .purple,
 .blue {
@@ -441,21 +439,22 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
 
     margin-bottom: 20px;
+    gap: 12px;
 }
 
 .section-heading h2 {
-    color: var(--primary);
     font-size: 19px;
-    font-weight: 600;
-    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
 }
 
 .section-heading p {
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
 .view-all {
@@ -479,41 +478,37 @@ body {
 .event-list {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 16px;
 }
 
-/* ==========================================
-   EVENT CARDS
-========================================== */
+/* EVENT CARDS */
 
 .event-card {
     display: flex;
     align-items: center;
     gap: 20px;
 
-    padding: 20px;
+    padding: 22px;
 
-    background: var(--glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.85);
 
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    border-radius: 13px;
 
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 15px rgba(70, 44, 125, 0.03);
 
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .event-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(70, 44, 125, 0.12);
+    border-color: rgba(213, 82, 163, 0.35);
+    background: #FFFFFF;
+
+    box-shadow: 0 8px 22px rgba(70, 44, 125, 0.09);
+    transform: translateY(-2px);
 }
 
-/* ==========================================
-   EVENT DATE
-========================================== */
+/* EVENT DATE */
 
 .event-date {
     min-width: 55px;
@@ -548,16 +543,12 @@ body {
     font-weight: 700;
 }
 
-/* ONGOING EVENT DATE */
-
 .ongoing-date {
     background: rgba(43, 166, 106, 0.11);
     color: #279866;
 }
 
-/* ==========================================
-   EVENT DETAILS
-========================================== */
+/* EVENT DETAILS */
 
 .event-details {
     flex: 1;
@@ -565,7 +556,7 @@ body {
 }
 
 .event-details h3 {
-    color: var(--text);
+    color: var(--primary);
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 7px;
@@ -573,14 +564,13 @@ body {
 }
 
 .event-details p {
-    color: var(--muted);
+    color: #686176;
     font-size: 12px;
     margin-top: 4px;
+    line-height: 1.7;
 }
 
-/* ==========================================
-   EVENT STATUS
-========================================== */
+/* EVENT STATUS */
 
 .status {
     display: inline-block;
@@ -602,34 +592,33 @@ body {
     color: #279866;
 }
 
-/* ==========================================
-   EMPTY STATE
-========================================== */
+/* EMPTY STATE */
 
 .empty-state {
-    background: var(--glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: var(--radius);
-
-    padding: 35px;
     text-align: center;
+    padding: 45px 15px;
 
     color: var(--muted);
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 1px dashed rgba(70, 44, 125, 0.22);
+    border-radius: 13px;
+
     box-shadow: var(--shadow);
 }
 
 .empty-state h3 {
     color: var(--primary);
-    font-size: 15px;
+    font-size: 17px;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 .empty-state p {
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
 /* ==========================================
@@ -639,7 +628,7 @@ body {
 @media screen and (max-width: 1024px) {
 
     .main-content {
-        padding: 30px;
+        padding: 25px;
     }
 
     .stats-container {
@@ -669,47 +658,46 @@ body {
         height: 100vh;
         height: 100dvh;
 
-        padding: 25px 16px;
-
         z-index: 1002;
+        padding: 25px 20px;
+
+        overflow-y: auto;
 
         transform: translateX(-100%);
-        transition: transform 0.3s ease;
+        visibility: hidden;
 
-        box-shadow: none;
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .sidebar.open {
         transform: translateX(0);
-        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.12);
-    }
+        visibility: visible;
 
-    .logo {
-        margin-bottom: 30px;
+        box-shadow: 5px 0 25px rgba(70, 44, 125, 0.18);
     }
 
     .sidebar-close {
         display: block;
         margin-left: auto;
-        margin-bottom: 12px;
+        margin-bottom: 15px;
     }
-
-    /* OVERLAY */
 
     .sidebar-overlay {
         display: block;
-
         position: fixed;
         inset: 0;
 
-        background: rgba(30, 20, 50, 0.35);
+        background: rgba(41, 33, 58, 0.40);
 
         z-index: 1001;
-
         opacity: 0;
         visibility: hidden;
 
-        transition: 0.3s ease;
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .sidebar-overlay.active {
@@ -717,42 +705,21 @@ body {
         visibility: visible;
     }
 
-    /* MAIN CONTENT */
-
-    .main-content {
-        margin-left: 0;
-        width: 100%;
-        padding: 22px;
-    }
-
-    /* TOPBAR */
-
-    .topbar {
-        gap: 10px;
-        margin-bottom: 25px;
-    }
-
-    .dashboard-heading {
-        gap: 5px;
-    }
-
-    .topbar h2 {
-        font-size: 19px;
-    }
-
-    .topbar p {
-        font-size: 11px;
-    }
-
-    /* SHOW MENU */
-
     #sidebar-toggle,
     .menu-toggle {
         display: inline-flex;
     }
 
-    .student-info {
-        gap: 7px;
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 25px;
+    }
+
+    .topbar {
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
     }
 
     .student-info span {
@@ -777,20 +744,24 @@ body {
 @media screen and (max-width: 480px) {
 
     .main-content {
-        padding: 16px;
+        padding: 20px 15px;
     }
 
     .topbar {
-        gap: 8px;
-        margin-bottom: 22px;
+        gap: 10px;
+        margin-bottom: 25px;
     }
 
     .topbar h2 {
-        font-size: 16px;
+        font-size: 21px;
     }
 
     .topbar p {
-        display: none;
+        font-size: 12px;
+    }
+
+    .dashboard-heading {
+        gap: 10px;
     }
 
     .stats-container {
@@ -808,12 +779,12 @@ body {
     }
 
     .section-heading h2 {
-        font-size: 15px;
+        font-size: 18px;
     }
 
     .event-card {
         flex-wrap: wrap;
-        padding: 16px;
+        padding: 17px;
     }
 
     .event-date {
@@ -821,7 +792,7 @@ body {
     }
 
     .event-details h3 {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .event-details p {
@@ -829,21 +800,7 @@ body {
     }
 
     .empty-state {
-        padding: 25px 15px;
-    }
-
-    #sidebar-toggle,
-    .menu-toggle {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-    }
-
-    .avatar {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        font-size: 12px;
+        padding: 35px 12px;
     }
 }
 
@@ -852,4 +809,5 @@ body {
     .main-content {
         padding: 13px;
     }
+
 }

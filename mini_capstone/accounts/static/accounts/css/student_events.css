@@ -3,6 +3,7 @@
    EVENTSYS - STUDENT EVENTS
    Minimal Glassmorphism Design
    Purple / Pink / Lavender
+   Matching Student Dashboard & Announcements
 ========================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
@@ -25,6 +26,7 @@
     --border: rgba(70, 44, 125, 0.10);
 
     --shadow: 0 8px 30px rgba(70, 44, 125, 0.07);
+    --radius: 16px;
 }
 
 /* ==============================
@@ -317,7 +319,7 @@ select {
 
     padding: 25px;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius);
 
     margin-bottom: 25px;
     box-shadow: var(--shadow);
@@ -347,7 +349,7 @@ select {
 
     padding: 25px;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius);
 
     margin-bottom: 25px;
     box-shadow: var(--shadow);
@@ -551,11 +553,9 @@ select {
 ============================== */
 
 @media (max-width: 900px) {
-
     .main-content {
         padding: 25px;
     }
-
 }
 
 /* ==============================
@@ -605,6 +605,21 @@ select {
         margin-bottom: 15px;
     }
 
+    .logo {
+        margin-bottom: 30px;
+    }
+
+    .sidebar nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        flex-direction: column;
+        gap: 8px;
+    }
+
     .sidebar-overlay {
         display: block;
         position: fixed;
@@ -645,7 +660,6 @@ select {
     .student-info span {
         display: none;
     }
-
 }
 
 /* ==============================
@@ -703,4 +717,7 @@ select {
         padding-left: 67px;
     }
 
+    .section-heading h2 {
+        font-size: 17px;
+    }
 }
