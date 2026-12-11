@@ -1,12 +1,15 @@
 
-/* ==============================
+/* ========================================
    DEPARTMENT MANAGEMENT
-============================== */
+======================================== */
+
+/* PAGE HEADING */
 
 .page-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
@@ -17,20 +20,20 @@
     margin-bottom: 6px;
 }
 
-
 .page-heading p {
     color: #777;
-    font-size: 20px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* ==============================
+/* ========================================
    ADD DEPARTMENT BUTTON
-============================== */
+======================================== */
 
 .add-btn {
     display: inline-block;
     background: #5545c7;
-    color: white;
+    color: #fff;
     border: none;
     padding: 12px 18px;
     border-radius: 7px;
@@ -38,19 +41,23 @@
     font-weight: 600;
     font-size: 14px;
     text-decoration: none;
-    transition: 0.2s ease;
+    text-align: center;
+    transition: background 0.2s ease;
+    white-space: nowrap;
 }
 
 .add-btn:hover {
     background: #4435ad;
 }
 
-/* ==============================
+/* ========================================
    DEPARTMENT CARD
-============================== */
+======================================== */
 
 .department-card {
-    background: white;
+    width: 100%;
+    min-width: 0;
+    background: #fff;
     border-radius: 12px;
     padding: 22px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
@@ -60,6 +67,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
@@ -73,40 +81,51 @@
     font-size: 13px;
 }
 
-/* ==============================
+/* ========================================
    DEPARTMENT TABLE
-============================== */
+======================================== */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
-table {
+.department-card table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 600px;
 }
 
-th,
-td {
+.department-card th,
+.department-card td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #eee;
     font-size: 14px;
 }
 
-th {
+.department-card th {
     background: #f8f8fc;
     color: #555;
     font-weight: 600;
+    white-space: nowrap;
 }
 
-td {
+.department-card td {
     color: #444;
 }
 
-tbody tr:hover {
+.department-card tbody tr {
+    transition: background 0.2s;
+}
+
+.department-card tbody tr:hover {
     background: #fafaff;
+}
+
+.department-card tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .empty-message {
@@ -115,9 +134,9 @@ tbody tr:hover {
     padding: 30px;
 }
 
-/* ==============================
+/* ========================================
    EDIT AND DELETE BUTTONS
-============================== */
+======================================== */
 
 .edit-btn,
 .delete-btn {
@@ -130,6 +149,7 @@ tbody tr:hover {
     font-weight: 600;
     text-decoration: none;
     display: inline-block;
+    transition: background 0.2s, color 0.2s;
 }
 
 .edit-btn {
@@ -150,11 +170,11 @@ tbody tr:hover {
     background: #ffd6d6;
 }
 
-/* ==============================
+/* ========================================
    DEPARTMENT FORM
-============================== */
+======================================== */
 
-.form-group {
+.department-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 9px;
@@ -162,13 +182,13 @@ tbody tr:hover {
     max-width: 600px;
 }
 
-.form-group label {
+.department-form .form-group label {
     font-size: 14px;
     font-weight: 600;
     color: #292943;
 }
 
-.form-control {
+.department-form .form-control {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #ddd;
@@ -176,106 +196,119 @@ tbody tr:hover {
     font-size: 14px;
     outline: none;
     box-sizing: border-box;
-    transition: 0.2s ease;
+    background: #fff;
+    color: #444;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-control:focus {
+.department-form .form-control:focus {
     border-color: #5545c7;
     box-shadow: 0 0 0 3px rgba(85, 69, 199, 0.1);
 }
 
-/* ==============================
-   FORM ACTIONS
-============================== */
+/* CHECKBOX */
 
-.form-actions {
+.department-form .checkbox-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.department-form .checkbox-group input {
+    width: 16px;
+    height: 16px;
+    accent-color: #5545c7;
+    cursor: pointer;
+}
+
+.department-form .checkbox-group label {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.department-form .form-actions {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 25px;
+}
+
+.department-form .form-actions button,
+.department-form .form-actions a {
+    min-width: 120px;
+    text-align: center;
 }
 
 .cancel-btn {
     display: inline-block;
     text-decoration: none;
     padding: 12px 18px;
+    border: none;
     border-radius: 7px;
     background: #eee;
     color: #444;
     font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
 .cancel-btn:hover {
     background: #ddd;
 }
 
-/* ==============================
+/* ========================================
    SUCCESS AND ERROR MESSAGES
-============================== */
+======================================== */
 
 .success-message {
     color: #218838;
     background: #eaf7ed;
+    border: 1px solid #ccebd3;
     padding: 10px 14px;
     border-radius: 6px;
     margin-bottom: 15px;
     font-size: 13px;
+    line-height: 1.5;
 }
 
 .error-message {
     color: #d93636;
+    background: #ffe8e8;
+    border: 1px solid #ffd0d0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
     font-size: 13px;
-    margin-top: 5px;
+    line-height: 1.5;
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
+/* ========================================
+   DELETE CONFIRMATION
+======================================== */
 
-@media (max-width: 768px) {
-
-    .page-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .department-card {
-        padding: 15px;
-    }
-
-    th,
-    td {
-        padding: 11px;
-        font-size: 12px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions button,
-    .form-actions a {
-        text-align: center;
-    }
-
-}
-
-
-/* DELETE CONFIRMATION */
 .delete-confirm-card {
-    background: white;
+    width: 100%;
     max-width: 550px;
     margin: 40px auto;
     padding: 30px;
+    background: #fff;
     border-radius: 12px;
     text-align: center;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
 }
 
 .delete-confirm-card h2 {
     color: #292943;
     margin-bottom: 18px;
+    font-size: 22px;
 }
 
 .delete-confirm-card p {
@@ -291,48 +324,24 @@ tbody tr:hover {
 
 .confirm-delete-btn {
     background: #d93636;
-    color: white;
+    color: #fff;
     border: none;
     padding: 12px 18px;
     border-radius: 7px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
+    transition: background 0.2s;
 }
 
 .confirm-delete-btn:hover {
     background: #b92b2b;
 }
 
-.error-message {
-    color: #d93636;
-    background: #ffe8e8;
-    padding: 10px 14px;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    font-size: 13px;
-}
+/* ========================================
+   DEPARTMENT STATUS
+======================================== */
 
-.checkbox-group {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-}
-
-.checkbox-group input {
-    width: 16px;
-    height: 16px;
-    accent-color: #5545c7;
-    cursor: pointer;
-}
-
-.checkbox-group label {
-    margin: 0;
-    cursor: pointer;
-}
-
-/* DEPARTMENT STATUS */
 .status-active,
 .status-inactive {
     display: inline-block;
@@ -340,6 +349,7 @@ tbody tr:hover {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .status-active {
@@ -352,488 +362,89 @@ tbody tr:hover {
     color: #d93636;
 }
 
+/* ========================================
+   DEPARTMENT CONTENT LAYOUT
+======================================== */
 
-/* MAIN LAYOUT */
-.dashboard-container {
-    display: flex;
-    min-height: 100vh;
-}
-
-.main-content {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-width: 0;
-    padding: 25px;
-}
-
-
-/* TOPBAR */
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.department-content {
     width: 100%;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex: 1;
     min-width: 0;
 }
 
-.header-left h2 {
-    font-size: 23px;
-    white-space: nowrap;
-}
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
-/* AVATAR - STAY ON THE RIGHT */
-.admin-profile {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-left: auto;
-    flex-shrink: 0;
-}
+@media (max-width: 768px) {
 
-.admin-profile > div:first-child {
-    text-align: right;
-}
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
 
-.admin-profile strong {
-    display: block;
-    white-space: nowrap;
-}
+    .page-heading h1 {
+        font-size: 23px;
+    }
 
-.admin-profile small {
-    display: block;
-    color: #888;
-}
-
-.avatar {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 50%;
-    background: #51418b;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-/* HAMBURGER */
-#sidebar-toggle {
-    display: none;
-    background: #51418b;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 9px 13px;
-    font-size: 22px;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-/* MOBILE */
-@media screen and (max-width: 768px) {
-
-    .main-content {
-        margin-left: 0;
-        width: 100%;
+    .department-card {
         padding: 15px;
     }
 
-    #sidebar-toggle {
-        display: block;
-    }
-
-    .topbar {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .header-left {
-        flex: 1;
-        gap: 8px;
-        min-width: 0;
-    }
-
-    .header-left h2 {
-        font-size: 16px;
-        white-space: normal;
-    }
-
-    .admin-profile {
-        flex-shrink: 0;
-        margin-left: auto;
-        gap: 6px;
-    }
-
-    .admin-profile strong {
-        font-size: 11px;
-    }
-
-    .admin-profile small {
-        font-size: 9px;
-    }
-
-    .avatar {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-    }
-}
-
-/* SMALL MOBILE */
-@media screen and (max-width: 380px) {
-
-    .main-content {
-        padding: 10px;
-    }
-
-    .header-left h2 {
-        font-size: 14px;
-    }
-
-    .admin-profile strong {
-        font-size: 10px;
-    }
-
-    .avatar {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-    }
-}
-
-/* AVATAR RIGHT */
-.admin-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-left: auto;
-    flex-shrink: 0;
-}
-
-.admin-profile strong {
-    display: block;
-}
-
-.admin-profile small {
-    display: block;color: #888;
-    margin-top: 4px;
-}
-
-.avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #51418b;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-/* HAMBURGER */
-#sidebar-toggle {
-    display: none;
-    background: #51418b;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 9px 13px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-/* DEPARTMENT CONTENT */
-.content {
-    width: 100%;
-}
-
-.page-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.department-card {
-    width: 100%;
-    min-width: 0;
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-
-    .main-content {
-        margin-left: 0;
-        width: 100%;
-        padding: 18px;
-    }
-
-    #sidebar-toggle {
-        display: block;
-        flex-shrink: 0;
-    }
-
-    .topbar {
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .header-left {
-        flex: 1;
-    }
-
-    .header-left h2 {
-        font-size: 17px;
-    }
-
-    .header-left p {
-        font-size: 11px;
-    }
-
-    .admin-profile {
-        gap: 7px;
-    }
-
-    .admin-profile strong {
+    .department-card th,
+    .department-card td {
+        padding: 11px;
         font-size: 12px;
     }
 
-    .admin-profile small {
-        font-size: 10px;
+    .department-form .form-actions {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .avatar {
-        width: 35px;
-        height: 35px;
+    .department-form .form-actions button,
+    .department-form .form-actions a {
+        width: 100%;
+        box-sizing: border-box;
     }
 
-    .page-heading {
-        flex-wrap: wrap;
+    .delete-confirm-card {
+        margin: 20px auto;
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .add-btn {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 13px;
     }
 
     .department-card {
         padding: 12px;
     }
-}
 
-/* SMALL MOBILE */
-@media (max-width: 480px) {
-
-    .main-content {
-        padding: 12px;
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .topbar {
-        gap: 8px;
+    .edit-btn,
+    .delete-btn {
+        margin-bottom: 5px;
     }
 
-    .header-left {
-        gap: 8px;
-    }
-
-    .header-left h2 {
-        font-size: 15px;
-    }
-
-    .admin-profile {
-        gap: 5px;
-    }
-
-    .admin-profile strong {
-        font-size: 10px;
-    }
-
-    .avatar {
-        width: 30px;
-        height: 30px;
-    }
-
-    .page-heading h1 {
-        font-size: 22px;
-    }
-
-    .add-btn {
-        font-size: 12px;
-    }
-}
-
-
-/* MAIN LAYOUT */
-.main-content {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-width: 0;
-    padding: 25px;
-}
-
-/* TOPBAR */
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex: 1;
-    min-width: 0;
-}
-
-.header-left h2 {
-    font-size: 23px;
-    white-space: nowrap;
-}
-
-/* AVATAR - STAY ON THE RIGHT */
-.admin-profile {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-left: auto;
-    flex-shrink: 0;
-}
-
-.admin-profile > div:first-child {
-    text-align: right;
-}
-
-.admin-profile strong {
-    display: block;
-    white-space: nowrap;
-}
-
-.admin-profile small {
-    display: block;
-    color: #888;
-}
-
-.avatar {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 50%;
-    background: #51418b;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-/* HAMBURGER */
-#sidebar-toggle {
-    display: none;
-    background: #51418b;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 9px 13px;
-    font-size: 22px;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-/* MOBILE */
-@media screen and (max-width: 768px) {
-
-    .main-content {
-        margin-left: 0;
-        width: 100%;
-        padding: 15px;
-    }
-
-    #sidebar-toggle {
-        display: block;
-    }
-
-    .topbar {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .header-left {
-        flex: 1;
-        gap: 8px;
-        min-width: 0;
-    }
-
-    .header-left h2 {
-        font-size: 16px;
-        white-space: normal;
-    }
-
-    .admin-profile {
-        flex-shrink: 0;
-        margin-left: auto;
-        gap: 6px;
-    }
-
-    .admin-profile strong {
-        font-size: 11px;
-    }
-
-    .admin-profile small {
-        font-size: 9px;
-    }
-
-    .avatar {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-    }
-}
-
-/* SMALL MOBILE */
-@media screen and (max-width: 380px) {
-
-    .main-content {
-        padding: 10px;
-    }
-
-    .header-left h2 {
-        font-size: 14px;
-    }
-
-    .admin-profile strong {
-        font-size: 10px;
-    }
-
-    .avatar {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
+    .delete-confirm-card h2 {
+        font-size: 19px;
     }
 }

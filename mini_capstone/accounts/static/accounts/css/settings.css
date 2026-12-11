@@ -1,8 +1,21 @@
 
-/* SETTINGS PAGE */
+/* ==============================
+   EVENTSYS SETTINGS PAGE
+   MATCHING PURPLE THEME
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
 .settings-content {
     padding: 30px;
+    color: #292943;
 }
+
+/* ==============================
+   PAGE HEADING
+============================== */
 
 .page-heading {
     margin-bottom: 25px;
@@ -10,43 +23,56 @@
 
 .page-heading h1 {
     font-size: 25px;
+    font-weight: 700;
     color: #292943;
     margin-bottom: 6px;
 }
 
 .page-heading p {
-    color: #777;
-    font-size: 14px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-/* REGISTRATION SECTIONS */
+
+/* ==============================
+   REGISTRATION SECTIONS
+============================== */
+
 .registration-section {
     background: #fff;
-    border-radius: 12px;
+    border: 1px solid #eeeafc;
+    border-radius: 14px;
     padding: 24px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.05);
 }
 
 .registration-section h2 {
-    font-size: 19px;
+    font-size: 18px;
+    font-weight: 600;
     color: #292943;
     margin-bottom: 20px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eeeaf5;
 }
 
-/* STUDENT CARDS */
+
+/* ==============================
+   STUDENT CARDS
+============================== */
+
 .student-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 18px;
-    border: 1px solid #eee;
-    border-radius: 10px;
+    padding: 19px;
+    border: 1px solid #eeeaf5;
+    border-radius: 11px;
     margin-bottom: 14px;
-    transition: 0.2s ease;
+    background: #fff;
+    transition: 0.25s ease;
 }
 
 .student-card:last-child {
@@ -54,23 +80,34 @@
 }
 
 .student-card:hover {
-    border-color: #d8d2ff;
-    background: #fcfbff;
+    border-color: #cfc8f5;
+    background: #faf9ff;
+    box-shadow: 0 3px 12px rgba(85, 69, 199, 0.05);
+}
+
+.student-info {
+    min-width: 0;
 }
 
 .student-info h3 {
     color: #292943;
     font-size: 16px;
+    font-weight: 600;
     margin-bottom: 9px;
 }
 
 .student-info p {
     color: #777;
     font-size: 13px;
+    line-height: 1.6;
     margin: 5px 0;
 }
 
-/* ACTION BUTTONS */
+
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
 .student-actions {
     display: flex;
     align-items: center;
@@ -85,7 +122,7 @@
 .approve-btn,
 .reject-btn {
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 10px 17px;
     font-size: 13px;
     font-weight: 600;
@@ -113,9 +150,14 @@
     color: #fff;
 }
 
-/* STATUS LABELS */
+
+/* ==============================
+   STATUS LABELS
+============================== */
+
 .status-approved,
 .status-rejected {
+    display: inline-block;
     padding: 7px 13px;
     border-radius: 20px;
     font-size: 12px;
@@ -133,39 +175,67 @@
     background: #fdeaea;
 }
 
-/* EMPTY STATE */
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
 .empty-state {
     text-align: center;
     padding: 30px 15px;
     color: #999;
-    background: #fafafa;
-    border: 1px dashed #ddd;
-    border-radius: 9px;
-    font-size: 14px;
+    background: #faf9ff;
+    border: 1px dashed #d8d2ee;
+    border-radius: 10px;
+    font-size: 13px;
 }
 
-/* DJANGO MESSAGES */
+
+/* ==============================
+   DJANGO MESSAGES
+============================== */
+
 .message {
     padding: 13px 16px;
     border-radius: 8px;
     margin-bottom: 18px;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .message.success {
     background: #e7f7ed;
     color: #21834b;
+    border: 1px solid #d2efdc;
 }
 
 .message.error {
     background: #fdeaea;
     color: #d43d3d;
+    border: 1px solid #f8d5d5;
 }
 
-/* RESPONSIVE */
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+
+    .settings-content {
+        padding: 25px;
+    }
+
+}
+
 @media (max-width: 768px) {
+
     .settings-content {
         padding: 20px 15px;
+    }
+
+    .registration-section {
+        padding: 20px;
     }
 
     .student-card {
@@ -185,9 +255,11 @@
     .reject-btn {
         width: 100%;
     }
+
 }
 
 @media (max-width: 420px) {
+
     .registration-section {
         padding: 17px;
     }
@@ -196,11 +268,21 @@
         font-size: 21px;
     }
 
+    .registration-section h2 {
+        font-size: 16px;
+    }
+
+    .student-info h3 {
+        font-size: 15px;
+    }
+
     .student-actions {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .student-actions form {
         width: 100%;
     }
+
 }
