@@ -41,7 +41,7 @@
             <a href="{% url 'student_events' %}" class="active">Events</a>
             <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}">My Attendance</a>
-            <a href="#">My Profile</a>
+            <a href="{% url 'student_profile' %}">My Profile</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -204,6 +204,13 @@ document.addEventListener("keydown", function(event) {
 document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
     link.addEventListener("click", closeSidebar);
 });
+</script>
+
+<!-- AUTOMATIC PAGE REFRESH EVERY 10 SECONDS -->
+<script>
+    setInterval(function() {
+        window.location.reload();
+    }, 10000);
 </script>
 
 </body>

@@ -16,104 +16,98 @@
 
     <div class="dashboard-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+      
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay"
+     onclick="toggleSidebar()"></div>
 
-            <div class="logo">
-                <div class="logo-icon">✦</div>
-                <h2>Event Management</h2>
-            </div>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
 
-            <nav>
-                <a href="{% url 'admin_dashboard' %}" class="nav-link">
-                    ▦ Dashboard
-                </a>
+    <button type="button" class="sidebar-close"
+            onclick="toggleSidebar()">
+        &times;
+    </button>
 
-                <a href="{% url 'events' %}" class="nav-link active">
-                    ▣ Events
-                </a>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>Event Management</h2>
+    </div>
 
-                <a href="{% url 'announcements' %}" class="nav-link">
-                    📢 Announcements
-                </a>
+    <nav class="sidebar-nav">
 
-                <a href="{% url 'departments' %}" class="nav-link">
-                🏢 Departments
-                </a>
+        <a href="{% url 'admin_dashboard' %}" class="nav-link">
+            ▦ Dashboard
+        </a>
 
-                <a href="{% url 'participants' %}" class="nav-link">
-                    ♙ Participants
-                </a>
+        <a href="{% url 'events' %}" class="nav-link active">
+            ▣ Events
+        </a>
 
-                <a href="{% url 'attendance' %}" class="nav-link">
-                    ▤ Attendance
-                </a>
+        <a href="{% url 'announcements' %}" class="nav-link">
+            📢 Announcements
+        </a>
 
-                <a href="{% url 'reports' %}" class="nav-link">
-                    ▧ Reports
-                </a>
+        <a href="{% url 'departments' %}" class="nav-link">
+            🏢 Departments
+        </a>
 
-                <a href="{% url 'settings' %}" class="nav-link">
-                    ⚙ Settings
-                </a>
-            </nav>
+        <a href="{% url 'participants' %}" class="nav-link">
+            ♙ Participants
+        </a>
 
-            <div class="sidebar-bottom">
-                <a href="{% url 'logout' %}" class="nav-link">
-                    ↪ Logout
-                </a>
-            </div>
+        <a href="{% url 'attendance' %}" class="nav-link">
+            ▤ Attendance
+        </a>
 
-        </aside>
+        <a href="{% url 'reports' %}" class="nav-link">
+            ▧ Reports
+        </a>
 
-     <!-- MAIN CONTENT -->
-    <main class="main-content">
+        <a href="{% url 'settings' %}" class="nav-link">
+            ⚙ Settings
+        </a>
 
-        <!-- HEADER -->
-        <header class="topbar">
+    </nav>
 
-            <!-- HAMBURGER BUTTON -->
-            <button type="button" id="sidebar-toggle"
-                    onclick="toggleSidebar()"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
+    <div class="sidebar-bottom">
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ Logout
+        </a>
+    </div>
 
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
-            </div>
-
-            <div class="admin-profile">
-                <div>
-                    <strong>{{ request.user.username }}</strong>
-                    <small>Administrator</small>
-                </div>
-                <div class="avatar">A</div>
-            </div>
-
-        </header>
-        
+</aside>
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <!-- TOPBAR -->
-            <header class="topbar">
-                <div>
-                    <h2>Events</h2>
-                    <p>Welcome, {{ request.user.username }}! Manage your school events here.</p>
-                </div>
+     
+<header class="topbar">
 
-                <div class="admin-profile">
-                    <div>
-                        <strong>{{ request.user.username }}</strong>
-                        <small>Administrator</small>
-                    </div>
+    <!-- HAMBURGER BUTTON -->
+    <button type="button"
+            id="sidebar-toggle"
+            onclick="toggleSidebar()"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        &#9776;
+    </button>
 
-                    <div class="avatar">A</div>
-                </div>
-            </header>
+    <div>
+        <h2>Events</h2>
+        <p>Welcome, {{ request.user.username }}! Manage your school events here.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div>
+            <strong>{{ request.user.username }}</strong>
+            <small>Administrator</small>
+        </div>
+
+        <div class="avatar">A</div>
+    </div>
+
+</header>
+
 
             <!-- EVENTS CONTENT -->
             <section class="events-content">
@@ -231,7 +225,7 @@
                                 </td>
 
                                 <td>
-                                    <a href="{% url 'event_detail' event.id %}" class="view-btn">
+                                    <a href="{% url 'events' %}" class="view-btn">
                                         View
                                     </a>
 
@@ -295,6 +289,41 @@
         clearTimeout(searchTimer);
         searchForm.submit();
     });
+
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const toggleButton = document.getElementById('sidebar-toggle');
+
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+
+    const isOpen = sidebar.classList.contains('open');
+
+    toggleButton.setAttribute('aria-expanded', isOpen);
+
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+document.addEventListener('keydown', function(event) {
+    const sidebar = document.getElementById('sidebar');
+
+    if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+        toggleSidebar();
+    }
+});
+
 </script>
+
+
+<script>
+    // Refresh the Events page every 10 seconds
+    setInterval(function() {
+        window.location.reload();
+    }, 10000);
+</script>
+
+
 </body>
 </html>

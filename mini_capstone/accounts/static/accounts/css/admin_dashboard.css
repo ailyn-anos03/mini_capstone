@@ -1,115 +1,179 @@
-/* =================================
-   DASHBOARD STATISTICS
-================================= */
+
+/* ==========================================
+   EVENTSYS - ADMIN DASHBOARD
+   Minimal Glassmorphism Theme
+========================================== */
+
+:root {
+    --primary: #462C7D;
+    --secondary: #D552A3;
+    --accent: #831C91;
+    --pink: #FF70BF;
+
+    --text: #29213A;
+    --muted: #898398;
+
+    --glass: rgba(255, 255, 255, 0.78);
+    --border: rgba(70, 44, 125, 0.09);
+
+    --shadow: 0 8px 28px rgba(70, 44, 125, 0.07);
+    --radius: 16px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
 
 .stats-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .stat-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    gap: 12px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(70, 44, 125, 0.12);
 }
 
 .stat-card p {
-    color: #77778a;
+    color: var(--muted);
     font-size: 12px;
-    margin-bottom: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
 }
 
 .stat-card h2 {
-    font-size: 27px;
-    margin-bottom: 5px;
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
 }
 
 .stat-card small {
-    color: #999;
+    color: var(--muted);
     font-size: 11px;
 }
 
 .stat-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 45px;
+    height: 45px;
+
     display: grid;
     place-items: center;
-    font-size: 20px;
+
+    border-radius: 12px;
+    font-size: 21px;
+    flex-shrink: 0;
 }
 
+/* STAT ICON COLORS */
+
 .purple {
-    background: #efedff;
-    color: #6252d5;
+    background: rgba(70, 44, 125, 0.10);
+    color: #462C7D;
 }
 
 .green {
-    background: #e2f8ec;
-    color: #2ba66a;
+    background: rgba(43, 166, 106, 0.11);
+    color: #279866;
 }
 
 .orange {
-    background: #fff1da;
-    color: #e99a21;
+    background: rgba(233, 154, 33, 0.12);
+    color: #D58A18;
 }
 
 .red {
-    background: #ffebeb;
-    color: #df5555;
+    background: rgba(213, 82, 163, 0.12);
+    color: #C4428F;
 }
 
-
-/* =================================
-   DASHBOARD CONTENT GRID
-================================= */
+/* ==========================================
+   DASHBOARD CONTENT
+========================================== */
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 20px;
 }
 
 .content-card {
-    background: white;
-    border-radius: 12px;
-    padding: 22px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    min-width: 0;
+    padding: 23px;
+
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
 }
 
 .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+
     margin-bottom: 22px;
 }
 
 .card-header h3 {
+    color: var(--primary);
     font-size: 16px;
+    font-weight: 600;
 }
 
 .card-header a {
-    text-decoration: none;
-    color: #6252d5;
+    color: var(--secondary);
     font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
+.card-header a:hover {
+    color: var(--accent);
+}
 
-/* =================================
+/* ==========================================
    UPCOMING EVENTS
-================================= */
+========================================== */
 
 .event-item {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 14px 0;
-    border-bottom: 1px solid #f0f0f0;
+    gap: 14px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
 }
 
 .event-item:last-child {
@@ -117,21 +181,28 @@
 }
 
 .event-date {
-    min-width: 45px;
+    min-width: 48px;
+    padding: 9px 6px;
+
     text-align: center;
-    background: #f1efff;
-    padding: 8px 5px;
-    border-radius: 8px;
-    color: #5545c7;
+
+    background: rgba(70, 44, 125, 0.08);
+    border: 1px solid rgba(70, 44, 125, 0.07);
+    border-radius: 11px;
+
+    color: var(--primary);
 }
 
 .event-date span {
     display: block;
     font-size: 10px;
+    font-weight: 500;
 }
 
 .event-date strong {
-    font-size: 20px;
+    display: block;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .event-details {
@@ -140,54 +211,66 @@
 }
 
 .event-details h4 {
+    color: var(--text);
     font-size: 13px;
+    font-weight: 600;
     margin-bottom: 5px;
+    overflow-wrap: anywhere;
 }
 
 .event-details p,
 .event-details small {
+    color: var(--muted);
     font-size: 11px;
-    color: #888;
 }
 
 .registered {
-    font-size: 10px;
-    color: #6252d5;
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
-
-/* =================================
+/* ==========================================
    ATTENDANCE OVERVIEW CHART
-================================= */
+========================================== */
 
 .chart-container {
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+
     padding: 25px 0;
 }
 
 .donut-chart {
     width: 155px;
     height: 155px;
+    flex-shrink: 0;
+
     border-radius: 50%;
+
     background: conic-gradient(
-        #28b879 0% 80%,
-        #e85c4a 80% 95%,
-        #f3ad36 95% 100%
+        #462C7D 0% 80%,
+        #D552A3 80% 95%,
+        #FF70BF 95% 100%
     );
+
     display: grid;
     place-items: center;
-    flex-shrink: 0;
+
+    box-shadow: 0 5px 18px rgba(70, 44, 125, 0.12);
 }
 
 .chart-center {
     width: 105px;
     height: 105px;
+
     border-radius: 50%;
-    background: white;
+    background: #FFFFFF;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -195,31 +278,36 @@
 }
 
 .chart-center h2 {
+    color: var(--primary);
     font-size: 23px;
+    font-weight: 700;
 }
 
 .chart-center p {
-    color: #888;
+    color: var(--muted);
     font-size: 11px;
 }
 
 .chart-legend {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 17px;
+
+    color: var(--text);
     font-size: 11px;
 }
 
 .chart-legend div {
     display: grid;
     grid-template-columns: 9px auto;
-    gap: 5px;
+    gap: 6px;
     align-items: center;
 }
 
 .chart-legend strong {
     grid-column: 2;
     font-size: 11px;
+    font-weight: 600;
 }
 
 .dot {
@@ -229,25 +317,25 @@
 }
 
 .present {
-    background: #28b879;
+    background: #462C7D;
 }
 
 .absent {
-    background: #e85c4a;
+    background: #D552A3;
 }
 
 .pending {
-    background: #f3ad36;
+    background: #FF70BF;
 }
 
+/* ==========================================
+   TABLET
+========================================== */
 
-/* =================================
-   DASHBOARD RESPONSIVE DESIGN
-================================= */
+@media screen and (max-width: 1024px) {
 
-@media (max-width: 1000px) {
     .stats-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .dashboard-grid {
@@ -255,16 +343,101 @@
     }
 }
 
-@media (max-width: 650px) {
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 18px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .event-item {
+        flex-wrap: wrap;
+    }
+
+    .registered {
+        margin-left: 60px;
+    }
+
+    .chart-container {
+        gap: 20px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media screen and (max-width: 480px) {
+
     .stats-container {
         grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .dashboard-grid {
+        gap: 15px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .card-header h3 {
+        font-size: 15px;
+    }
+
+    .event-item {
+        gap: 10px;
+    }
+
+    .event-date {
+        flex-shrink: 0;
+    }
+
+    .event-details h4 {
+        font-size: 13px;
+    }
+
+    .event-details p,
+    .event-details small {
+        font-size: 12px;
+    }
+
+    .registered {
+        margin-left: 0;
     }
 
     .chart-container {
         flex-direction: column;
     }
 
-    .event-item {
-        flex-wrap: wrap;
+    .chart-legend {
+        width: 100%;
+        font-size: 12px;
     }
 }

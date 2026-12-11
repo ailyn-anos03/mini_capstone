@@ -1,33 +1,133 @@
 
-/* GENERAL */
+/* ==========================================
+   EVENTSYS - STUDENT ATTENDANCE
+   Minimal Glassmorphism Design
+   Matching Student Announcements
+   Purple / Pink / Lavender
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   ROOT VARIABLES
+============================== */
+
+:root {
+    --primary: #462C7D;
+    --secondary: #D552A3;
+    --accent: #831C91;
+    --pink: #FF70BF;
+
+    --background: #F2EFF9;
+    --text: #29213A;
+    --muted: #898398;
+
+    --glass: rgba(255, 255, 255, 0.82);
+    --border: rgba(70, 44, 125, 0.10);
+
+    --shadow: 0 8px 30px rgba(70, 44, 125, 0.07);
+    --radius: 16px;
+}
+
+/* ==============================
+   GENERAL
+============================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
 }
 
 body {
-    background: #f5f6fc;
-    color: #292943;
+    font-family: 'Poppins', Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #F2EFF9 0%,
+        #EAE5F5 50%,
+        #F7EFF6 100%
+    );
+
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: hidden;
 }
 
-/* DASHBOARD LAYOUT */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* ==============================
+   NO-JS HAMBURGER TOGGLE
+============================== */
+
+.nav-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+label.sidebar-close,
+label#sidebar-toggle,
+label.sidebar-overlay {
+    user-select: none;
+}
+
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
 .dashboard-container {
     display: flex;
     min-height: 100vh;
+    width: 100%;
+    position: relative;
 }
 
-/* SIDEBAR */
+/* ==============================
+   SIDEBAR
+============================== */
+
 .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
     width: 235px;
-    background: #1b3153;
+    height: 100vh;
+    height: 100dvh;
+
     padding: 25px 15px;
+
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    color: white;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow: 5px 0 25px rgba(70, 44, 125, 0.05);
+
+    color: var(--text);
+    z-index: 100;
 }
+
+/* LOGO */
 
 .logo {
     text-align: center;
@@ -35,16 +135,19 @@ body {
 }
 
 .logo h2 {
-    color: white;
-    font-size: 20px;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .logo p {
-    color: #c5d2e5;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
     margin-top: 5px;
 }
+
+/* NAVIGATION */
 
 .sidebar nav {
     display: flex;
@@ -56,60 +159,103 @@ body {
 .sidebar-bottom a {
     display: block;
     padding: 12px 15px;
+
     text-decoration: none;
-    color: #ffffff;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: 0.2s;
+    color: var(--muted);
+
+    border-radius: 9px;
+    border-left: 3px solid transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
 }
 
 .sidebar nav a:hover,
-.sidebar-bottom a:hover,
-.sidebar nav a.active {
-    background: #2d4b73;
-    color: white;
+.sidebar-bottom a:hover {
+    background: rgba(70, 44, 125, 0.07);
+    color: var(--primary);
+    transform: translateX(3px);
 }
+
+/* ACTIVE LINK */
+
+.sidebar nav a.active {
+    background: linear-gradient(
+        110deg,
+        rgba(70, 44, 125, 0.12),
+        rgba(213, 82, 163, 0.08)
+    );
+
+    color: var(--primary);
+    font-weight: 600;
+    border-left: 3px solid var(--secondary);
+}
+
+/* SIDEBAR BOTTOM */
 
 .sidebar-bottom {
     margin-top: auto;
+
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
 .sidebar-bottom .logout {
-    color: #ff7777;
+    color: #D65A78;
 }
 
-/* SIDEBAR CLOSE BUTTON */
+.sidebar-bottom .logout:hover {
+    background: rgba(214, 90, 120, 0.09);
+    color: #C43D62;
+}
+
+/* ==============================
+   SIDEBAR CONTROLS
+============================== */
+
 .sidebar-close {
     display: none;
     border: none;
     background: transparent;
-    color: white;
-    font-size: 26px;
+    color: var(--primary);
+    font-size: 28px;
+    line-height: 1;
     cursor: pointer;
 }
 
-/* SIDEBAR OVERLAY */
 .sidebar-overlay {
     display: none;
+    cursor: pointer;
 }
 
-/* HAMBURGER BUTTON */
 #sidebar-toggle {
     display: none;
-    border: none;
-    background: #2459a6;
-    color: white;
-    font-size: 22px;
+
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--primary);
+
+    font-size: 21px;
     width: 42px;
     height: 42px;
-    border-radius: 8px;
+
+    border-radius: 10px;
     cursor: pointer;
+
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+#sidebar-toggle:hover {
+    background: var(--primary);
+    color: white;
 }
 
 .dashboard-heading {
@@ -118,136 +264,255 @@ body {
     gap: 15px;
 }
 
-/* MAIN CONTENT */
+/* ==============================
+   MAIN CONTENT
+============================== */
+
 .main-content {
     flex: 1;
-    padding: 40px 43px;
+    width: calc(100% - 235px);
     min-width: 0;
+
+    margin-left: 235px;
+    padding: 30px;
 }
+
+/* ==============================
+   TOPBAR
+============================== */
 
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     margin-bottom: 30px;
     gap: 15px;
 }
 
 .topbar h2 {
     font-size: 24px;
-    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
 }
 
 .topbar p {
-    color: #888;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
 }
+
+/* ==============================
+   STUDENT INFO
+============================== */
 
 .student-info {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
-    font-weight: bold;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
 }
 
 .avatar {
-    width: 38px;
-    height: 38px;
-    background: #5545c7;
-    color: white;
+    width: 42px;
+    height: 42px;
+
+    background: linear-gradient(
+        135deg,
+        #E8DDF7,
+        #F7DCEC
+    );
+
+    color: var(--primary);
+    border: 2px solid white;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(70, 44, 125, 0.10);
 }
 
-/* CONTENT SECTIONS */
+/* ==============================
+   CONTENT SECTIONS
+============================== */
+
 .content-section {
-    background: white;
+    width: 100%;
+
+    background: var(--glass);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     padding: 25px;
-    border-radius: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow);
 }
+
+/* ==============================
+   SECTION HEADING
+============================== */
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+
+    margin-bottom: 22px;
+    gap: 12px;
 }
 
 .section-heading h2 {
     font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
     margin-bottom: 5px;
 }
 
 .section-heading p {
-    color: #888;
+    color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
-/* EVENT CARDS */
+/* ==============================
+   EVENT LIST
+============================== */
+
 .event-list {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 16px;
 }
+
+/* ==============================
+   EVENT CARD
+============================== */
 
 .event-card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 18px;
-    border: 1px solid #eee;
-    border-radius: 10px;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+
+    border-radius: 13px;
+
+    box-shadow: 0 4px 15px rgba(70, 44, 125, 0.03);
+
+    transition: all 0.25s ease;
 }
 
+.event-card:hover {
+    border-color: rgba(213, 82, 163, 0.35);
+    border-left-color: var(--secondary);
+
+    background: #FFFFFF;
+
+    box-shadow: 0 8px 22px rgba(70, 44, 125, 0.09);
+
+    transform: translateY(-2px);
+}
+
+/* EVENT DETAILS */
+
 .event-details {
-    flex: 1;
+    width: 100%;
     min-width: 0;
 }
 
 .event-details h3 {
+    color: var(--primary);
     font-size: 16px;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 3px;
+
+    overflow-wrap: anywhere;
 }
 
 .event-details p {
-    color: #888;
+    color: #686176;
     font-size: 13px;
-    margin-top: 5px;
+    line-height: 1.8;
 }
+
+.event-details small {
+    display: inline-block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   EVENT ACTION BUTTONS
+============================== */
 
 .event-actions {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+
+    margin-top: 5px;
 }
 
 .event-actions button {
     border: none;
-    background: #2459a6;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+
     color: white;
-    padding: 10px 15px;
-    border-radius: 7px;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: all 0.25s ease;
 }
 
 .event-actions button:hover:not(:disabled) {
-    background: #1b4179;
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--secondary)
+    );
+
+    box-shadow: 0 4px 12px rgba(213, 82, 163, 0.20);
+
+    transform: translateY(-1px);
 }
 
 .event-actions button:disabled {
-    background: #d6d9e0;
-    color: #777;
+    background: #E5E1EC;
+    color: #898398;
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 .check-in-btn:disabled {
@@ -255,52 +520,87 @@ body {
     cursor: wait;
 }
 
-/* ATTENDANCE STATUS */
+/* ==============================
+   ATTENDANCE STATUS
+============================== */
+
 .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 6px 12px;
+
     border-radius: 20px;
-    background: #eeeaff;
-    color: #5545c7;
+
+    background: rgba(70, 44, 125, 0.10);
+    color: var(--primary);
+
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
+
     white-space: nowrap;
 }
 
 .status.present {
-    background: #e5f8ec;
-    color: #249653;
+    background: #E4F6EB;
+    color: #25864B;
 }
 
 .status.late {
-    background: #fff3dc;
-    color: #c88716;
+    background: #FFF2DC;
+    color: #B77A17;
 }
 
 .status.absent {
-    background: #ffe8e8;
-    color: #d34b4b;
+    background: #FCE8EC;
+    color: #C84765;
 }
 
-/* EMPTY STATE */
+/* ==============================
+   EMPTY STATE
+============================== */
+
 .empty-state {
     text-align: center;
-    padding: 30px 15px;
-    color: #888;
+    padding: 45px 15px;
+
+    color: var(--muted);
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 1px dashed rgba(70, 44, 125, 0.22);
+    border-radius: 13px;
 }
 
 .empty-state h3 {
-    color: #444;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 .empty-state p {
+    color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
-/* ATTENDANCE TABLE */
+/* ==============================
+   ATTENDANCE TABLE
+============================== */
+
 .table-container {
     width: 100%;
     overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    scrollbar-width: thin;
+    scrollbar-color: #D8C8E9 transparent;
 }
 
 table {
@@ -310,40 +610,63 @@ table {
 }
 
 thead {
-    background: #f7f7fc;
+    background: rgba(70, 44, 125, 0.06);
 }
 
 th,
 td {
     padding: 15px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+
+    border-bottom: 1px solid var(--border);
+
     font-size: 13px;
 }
 
 th {
-    color: #555;
-    font-weight: bold;
+    color: var(--primary);
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 td {
-    color: #666;
+    color: #686176;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(213, 82, 163, 0.04);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .empty-table {
     text-align: center;
     padding: 30px;
-    color: #999;
+    color: var(--muted);
 }
 
-/* TABLET */
+/* ==============================
+   RESPONSIVE TABLET
+============================== */
+
 @media (max-width: 900px) {
+
     .main-content {
         padding: 25px;
     }
+
 }
 
-/* MOBILE SIDEBAR */
+/* ==============================
+   MOBILE SIDEBAR (NO-JS)
+============================== */
+
 @media (max-width: 768px) {
 
     .dashboard-container {
@@ -355,24 +678,32 @@ td {
         position: fixed;
         top: 0;
         left: 0;
+
         width: 260px;
         max-width: 85%;
+
         height: 100vh;
         height: 100dvh;
-        z-index: 1001;
+
+        z-index: 1002;
         padding: 25px 20px;
+
         overflow-y: auto;
 
         transform: translateX(-100%);
         visibility: hidden;
 
-        transition: transform 0.3s ease, visibility 0.3s ease;
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
     }
 
+    .nav-toggle:checked ~ .sidebar,
     .sidebar.open {
         transform: translateX(0);
         visibility: visible;
-        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+
+        box-shadow: 5px 0 25px rgba(70, 44, 125, 0.18);
     }
 
     .sidebar-close {
@@ -385,28 +716,23 @@ td {
         margin-bottom: 30px;
     }
 
-    .sidebar nav {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .sidebar-bottom {
-        margin-top: auto;
-        flex-direction: column;
-        gap: 8px;
-    }
-
     .sidebar-overlay {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        z-index: 1000;
+
+        background: rgba(41, 33, 58, 0.40);
+
+        z-index: 1001;
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
     }
 
+    .nav-toggle:checked ~ .sidebar-overlay,
     .sidebar-overlay.active {
         opacity: 1;
         visibility: visible;
@@ -418,6 +744,7 @@ td {
 
     .main-content {
         width: 100%;
+        margin-left: 0;
         padding: 25px;
     }
 
@@ -435,12 +762,12 @@ td {
         overflow-x: auto;
     }
 
-    table {
-        min-width: 600px;
-    }
 }
 
-/* SMALL MOBILE */
+/* ==============================
+   SMALL MOBILE
+============================== */
+
 @media (max-width: 480px) {
 
     .main-content {
@@ -467,17 +794,73 @@ td {
         padding: 18px;
     }
 
-    .event-card {
+    .section-heading {
+        flex-wrap: wrap;
         align-items: flex-start;
-        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .event-card {
+        padding: 17px;
+    }
+
+    .event-details h3 {
+        font-size: 15px;
+    }
+
+    .event-details p {
+        font-size: 13px;
     }
 
     .event-actions {
         width: 100%;
-        justify-content: space-between;
     }
 
-    .section-heading h2 {
-        font-size: 17px;
+    .event-actions button {
+        flex: 1;
     }
+
+    .empty-state {
+        padding: 35px 12px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+.sidebar a:focus-visible,
+.sidebar-close:focus-visible,
+#sidebar-toggle:focus-visible,
+.event-actions button:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.nav-toggle:focus-visible ~ .dashboard-container #sidebar-toggle,
+.nav-toggle:focus-visible ~ .main-content #sidebar-toggle {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
 }

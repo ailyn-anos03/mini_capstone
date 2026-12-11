@@ -1,7 +1,12 @@
 
 /* ==============================
-   REPORTS PAGE
+   EVENTSYS REPORTS PAGE
+   MATCHING PURPLE THEME
 ============================== */
+
+* {
+    box-sizing: border-box;
+}
 
 .report-section {
     margin-bottom: 28px;
@@ -14,14 +19,16 @@
 .section-heading h3,
 .reports-header h3 {
     font-size: 20px;
+    font-weight: 600;
     color: #292943;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .section-heading p,
 .reports-header p {
     font-size: 13px;
     color: #888;
+    line-height: 1.6;
 }
 
 
@@ -38,9 +45,15 @@
 .report-card {
     background: #fff;
     padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #eee;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    border-radius: 14px;
+    border: 1px solid #eeeafc;
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.05);
+    transition: 0.25s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(85, 69, 199, 0.10);
 }
 
 .report-card p {
@@ -51,6 +64,7 @@
 
 .report-card h2 {
     font-size: 29px;
+    font-weight: 700;
     color: #292943;
     margin-bottom: 8px;
 }
@@ -65,7 +79,7 @@
 }
 
 .report-card.blue {
-    border-top: 4px solid #4285e8;
+    border-top: 4px solid #66a3bf;
 }
 
 .report-card.green {
@@ -73,7 +87,7 @@
 }
 
 .report-card.orange {
-    border-top: 4px solid #f0a33a;
+    border-top: 4px solid #e9a34a;
 }
 
 .report-card.red {
@@ -87,10 +101,11 @@
 
 .attendance-rate-card {
     background: #fff;
-    border: 1px solid #eee;
-    border-radius: 12px;
-    padding: 22px;
+    border: 1px solid #eeeafc;
+    border-radius: 14px;
+    padding: 24px;
     margin-top: 18px;
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.04);
 
     display: flex;
     align-items: center;
@@ -101,17 +116,20 @@
 .attendance-rate-card h3 {
     color: #292943;
     font-size: 16px;
-    margin-bottom: 5px;
+    font-weight: 600;
+    margin-bottom: 6px;
 }
 
 .attendance-rate-card p {
     color: #888;
     font-size: 13px;
+    line-height: 1.5;
 }
 
 .attendance-rate-card h2 {
     color: #5545c7;
     font-size: 30px;
+    font-weight: 700;
 }
 
 .student-total {
@@ -126,8 +144,9 @@
 .reports-container {
     background: #fff;
     padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #eee;
+    border-radius: 14px;
+    border: 1px solid #eeeafc;
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.04);
     margin-bottom: 30px;
 }
 
@@ -150,19 +169,21 @@
 
 .report-filters select,
 .report-filters input {
-    padding: 11px 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
+    padding: 11px 13px;
+    border: 1px solid #e4e1f0;
+    border-radius: 8px;
     font-size: 13px;
     color: #444;
     background: #fff;
     min-width: 145px;
     outline: none;
+    transition: 0.2s ease;
 }
 
 .report-filters select:focus,
 .report-filters input:focus {
     border-color: #5545c7;
+    box-shadow: 0 0 0 3px rgba(85, 69, 199, 0.10);
 }
 
 .date-filter {
@@ -173,35 +194,39 @@
 
 .date-filter label {
     font-size: 12px;
-    color: #777;
+    font-weight: 500;
+    color: #666;
 }
 
 .filter-btn,
 .reset-btn {
-    padding: 11px 17px;
-    border-radius: 7px;
+    padding: 11px 18px;
+    border-radius: 8px;
     font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
     border: none;
+    transition: 0.2s ease;
 }
 
 .filter-btn {
     background: #5545c7;
-    color: white;
+    color: #fff;
 }
 
 .filter-btn:hover {
     background: #4435ae;
+    box-shadow: 0 4px 10px rgba(85, 69, 199, 0.20);
 }
 
 .reset-btn {
-    background: #f1f1f5;
-    color: #555;
+    background: #f1effa;
+    color: #5545c7;
 }
 
 .reset-btn:hover {
-    background: #e6e6ed;
+    background: #e7e3f7;
 }
 
 
@@ -212,6 +237,7 @@
 .table-responsive {
     width: 100%;
     overflow-x: auto;
+    border-radius: 9px;
 }
 
 .reports-table {
@@ -221,21 +247,21 @@
 }
 
 .reports-table thead {
-    background: #f7f7fb;
+    background: #f5f3fc;
 }
 
 .reports-table th {
     padding: 15px 12px;
     text-align: left;
     font-size: 12px;
-    color: #777;
+    color: #5545c7;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .reports-table td {
     padding: 15px 12px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eeeaf5;
     font-size: 13px;
     color: #555;
 }
@@ -244,6 +270,7 @@
     display: block;
     color: #292943;
     margin-bottom: 4px;
+    font-weight: 600;
 }
 
 .reports-table td small {
@@ -252,8 +279,12 @@
     font-size: 11px;
 }
 
+.reports-table tbody tr {
+    transition: background 0.2s ease;
+}
+
 .reports-table tbody tr:hover {
-    background: #fafaff;
+    background: #faf9ff;
 }
 
 
@@ -267,6 +298,7 @@
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .status.present {
@@ -293,6 +325,7 @@
     text-align: center;
     padding: 35px !important;
     color: #999 !important;
+    font-size: 13px;
 }
 
 

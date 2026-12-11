@@ -5,10 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Attendance | Event Connect</title>
 
     <link rel="stylesheet" href="{% static 'accounts/css/student_attendance.css' %}">
 </head>
+
 <body>
 
 <div class="dashboard-container">
@@ -41,7 +43,7 @@
             <a href="{% url 'student_events' %}">Events</a>
             <a href="{% url 'student_announcements' %}">Announcements</a>
             <a href="{% url 'student_attendance' %}" class="active">My Attendance</a>
-            <a href="#">My Profile</a>
+            <a href="{% url 'student_profile' %}">My Profile</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -50,6 +52,7 @@
         </div>
 
     </aside>
+
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -80,41 +83,13 @@
                 <div class="avatar">
                     {{ request.user.username|first|upper }}
                 </div>
+
                 <span>{{ request.user.username }}</span>
             </div>
 
         </header>
 
-        
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
 
-        <header class="topbar">
-
-            <button type="button" id="sidebar-toggle"
-                    class="sidebar-toggle" onclick="toggleSidebar()">
-                ☰
-            </button>
-
-            <h2>Manage Sections</h2>
-
-        </header>
-
-        <section class="content">
-
-            <!-- BACK BUTTON -->
-            <a href="{% url 'departments' %}" class="cancel-btn">
-                ← Back to Departments
-            </a>
-
-            <!-- DEPARTMENT INFORMATION -->
-            <div class="page-heading" style="margin-top: 25px;">
-                <div>
-                    <h1>{{ department.name }}</h1>
-                    <p>Manage the sections under this department.</p>
-                </div>
-            </div>
-            
         <!-- AVAILABLE EVENTS -->
         <section class="content-section">
 
@@ -132,7 +107,9 @@
                     <div class="event-card">
 
                         <div class="event-details">
+
                             <h3>{{ event.event_name }}</h3>
+
                             <p>{{ event.venue }}</p>
 
                             <p>
@@ -140,22 +117,62 @@
                                 -
                                 {{ event.end_time|time:"h:i A" }}
                             </p>
+
                         </div>
 
                         <div class="event-actions">
 
-                            <span class="status">
+                            <span class="status {{ event.status|lower }}">
                                 {{ event.status }}
                             </span>
 
                             {% if event.status == 'Ongoing' %}
 
-                                <button
-                                    type="button"
-                                    class="check-in-btn"
-                                    data-event-id="{{ event.id }}">
-                                    Check In
-                                </button>
+                                {% if event.student_attendance and event.student_attendance.check_in_time %}
+
+                                    {% if event.student_attendance.check_out_time %}
+
+                                        <button type="button" disabled>
+                                            Already Checked Out
+                                        </button>
+
+                                    {% else %}
+
+                                        <button
+                                            type="button"
+                                            class="attendance-btn check-out-btn"
+                                            data-event-id="{{ event.id }}">
+                                            Check Out
+                                        </button>
+
+                                        <div class="gps-monitoring"
+                                            data-event-id="{{ event.id }}">
+
+                                            <p class="gps-status">
+                                                GPS monitoring is not active.
+                                            </p>
+
+                                            <button
+                                                type="button"
+                                                class="start-gps-btn"
+                                                data-event-id="{{ event.id }}">
+                                                Start GPS Monitoring
+                                            </button>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <button
+                                        type="button"
+                                        class="attendance-btn check-in-btn"
+                                        data-event-id="{{ event.id }}">
+                                        Check In
+                                    </button>
+
+                                {% endif %}
 
                             {% else %}
 
@@ -181,6 +198,7 @@
             </div>
 
         </section>
+
 
         <!-- ATTENDANCE HISTORY -->
         <section class="content-section">
@@ -210,7 +228,10 @@
                         {% for record in attendance_records %}
 
                             <tr>
-                                <td>{{ record.event.event_name }}</td>
+
+                                <td>
+                                    {{ record.event.event_name }}
+                                </td>
 
                                 <td>
                                     {{ record.event.event_date|date:"M d, Y" }}
@@ -229,6 +250,7 @@
                                         {{ record.status }}
                                     </span>
                                 </td>
+
                             </tr>
 
                         {% empty %}
@@ -256,11 +278,13 @@
 
 <!-- SIDEBAR SCRIPT -->
 <script>
+
 const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 const sidebarToggle = document.getElementById("sidebar-toggle");
 
 function toggleSidebar() {
+
     const isOpen = sidebar.classList.contains("open");
 
     if (isOpen) {
@@ -268,57 +292,90 @@ function toggleSidebar() {
     } else {
         openSidebar();
     }
+
 }
 
 function openSidebar() {
+
     sidebar.classList.add("open");
     sidebarOverlay.classList.add("active");
+
     sidebarToggle.setAttribute("aria-expanded", "true");
+
     document.body.style.overflow = "hidden";
+
 }
 
 function closeSidebar() {
+
     sidebar.classList.remove("open");
     sidebarOverlay.classList.remove("active");
+
     sidebarToggle.setAttribute("aria-expanded", "false");
+
     document.body.style.overflow = "";
+
 }
 
 // Close sidebar when pressing Escape
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeSidebar();
     }
+
 });
 
 // Close sidebar after selecting a navigation link on mobile
 document.querySelectorAll(".sidebar nav a, .sidebar-bottom a").forEach(link => {
+
     link.addEventListener("click", closeSidebar);
+
 });
+
 </script>
 
 
-<!-- ATTENDANCE CHECK-IN SCRIPT -->
+<!-- ATTENDANCE CHECK-IN AND CHECK-OUT SCRIPT -->
 <script>
-document.querySelectorAll(".check-in-btn").forEach(button => {
+
+document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
 
     button.addEventListener("click", function() {
 
         const eventId = this.dataset.eventId;
-        const checkInButton = this;
 
+        const isCheckOut = this.classList.contains("check-out-btn");
+
+        const action = isCheckOut ? "Check Out" : "Check In";
+
+        const endpoint = isCheckOut
+            ? "{% url 'student_check_out' %}"
+            : "{% url 'student_check_in' %}";
+
+        const currentButton = this;
+
+
+        // Check GPS support
         if (!navigator.geolocation) {
+
             alert("Your browser does not support GPS location.");
             return;
+
         }
 
-        if (!confirm("Allow Event Connect to access your current location for attendance?")) {
+
+        // Ask permission
+        if (!confirm(`Allow Event Connect to access your location for ${action}?`)) {
             return;
         }
 
-        checkInButton.disabled = true;
-        checkInButton.textContent = "Checking location...";
 
+        currentButton.disabled = true;
+        currentButton.textContent = "Getting location...";
+
+
+        // Get current location
         navigator.geolocation.getCurrentPosition(
 
             function(position) {
@@ -329,12 +386,18 @@ document.querySelectorAll(".check-in-btn").forEach(button => {
                 formData.append("latitude", position.coords.latitude);
                 formData.append("longitude", position.coords.longitude);
 
-                fetch("{% url 'student_check_in' %}", {
+
+                // Send attendance request
+                fetch(endpoint, {
+
                     method: "POST",
+
                     headers: {
                         "X-CSRFToken": "{{ csrf_token }}"
                     },
+
                     body: formData
+
                 })
 
                 .then(response => response.json())
@@ -344,10 +407,14 @@ document.querySelectorAll(".check-in-btn").forEach(button => {
                     alert(data.message);
 
                     if (data.success) {
+
                         location.reload();
+
                     } else {
-                        checkInButton.disabled = false;
-                        checkInButton.textContent = "Check In";
+
+                        currentButton.disabled = false;
+                        currentButton.textContent = action;
+
                     }
 
                 })
@@ -358,21 +425,26 @@ document.querySelectorAll(".check-in-btn").forEach(button => {
 
                     alert("Something went wrong. Please try again.");
 
-                    checkInButton.disabled = false;
-                    checkInButton.textContent = "Check In";
+                    currentButton.disabled = false;
+                    currentButton.textContent = action;
 
                 });
 
             },
 
+
+            // GPS error
             function(error) {
 
-                alert("Unable to detect your location. Please allow location access and try again.");
+                alert(
+                    "Unable to detect your location. Please allow GPS access and try again."
+                );
 
-                checkInButton.disabled = false;
-                checkInButton.textContent = "Check In";
+                currentButton.disabled = false;
+                currentButton.textContent = action;
 
             },
+
 
             {
                 enableHighAccuracy: true,
@@ -385,7 +457,175 @@ document.querySelectorAll(".check-in-btn").forEach(button => {
     });
 
 });
+
 </script>
+
+
+<script>
+
+// Store active GPS monitoring sessions.
+window.eventGpsWatchers = {};
+
+const locationUpdateUrl = "{% url 'student_location_update' %}";
+const csrfToken = "{{ csrf_token }}";
+
+// Start monitoring when the student clicks the button.
+document.querySelectorAll(".start-gps-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const eventId = this.dataset.eventId;
+
+        const monitor = this.closest(".gps-monitoring");
+        const statusText = monitor.querySelector(".gps-status");
+
+        if (!navigator.geolocation) {
+            alert("Your browser does not support GPS monitoring.");
+            return;
+        }
+
+        if (window.eventGpsWatchers[eventId] !== undefined) {
+            return;
+        }
+
+        const consent = confirm(
+            "Allow Event Connect to continuously monitor your location " +
+            "while you are checked in to this event?"
+        );
+
+        if (!consent) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Starting GPS...";
+
+        statusText.textContent = "Waiting for GPS location...";
+
+        const watchId = navigator.geolocation.watchPosition(
+
+            function(position) {
+
+                const formData = new FormData();
+
+                formData.append("event_id", eventId);
+                formData.append("latitude", position.coords.latitude);
+                formData.append("longitude", position.coords.longitude);
+
+                fetch(locationUpdateUrl, {
+
+                    method: "POST",
+
+                    headers: {
+                        "X-CSRFToken": csrfToken
+                    },
+
+                    body: formData
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    if (!data.success) {
+
+                        statusText.textContent = data.message;
+
+                        if (
+                            data.message.includes("not active") ||
+                            data.message.includes("not currently active")
+                        ) {
+                            navigator.geolocation.clearWatch(watchId);
+                            delete window.eventGpsWatchers[eventId];
+
+                            button.disabled = true;
+                            button.textContent = "Monitoring Ended";
+                        }
+
+                        return;
+                    }
+
+                    if (data.outside_radius) {
+
+                        statusText.textContent =
+                            "WARNING: You are outside the event area! " +
+                            "Attendance remains " + data.attendance_status + ".";
+
+                    } else {
+
+                        statusText.textContent =
+                            "GPS Active: You are inside the event area.";
+
+                    }
+
+                    button.textContent = "GPS Monitoring Active";
+
+                })
+
+                .catch(error => {
+
+                    console.error("GPS update error:", error);
+
+                    statusText.textContent =
+                        "Unable to send GPS update. Retrying on next location update.";
+
+                });
+
+            },
+
+            function(error) {
+
+                console.error("GPS monitoring error:", error);
+
+                statusText.textContent =
+                    "Unable to access GPS. Please check your location permission.";
+
+                navigator.geolocation.clearWatch(watchId);
+                delete window.eventGpsWatchers[eventId];
+
+                button.disabled = false;
+                button.textContent = "Start GPS Monitoring";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                maximumAge: 5000,
+                timeout: 15000
+            }
+
+        );
+
+        window.eventGpsWatchers[eventId] = watchId;
+
+    });
+
+});
+
+
+// Stop monitoring immediately when the student checks out.
+document.querySelectorAll(".check-out-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const eventId = this.dataset.eventId;
+        const watchId = window.eventGpsWatchers[eventId];
+
+        if (watchId !== undefined) {
+
+            navigator.geolocation.clearWatch(watchId);
+
+            delete window.eventGpsWatchers[eventId];
+
+        }
+
+    });
+
+});
+
+</script>
+
 
 </body>
 </html>

@@ -63,13 +63,12 @@
 
     </aside>
 
-     <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <!-- HEADER -->
         <header class="topbar">
 
-            <!-- HAMBURGER BUTTON -->
             <button type="button" id="sidebar-toggle"
                     onclick="toggleSidebar()"
                     aria-label="Open navigation menu"
@@ -78,8 +77,8 @@
             </button>
 
             <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back, Administrator!</p>
+                <h2>Add New Event</h2>
+                <p>Create a new school event.</p>
             </div>
 
             <div class="admin-profile">
@@ -91,17 +90,6 @@
             </div>
 
         </header>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h2>Add New Event</h2>
-                <p>Create a new school event.</p>
-            </div>
-        </header>
-
 
         <!-- EVENT FORM -->
         <section class="events-content">
@@ -121,6 +109,7 @@
                         </div>
                     {% endif %}
 
+                    <!-- EVENT NAME -->
                     <div class="form-group">
                         <label for="{{ form.event_name.id_for_label }}">
                             Event Name
@@ -128,6 +117,7 @@
                         {{ form.event_name }}
                     </div>
 
+                    <!-- DESCRIPTION -->
                     <div class="form-group">
                         <label for="{{ form.description.id_for_label }}">
                             Description
@@ -135,6 +125,27 @@
                         {{ form.description }}
                     </div>
 
+                    <!-- EVENT AUDIENCE -->
+                    <h3>Event Audience</h3>
+
+                    <div class="form-group">
+                        <label for="{{ form.event_audience.id_for_label }}">
+                            Who can attend this event?
+                        </label>
+                        {{ form.event_audience }}
+                        {{ form.event_audience.errors }}
+                    </div>
+
+                    <!-- DEPARTMENT SELECTION -->
+                    <div class="form-group" id="department-field-group">
+                        <label for="{{ form.department.id_for_label }}">
+                            Select Department
+                        </label>
+                        {{ form.department }}
+                        {{ form.department.errors }}
+                    </div>
+
+                    <!-- EVENT SCHEDULE -->
                     <div class="form-row">
 
                         <div class="form-group">
@@ -160,6 +171,7 @@
 
                     </div>
 
+                    <!-- VENUE -->
                     <div class="form-group">
                         <label for="{{ form.venue.id_for_label }}">
                             Venue
@@ -167,11 +179,12 @@
                         {{ form.venue }}
                     </div>
 
-
-   
+                    <!-- GPS LOCATION -->
                     <h3>GPS Attendance Location</h3>
+
                     <p class="form-note">
-                        Detect your current location to automatically fill in the GPS coordinates of the event venue.
+                        Detect your current location to automatically fill
+                        in the GPS coordinates of the event venue.
                     </p>
 
                     <div class="form-row">
@@ -207,10 +220,7 @@
                         <p id="location-message" class="form-note"></p>
                     </div>
 
-
-                    </div>
-
-
+                    <!-- EVENT STATUS -->
                     <div class="form-group">
                         <label for="{{ form.status.id_for_label }}">
                             Event Status
@@ -218,7 +228,7 @@
                         {{ form.status }}
                     </div>
 
-
+                    <!-- FORM ACTIONS -->
                     <div class="form-actions">
 
                         <a href="{% url 'events' %}" class="cancel-btn">
@@ -241,7 +251,31 @@
 
 </div>
 
+<!-- EVENT AUDIENCE JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const audienceSelect = document.getElementById("event_audience");
+    const departmentGroup = document.getElementById("department-field-group");
+
+    function toggleDepartment() {
+        if (audienceSelect.value === "department") {
+            departmentGroup.style.display = "block";
+        } else {
+            departmentGroup.style.display = "none";
+        }
+    }
+
+    // Run when the page loads
+    toggleDepartment();
+
+    // Run whenever the audience selection changes
+    audienceSelect.addEventListener("change", toggleDepartment);
+
+});
+</script>
+
+<!-- GPS LOCATION JAVASCRIPT -->
 <script>
 document.getElementById("detect-location-btn").addEventListener("click", function () {
 
@@ -267,7 +301,8 @@ document.getElementById("detect-location-btn").addEventListener("click", functio
         },
 
         function (error) {
-            message.textContent = "Unable to detect location. Please allow location access or enter coordinates manually.";
+            message.textContent =
+                "Unable to detect location. Please allow location access or enter coordinates manually.";
         },
 
         {
@@ -280,9 +315,6 @@ document.getElementById("detect-location-btn").addEventListener("click", functio
 
 });
 </script>
-</body>
-</html>
-
 
 </body>
 </html>
