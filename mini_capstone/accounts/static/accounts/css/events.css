@@ -1,4 +1,8 @@
 
+/* =================================
+   EVENTS PAGE
+================================= */
+
 .events-content {
     display: flex;
     flex-direction: column;
@@ -35,18 +39,21 @@
     border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.2s ease;
+    white-space: nowrap;
 }
 
 .add-event-btn:hover {
     background: #4435ad;
 }
 
-/* EVENT SUMMARY CARDS */
+/* =================================
+   EVENT SUMMARY CARDS
+================================= */
 
 .event-summary {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -69,11 +76,14 @@
     font-size: 27px;
 }
 
-/* SEARCH AND FILTER */
+/* =================================
+   SEARCH AND FILTER
+================================= */
 
 .event-controls {
     display: flex;
     gap: 12px;
+    width: 100%;
 }
 
 .event-controls input,
@@ -84,10 +94,12 @@
     background: white;
     font-size: 13px;
     outline: none;
+    font-family: Arial, sans-serif;
 }
 
 .event-controls input {
     flex: 1;
+    min-width: 0;
 }
 
 .event-controls input:focus,
@@ -95,7 +107,9 @@
     border-color: #5545c7;
 }
 
-/* EVENTS TABLE */
+/* =================================
+   EVENTS TABLE
+================================= */
 
 .events-table-container {
     background: white;
@@ -118,6 +132,7 @@
     font-size: 12px;
     font-weight: 600;
     padding: 15px;
+    white-space: nowrap;
 }
 
 .events-table td {
@@ -133,34 +148,14 @@
 
 /* EMPTY TABLE MESSAGE */
 
-.empty-message {
+.events-table .empty-message {
     text-align: center;
-    padding: 35px 15px !important;
-    color: #88889a !important;
+    padding: 35px 15px;
+    color: #88889a;
 }
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 768px) {
-
-    .events-heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .event-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .event-controls {
-        flex-direction: column;
-    }
-
-}
-
 
 /* =================================
-   ADD EVENT FORM
+   ADD / EDIT EVENT FORM
 ================================= */
 
 .event-form-container {
@@ -189,29 +184,32 @@
     margin-bottom: 10px;
 }
 
-.form-note {
+.event-form-container .form-note {
     color: #88889a;
     font-size: 12px;
     margin-bottom: 18px;
 }
 
-.form-group {
+/* FORM GROUPS */
+
+.event-form-container .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-bottom: 20px;
     flex: 1;
+    min-width: 0;
 }
 
-.form-group label {
+.event-form-container .form-group label {
     color: #44445b;
     font-size: 13px;
     font-weight: 600;
 }
 
-.form-group input,
-.form-group textarea,
-.form-group select {
+.event-form-container .form-group input,
+.event-form-container .form-group textarea,
+.event-form-container .form-group select {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #e3e3ed;
@@ -220,52 +218,73 @@
     font-family: Arial, sans-serif;
     outline: none;
     background: white;
+    color: #44445b;
 }
 
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
+.event-form-container .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.event-form-container .form-group input:focus,
+.event-form-container .form-group textarea:focus,
+.event-form-container .form-group select:focus {
     border-color: #5545c7;
 }
 
-.form-row {
+/* FORM ROW */
+
+.event-form-container .form-row {
     display: flex;
     gap: 18px;
 }
 
-.form-actions {
+/* FORM ACTIONS */
+
+.event-form-container .form-actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
     margin-top: 25px;
 }
 
-.save-event-btn,
-.cancel-btn {
+.event-form-container .save-event-btn,
+.event-form-container .cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 12px 20px;
     border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
+    transition: background 0.2s ease;
 }
 
-.save-event-btn {
+.event-form-container .save-event-btn {
     background: #5545c7;
     color: white;
     border: none;
 }
 
-.save-event-btn:hover {
+.event-form-container .save-event-btn:hover {
     background: #4435ad;
 }
 
-.cancel-btn {
+.event-form-container .cancel-btn {
     background: #f1f1f5;
     color: #66677c;
+    border: none;
 }
 
-.form-error {
+.event-form-container .cancel-btn:hover {
+    background: #e5e5ed;
+}
+
+/* FORM ERROR */
+
+.event-form-container .form-error {
     background: #fff0f0;
     color: #c0392b;
     padding: 12px;
@@ -274,25 +293,13 @@
     font-size: 13px;
 }
 
-/* RESPONSIVE FORM */
+/* =================================
+   EVENT ACTION BUTTONS
+================================= */
 
-@media (max-width: 768px) {
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .event-form-container {
-        padding: 20px;
-    }
-}
-
-
-/* EVENT ACTION BUTTONS */
-
-.view-btn,
-.edit-btn,
-.delete-btn {
+.events-table .view-btn,
+.events-table .edit-btn,
+.events-table .delete-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -308,35 +315,108 @@
     white-space: nowrap;
 }
 
-/* VIEW - SOFT BLUE */
-.view-btn {
+/* VIEW BUTTON */
+
+.events-table .view-btn {
     background: #E8F0FF;
     color: #4169C1;
 }
 
-.view-btn:hover {
+.events-table .view-btn:hover {
     background: #4169C1;
     color: white;
 }
 
-/* EDIT - PURPLE */
-.edit-btn {
+/* EDIT BUTTON */
+
+.events-table .edit-btn {
     background: #EFEDFF;
     color: #5545C7;
 }
 
-.edit-btn:hover {
+.events-table .edit-btn:hover {
     background: #5545C7;
     color: white;
 }
 
-/* DELETE - SOFT RED */
-.delete-btn {
+/* DELETE BUTTON */
+
+.events-table .delete-btn {
     background: #FCE8EC;
     color: #C2415D;
 }
 
-.delete-btn:hover {
+.events-table .delete-btn:hover {
     background: #C2415D;
     color: white;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .events-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .event-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .event-controls {
+        flex-direction: column;
+    }
+
+    .event-controls input,
+    .event-controls select {
+        width: 100%;
+    }
+
+    .event-form-container {
+        padding: 20px;
+    }
+
+    .event-form-container .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .event-form-container .form-actions {
+        flex-direction: column;
+    }
+
+    .event-form-container .save-event-btn,
+    .event-form-container .cancel-btn {
+        width: 100%;
+    }
+
+    .events-table-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .events-content {
+        gap: 18px;
+    }
+
+    .summary-card {
+        padding: 18px;
+    }
+
+    .events-heading h2 {
+        font-size: 18px;
+    }
+
+    .add-event-btn {
+        width: 100%;
+    }
+
+    .event-form-container {
+        padding: 16px;
+    }
 }

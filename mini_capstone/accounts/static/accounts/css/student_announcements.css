@@ -1,27 +1,38 @@
 
+/* ==============================
+   EVENTSYS STUDENT ANNOUNCEMENTS
+   PURPLE THEME
+============================== */
+
 /* GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', Arial, sans-serif;
 }
 
 body {
-    background: #f5f6fc;
+    background: #f5f3fc;
     color: #292943;
 }
 
-/* DASHBOARD LAYOUT */
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
 .dashboard-container {
     display: flex;
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* ==============================
+   SIDEBAR
+============================== */
+
 .sidebar {
     width: 235px;
-    background: #1b3153;
+    background: #29234f;
     padding: 25px 15px;
     display: flex;
     flex-direction: column;
@@ -37,11 +48,12 @@ body {
 .logo h2 {
     color: white;
     font-size: 20px;
+    font-weight: 700;
     letter-spacing: 1px;
 }
 
 .logo p {
-    color: #c5d2e5;
+    color: #d0cbea;
     font-size: 12px;
     margin-top: 5px;
 }
@@ -57,17 +69,23 @@ body {
     display: block;
     padding: 12px 15px;
     text-decoration: none;
-    color: white;
+    color: #e7e4f5;
     border-radius: 8px;
-    font-size: 14px;
-    transition: 0.2s;
+    font-size: 13px;
+    transition: 0.2s ease;
 }
 
 .sidebar nav a:hover,
-.sidebar-bottom a:hover,
-.sidebar nav a.active {
-    background: #2d4b73;
+.sidebar-bottom a:hover {
+    background: #443b78;
     color: white;
+}
+
+.sidebar nav a.active {
+    background: #5545c7;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(85, 69, 199, 0.25);
 }
 
 .sidebar-bottom {
@@ -78,10 +96,13 @@ body {
 }
 
 .sidebar-bottom .logout {
-    color: #ff7777;
+    color: #ff9292;
 }
 
-/* SIDEBAR CONTROLS */
+/* ==============================
+   SIDEBAR CONTROLS
+============================== */
+
 .sidebar-close {
     display: none;
     border: none;
@@ -98,16 +119,21 @@ body {
 #sidebar-toggle {
     display: none;
     border: none;
-    background: #2459a6;
+    background: #5545c7;
     color: white;
     font-size: 22px;
     width: 42px;
     height: 42px;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: 0.2s ease;
+}
+
+#sidebar-toggle:hover {
+    background: #4435ae;
 }
 
 .dashboard-heading {
@@ -116,14 +142,20 @@ body {
     gap: 15px;
 }
 
-/* MAIN CONTENT */
+/* ==============================
+   MAIN CONTENT
+============================== */
+
 .main-content {
     flex: 1;
     padding: 40px 43px;
     min-width: 0;
 }
 
-/* TOPBAR */
+/* ==============================
+   TOPBAR
+============================== */
+
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -134,21 +166,27 @@ body {
 
 .topbar h2 {
     font-size: 24px;
+    font-weight: 700;
+    color: #292943;
     margin-bottom: 6px;
 }
 
 .topbar p {
     color: #888;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* STUDENT INFO */
+/* ==============================
+   STUDENT INFO
+============================== */
+
 .student-info {
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 600;
+    color: #292943;
 }
 
 .avatar {
@@ -161,51 +199,68 @@ body {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    font-weight: 600;
 }
 
-/* WELCOME SECTION */
+/* ==============================
+   WELCOME SECTION
+============================== */
+
 .welcome-section {
-    background: white;
+    background: #fff;
     padding: 25px;
-    border-radius: 12px;
+    border: 1px solid #eeeafc;
+    border-radius: 14px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.05);
 }
 
 .welcome-section h2 {
-    font-size: 21px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #292943;
     margin-bottom: 8px;
 }
 
 .welcome-section p {
     color: #888;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-/* ANNOUNCEMENTS CONTENT */
+/* ==============================
+   ANNOUNCEMENTS CONTENT
+============================== */
+
 .events-content {
     width: 100%;
 }
 
 .announcement-container {
-    background: white;
+    background: #fff;
     padding: 25px;
-    border-radius: 12px;
+    border: 1px solid #eeeafc;
+    border-radius: 14px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(85, 69, 199, 0.05);
 }
 
-/* ANNOUNCEMENT HEADING */
+/* ==============================
+   ANNOUNCEMENT HEADING
+============================== */
+
 .announcement-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    gap: 12px;
 }
 
 .announcement-heading h2 {
     font-size: 19px;
+    font-weight: 600;
+    color: #292943;
     margin-bottom: 5px;
 }
 
@@ -215,41 +270,49 @@ body {
     line-height: 1.6;
 }
 
-/* ANNOUNCEMENT LIST */
+/* ==============================
+   ANNOUNCEMENT LIST
+============================== */
+
 .announcement-list {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* ANNOUNCEMENT CARD */
+/* ==============================
+   ANNOUNCEMENT CARD
+============================== */
+
 .announcement-card {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 22px;
     background: #fff;
-    border: 1px solid #eee;
-    border-left: 5px solid #2459a6;
-    border-radius: 10px;
-    transition: 0.2s;
+    border: 1px solid #eeeaf5;
+    border-left: 4px solid #5545c7;
+    border-radius: 11px;
+    transition: 0.25s ease;
 }
 
 .announcement-card:hover {
-    border-color: #c7d5ec;
-    border-left-color: #2459a6;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    border-color: #d8d2f5;
+    border-left-color: #5545c7;
+    background: #fcfbff;
+    box-shadow: 0 4px 14px rgba(85, 69, 199, 0.07);
 }
 
 .announcement-card h3 {
     color: #292943;
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 600;
     margin-bottom: 3px;
 }
 
 .announcement-card p {
-    color: #777;
-    font-size: 14px;
+    color: #666;
+    font-size: 13px;
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
@@ -266,24 +329,27 @@ body {
 }
 
 .announcement-event small {
-    color: #2459a6;
-    font-weight: bold;
+    color: #5545c7;
+    font-weight: 600;
 }
 
 .announcement-date {
     margin-top: 5px;
     padding-top: 10px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #eeeaf5;
 }
 
-/* EMPTY STATE */
+/* ==============================
+   EMPTY STATE
+============================== */
+
 .announcement-empty {
     text-align: center;
     padding: 45px 15px;
     color: #888;
-    background: #fafbfe;
-    border: 1px dashed #d5ddeb;
-    border-radius: 10px;
+    background: #faf9ff;
+    border: 1px dashed #d8d2ee;
+    border-radius: 11px;
 }
 
 .empty-icon {
@@ -292,7 +358,9 @@ body {
 }
 
 .announcement-empty h3 {
-    color: #444;
+    color: #292943;
+    font-size: 17px;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
@@ -301,14 +369,22 @@ body {
     line-height: 1.6;
 }
 
-/* TABLET */
+/* ==============================
+   TABLET
+============================== */
+
 @media (max-width: 900px) {
+
     .main-content {
         padding: 25px;
     }
+
 }
 
-/* MOBILE SIDEBAR */
+/* ==============================
+   MOBILE SIDEBAR
+============================== */
+
 @media (max-width: 768px) {
 
     .dashboard-container {
@@ -348,7 +424,7 @@ body {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.45);
+        background: rgba(41, 35, 79, 0.45);
         z-index: 1000;
         opacity: 0;
         visibility: hidden;
@@ -378,9 +454,13 @@ body {
     .student-info span {
         display: none;
     }
+
 }
 
-/* SMALL MOBILE */
+/* ==============================
+   SMALL MOBILE
+============================== */
+
 @media (max-width: 480px) {
 
     .main-content {
@@ -417,10 +497,11 @@ body {
     }
 
     .announcement-card h3 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .announcement-card p {
         font-size: 13px;
     }
+
 }

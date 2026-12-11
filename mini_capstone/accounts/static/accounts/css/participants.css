@@ -1,8 +1,14 @@
 
-/* PARTICIPANTS PAGE */
+/* =================================
+   PARTICIPANTS PAGE
+================================= */
 
 .participants-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 30px;
+    box-sizing: border-box;
 }
 
 /* PAGE HEADING */
@@ -14,7 +20,7 @@
 .participants-heading h1 {
     font-size: 25px;
     color: #292943;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .participants-heading p {
@@ -22,16 +28,19 @@
     color: #777;
 }
 
-/* SUMMARY CARDS */
+/* =================================
+   SUMMARY CARDS
+================================= */
 
-.participants-summary {
+.participants-content .participants-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    margin-bottom: 25px;
+    margin: 20px 0 25px;
 }
 
-.summary-card {
+.participants-content .summary-card {
+    min-width: 0;
     background: #fff;
     padding: 22px;
     border-radius: 12px;
@@ -39,49 +48,59 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
-.summary-card h3 {
+.participants-content .summary-card h3 {
     font-size: 27px;
     color: #5545c7;
     margin-bottom: 7px;
 }
 
-.summary-card p {
+.participants-content .summary-card p {
     font-size: 13px;
     color: #777;
 }
 
-/* TABLE CONTAINER */
+/* =================================
+   TABLE CONTAINER
+================================= */
 
 .participants-table-container {
+    width: 100%;
+    min-width: 0;
     background: #fff;
     padding: 24px;
     border-radius: 12px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     border: 1px solid #eee;
+    box-sizing: border-box;
 }
 
-.table-heading {
+/* TABLE HEADING */
+
+.participants-table-container .table-heading {
     margin-bottom: 20px;
     padding-bottom: 15px;
     border-bottom: 1px solid #eee;
 }
 
-.table-heading h2 {
+.participants-table-container .table-heading h2 {
     font-size: 19px;
     color: #292943;
 }
 
-/* TABLE */
+/* =================================
+   PARTICIPANTS TABLE
+================================= */
 
 .table-responsive {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .participants-table {
     width: 100%;
-    border-collapse: collapse;
     min-width: 850px;
+    border-collapse: collapse;
 }
 
 .participants-table th {
@@ -99,6 +118,7 @@
     border-bottom: 1px solid #eee;
     color: #555;
     font-size: 13px;
+    white-space: nowrap;
 }
 
 .participants-table tbody tr:hover {
@@ -109,9 +129,11 @@
     border-bottom: none;
 }
 
-/* STATUS BADGES */
+/* =================================
+   STATUS BADGES
+================================= */
 
-.status {
+.participants-table .status {
     display: inline-block;
     padding: 6px 12px;
     border-radius: 20px;
@@ -120,126 +142,33 @@
     white-space: nowrap;
 }
 
-.status.approved {
+.participants-table .status.approved {
     background: #e7f7ed;
     color: #21834b;
 }
 
-.status.pending {
+.participants-table .status.pending {
     background: #fff4d9;
     color: #b7791f;
 }
 
-.status.rejected {
+.participants-table .status.rejected {
     background: #fdeaea;
     color: #d43d3d;
 }
 
 /* EMPTY TABLE */
 
-.empty-table {
+.participants-table .empty-table {
     text-align: center;
-    padding: 35px !important;
-    color: #999 !important;
+    padding: 35px;
+    color: #999;
 }
 
-/* RESPONSIVE */
+/* =================================
+   TABLET RESPONSIVE
+================================= */
 
-@media (max-width: 768px) {
-
-    .participants-content {
-        padding: 20px 15px;
-    }
-
-    .participants-summary {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .participants-table-container {
-        padding: 17px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .participants-heading h1 {
-        font-size: 21px;
-    }
-
-    .summary-card {
-        padding: 18px;
-    }
-
-    .summary-card h3 {
-        font-size: 23px;
-    }
-
-}
-
-
-/* PARTICIPANTS PAGE RESPONSIVE FIX */
-
-.participants-content {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    padding: 30px;
-    box-sizing: border-box;
-}
-
-.topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
-}
-
-.participants-heading h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.participants-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin: 20px 0;
-}
-
-.summary-card {
-    min-width: 0;
-}
-
-.participants-table-container {
-    width: 100%;
-    min-width: 0;
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.participants-table {
-    width: 100%;
-    min-width: 850px;
-    border-collapse: collapse;
-}
-
-.participants-table th,
-.participants-table td {
-    padding: 14px;
-    white-space: nowrap;
-}
-
-/* TABLET */
 @media screen and (max-width: 1024px) {
 
     .participants-content {
@@ -248,7 +177,10 @@
 
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
 @media screen and (max-width: 768px) {
 
     .participants-content {
@@ -263,62 +195,49 @@
         font-size: 13px;
     }
 
-    .participants-summary {
+    .participants-content .participants-summary {
+        grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .summary-card {
-        padding: 15px;
+    .participants-content .summary-card {
+        padding: 17px;
     }
 
     .participants-table-container {
         padding: 14px;
     }
 
-    .topbar-left {
-        gap: 10px;
-    }
-
-    .topbar-left h2 {
-        font-size: 17px;
-    }
-
-    .topbar-left p {
-        font-size: 11px;
-    }
-
 }
 
-/* SMALL MOBILE */
+/* =================================
+   SMALL MOBILE
+================================= */
+
 @media screen and (max-width: 480px) {
 
     .participants-content {
         padding: 14px 10px;
     }
 
-    .participants-summary {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .summary-card h3 {
-        font-size: 21px;
-    }
-
-    .summary-card p {
-        font-size: 11px;
-    }
-
     .participants-heading h1 {
         font-size: 19px;
     }
 
-    .participants-table-container {
-        padding: 10px;
+    .participants-content .summary-card {
+        padding: 15px;
     }
 
-    .admin-profile small {
-        font-size: 10px;
+    .participants-content .summary-card h3 {
+        font-size: 21px;
+    }
+
+    .participants-content .summary-card p {
+        font-size: 11px;
+    }
+
+    .participants-table-container {
+        padding: 10px;
     }
 
 }
