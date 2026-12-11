@@ -1,6 +1,8 @@
 
 from django.db import models
 from django.contrib.auth.models import User
+from datetime import datetime
+from django.utils import timezone
 
 
 # ==========================================
@@ -267,15 +269,51 @@ class Event(models.Model):
     def __str__(self):
         return self.event_name
 
-    @property
-    def audience(self):
-        if self.event_audience == 'school':
-            return "Whole School"
 
-        if self.department:
-            return self.department.name
 
-        return "No Department Selected"
+    def update_status(self):
+
+        if self.status == 'Cancelled':
+            return self.status
+
+        current_time = timezone.localtime()
+        current_datetime = current_time.replace(microsecond=0)
+
+        event_start = timezone.make_aware(
+            datetime.combine(self.event_date, self.start_time),
+            timezone.get_current_timezone()
+        )
+
+        event_end = timezone.make_aware(
+            datetime.combine(self.event_date, self.end_time),
+            timezone.get_current_timezone()
+        )
+
+        if current_datetime < event_start:
+            new_status = 'Upcoming'
+
+        elif current_datetime < event_end:
+            new_status = 'Ongoing'
+
+        else:
+            new_status = 'Completed'
+
+        if self.status != new_status:
+            self.status = new_status
+            self.save(update_fields=['status', 'updated_at'])
+
+        return self.status
+
+
+@property
+def audience(self):
+    if self.event_audience == 'school':
+        return "Whole School"
+
+    if self.department:
+        return self.department.name
+
+    return "No Department Selected"
 
 
 # ==========================================
@@ -392,6 +430,8 @@ class Attendance(models.Model):
         blank=True
     )
 
+
+
     check_out_latitude = models.DecimalField(
         max_digits=9,
         decimal_places=6,
@@ -405,6 +445,42 @@ class Attendance(models.Model):
         null=True,
         blank=True
     )
+
+    # ==========================================
+    # REAL-TIME GPS MONITORING
+    # ==========================================
+
+    # STUDENT'S LATEST LOCATION
+    current_latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True
+    )
+
+    current_longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True
+    )
+
+    # LOCATION MONITORING
+    last_location_update = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    # OUTSIDE EVENT RADIUS
+    is_outside_radius = models.BooleanField(default=False)
+
+    outside_radius_since = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    # TOTAL OUTSIDE-AREA INCIDENTS
+    outside_radius_count = models.PositiveIntegerField(default=0)
 
     # RECORD INFORMATION
     created_at = models.DateTimeField(auto_now_add=True)

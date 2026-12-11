@@ -2,6 +2,7 @@
 from django.urls import path
 from . import views
 
+
 urlpatterns = [
     # LOGIN AND DASHBOARDS
     path('', views.login_view, name='login'),
@@ -56,4 +57,9 @@ urlpatterns = [
 
     # STUDENT PROFILE
     path('student-profile/',views.student_profile_view,name='student_profile'),
+
+    path(
+    'student/location-update/',
+    views.student_location_update_view,
+    name='student_location_update'),
 ]

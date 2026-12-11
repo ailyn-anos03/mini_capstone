@@ -145,6 +145,22 @@
                                             Check Out
                                         </button>
 
+                                        <div class="gps-monitoring"
+                                            data-event-id="{{ event.id }}">
+
+                                            <p class="gps-status">
+                                                GPS monitoring is not active.
+                                            </p>
+
+                                            <button
+                                                type="button"
+                                                class="start-gps-btn"
+                                                data-event-id="{{ event.id }}">
+                                                Start GPS Monitoring
+                                            </button>
+
+                                        </div>
+
                                     {% endif %}
 
                                 {% else %}
@@ -443,6 +459,173 @@ document.querySelectorAll(".check-in-btn, .check-out-btn").forEach(button => {
 });
 
 </script>
+
+
+<script>
+
+// Store active GPS monitoring sessions.
+window.eventGpsWatchers = {};
+
+const locationUpdateUrl = "{% url 'student_location_update' %}";
+const csrfToken = "{{ csrf_token }}";
+
+// Start monitoring when the student clicks the button.
+document.querySelectorAll(".start-gps-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const eventId = this.dataset.eventId;
+
+        const monitor = this.closest(".gps-monitoring");
+        const statusText = monitor.querySelector(".gps-status");
+
+        if (!navigator.geolocation) {
+            alert("Your browser does not support GPS monitoring.");
+            return;
+        }
+
+        if (window.eventGpsWatchers[eventId] !== undefined) {
+            return;
+        }
+
+        const consent = confirm(
+            "Allow Event Connect to continuously monitor your location " +
+            "while you are checked in to this event?"
+        );
+
+        if (!consent) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Starting GPS...";
+
+        statusText.textContent = "Waiting for GPS location...";
+
+        const watchId = navigator.geolocation.watchPosition(
+
+            function(position) {
+
+                const formData = new FormData();
+
+                formData.append("event_id", eventId);
+                formData.append("latitude", position.coords.latitude);
+                formData.append("longitude", position.coords.longitude);
+
+                fetch(locationUpdateUrl, {
+
+                    method: "POST",
+
+                    headers: {
+                        "X-CSRFToken": csrfToken
+                    },
+
+                    body: formData
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    if (!data.success) {
+
+                        statusText.textContent = data.message;
+
+                        if (
+                            data.message.includes("not active") ||
+                            data.message.includes("not currently active")
+                        ) {
+                            navigator.geolocation.clearWatch(watchId);
+                            delete window.eventGpsWatchers[eventId];
+
+                            button.disabled = true;
+                            button.textContent = "Monitoring Ended";
+                        }
+
+                        return;
+                    }
+
+                    if (data.outside_radius) {
+
+                        statusText.textContent =
+                            "WARNING: You are outside the event area! " +
+                            "Attendance remains " + data.attendance_status + ".";
+
+                    } else {
+
+                        statusText.textContent =
+                            "GPS Active: You are inside the event area.";
+
+                    }
+
+                    button.textContent = "GPS Monitoring Active";
+
+                })
+
+                .catch(error => {
+
+                    console.error("GPS update error:", error);
+
+                    statusText.textContent =
+                        "Unable to send GPS update. Retrying on next location update.";
+
+                });
+
+            },
+
+            function(error) {
+
+                console.error("GPS monitoring error:", error);
+
+                statusText.textContent =
+                    "Unable to access GPS. Please check your location permission.";
+
+                navigator.geolocation.clearWatch(watchId);
+                delete window.eventGpsWatchers[eventId];
+
+                button.disabled = false;
+                button.textContent = "Start GPS Monitoring";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                maximumAge: 5000,
+                timeout: 15000
+            }
+
+        );
+
+        window.eventGpsWatchers[eventId] = watchId;
+
+    });
+
+});
+
+
+// Stop monitoring immediately when the student checks out.
+document.querySelectorAll(".check-out-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const eventId = this.dataset.eventId;
+        const watchId = window.eventGpsWatchers[eventId];
+
+        if (watchId !== undefined) {
+
+            navigator.geolocation.clearWatch(watchId);
+
+            delete window.eventGpsWatchers[eventId];
+
+        }
+
+    });
+
+});
+
+</script>
+
 
 </body>
 </html>

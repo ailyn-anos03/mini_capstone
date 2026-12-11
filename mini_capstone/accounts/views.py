@@ -136,6 +136,7 @@ def admin_dashboard(request):
 
 
 
+
 @login_required(login_url='login')
 def student_dashboard(request):
 
@@ -146,26 +147,30 @@ def student_dashboard(request):
 
     today = timezone.localdate()
 
-    # Get only events for the student's department and whole school
+    # GET EVENTS FOR THE STUDENT'S DEPARTMENT AND WHOLE SCHOOL
     all_events = get_student_visible_events(request.user)
 
-    # Get upcoming events
+    # AUTOMATICALLY UPDATE EVENT STATUSES
+    for event in all_events:
+        event.update_status()
+
+    # GET UPCOMING EVENTS
     upcoming_events = all_events.filter(
         status__iexact='Upcoming',
         event_date__gte=today
     ).order_by('event_date', 'start_time')
 
-    # Get ongoing events
+    # GET ONGOING EVENTS
     ongoing_events = all_events.filter(
         status__iexact='Ongoing'
     ).order_by('event_date', 'start_time')
 
-    # Get student's attendance history
+    # GET STUDENT'S ATTENDANCE HISTORY
     attendance_records = Attendance.objects.filter(
         student=request.user
     ).select_related('event').order_by('-check_in_time')
 
-    # Dashboard data
+    # DASHBOARD DATA
     context = {
         'total_events': all_events.count(),
 
@@ -188,6 +193,7 @@ def student_dashboard(request):
 
 
 
+
 @login_required
 def student_attendance_view(request):
     if request.user.is_staff:
@@ -197,19 +203,27 @@ def student_attendance_view(request):
 
     today = timezone.localdate()
 
-    # Events students can see
-    available_events = get_student_visible_events(request.user).filter(
+    # GET EVENTS FOR THE STUDENT'S DEPARTMENT AND WHOLE SCHOOL
+    visible_events = get_student_visible_events(request.user)
+
+    # AUTOMATICALLY UPDATE EVENT STATUSES
+    for event in visible_events:
+        event.update_status()
+
+    # EVENTS AVAILABLE FOR ATTENDANCE
+    available_events = visible_events.filter(
         status__in=['Upcoming', 'Ongoing'],
         event_date__gte=today
     ).order_by('event_date', 'start_time')
 
+    # GET STUDENT'S ATTENDANCE FOR EACH EVENT
     for event in available_events:
         event.student_attendance = Attendance.objects.filter(
-        student=request.user,
-        event=event
-    ).first()
+            student=request.user,
+            event=event
+        ).first()
 
-    # Attendance records of the logged-in student
+    # ATTENDANCE HISTORY
     attendance_records = Attendance.objects.filter(
         student=request.user
     ).select_related('event').order_by('-check_in_time')
@@ -224,6 +238,7 @@ def student_attendance_view(request):
         'accounts/student_attendance.html',
         context
     )
+
 
 
 
@@ -259,6 +274,38 @@ def get_validated_event_location(event, student_lat, student_lon):
         return None
 
     return distance
+
+
+def calculate_event_distance(event, student_lat, student_lon):
+    """
+    Calculate the distance from the event location in meters.
+    Does not reject students outside the attendance radius.
+    """
+
+    if event.latitude is None or event.longitude is None:
+        return None
+
+    event_lat = radians(float(event.latitude))
+    event_lon = radians(float(event.longitude))
+
+    student_lat_rad = radians(student_lat)
+    student_lon_rad = radians(student_lon)
+
+    lat_difference = student_lat_rad - event_lat
+    lon_difference = student_lon_rad - event_lon
+
+    a = (
+        sin(lat_difference / 2) ** 2
+        + cos(event_lat) * cos(student_lat_rad)
+        * sin(lon_difference / 2) ** 2
+    )
+
+    # Protect against small floating-point rounding errors.
+    a = max(0, min(1, a))
+
+    c = 2 * atan2(sqrt(a), sqrt(1 - a))
+
+    return 6371000 * c
 
 
 @login_required
@@ -309,6 +356,7 @@ def student_check_in_view(request):
         id=event_id
     )
 
+    event.update_status()
     today = timezone.localdate()
 
     if event.status != 'Ongoing' or event.event_date != today:
@@ -363,6 +411,131 @@ def student_check_in_view(request):
 
 
 @login_required
+def student_location_update_view(request):
+
+    if request.user.is_staff:
+        return JsonResponse({
+            'success': False,
+            'message': 'Students only.'
+        }, status=403)
+
+    if request.method != 'POST':
+        return JsonResponse({
+            'success': False,
+            'message': 'Invalid request method.'
+        }, status=405)
+
+    from django.utils import timezone
+    from django.views.decorators.http import require_POST
+
+    event_id = request.POST.get('event_id')
+    student_lat = request.POST.get('latitude')
+    student_lon = request.POST.get('longitude')
+
+    if not event_id or not student_lat or not student_lon:
+        return JsonResponse({
+            'success': False,
+            'message': 'Missing event or location information.'
+        }, status=400)
+
+    try:
+        student_lat = float(student_lat)
+        student_lon = float(student_lon)
+
+        if not (
+            -90 <= student_lat <= 90
+            and -180 <= student_lon <= 180
+        ):
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return JsonResponse({
+            'success': False,
+            'message': 'Invalid GPS coordinates.'
+        }, status=400)
+
+    event = get_object_or_404(
+        get_student_visible_events(request.user),
+        id=event_id
+    )
+
+    event.update_status()
+
+    today = timezone.localdate()
+
+    if event.status != 'Ongoing' or event.event_date != today:
+        return JsonResponse({
+            'success': False,
+            'message': 'This event is not currently active.'
+        }, status=400)
+
+    # Only students who have checked in and not checked out
+    # can continue GPS monitoring.
+    attendance = get_object_or_404(
+        Attendance,
+        student=request.user,
+        event=event
+    )
+
+    if attendance.check_in_time is None or attendance.check_out_time is not None:
+        return JsonResponse({
+            'success': False,
+            'message': 'GPS monitoring is not active for this attendance record.'
+        }, status=400)
+
+    distance = calculate_event_distance(
+        event,
+        student_lat,
+        student_lon
+    )
+
+    if distance is None:
+        return JsonResponse({
+            'success': False,
+            'message': 'The event has no registered GPS location.'
+        }, status=400)
+
+    outside = distance > float(event.attendance_radius)
+    now = timezone.now()
+
+    attendance.current_latitude = student_lat
+    attendance.current_longitude = student_lon
+    attendance.last_location_update = now
+
+    if outside:
+        if not attendance.is_outside_radius:
+            attendance.is_outside_radius = True
+            attendance.outside_radius_since = now
+            attendance.outside_radius_count += 1
+    else:
+        attendance.is_outside_radius = False
+        attendance.outside_radius_since = None
+
+    # Do not modify attendance.status.
+    attendance.save(update_fields=[
+        'current_latitude',
+        'current_longitude',
+        'last_location_update',
+        'is_outside_radius',
+        'outside_radius_since',
+        'outside_radius_count',
+    ])
+
+    return JsonResponse({
+        'success': True,
+        'outside_radius': outside,
+        'distance': round(distance, 2),
+        'attendance_status': attendance.status,
+        'message': (
+            'You are outside the event area.'
+            if outside else
+            'Your location is within the event area.'
+        )
+    })
+
+
+
+@login_required
 def student_check_out_view(request):
 
     if request.user.is_staff:
@@ -409,6 +582,9 @@ def student_check_out_view(request):
         get_student_visible_events(request.user),
         id=event_id
     )
+
+    # UPDATE EVENT STATUS BEFORE CHECKING ATTENDANCE
+    event.update_status()
 
     today = timezone.localdate()
 
@@ -840,8 +1016,17 @@ def settings_view(request):
 
 
 
+
 @staff_member_required(login_url='login')
 def events_view(request):
+
+    # AUTOMATICALLY UPDATE ALL EVENT STATUSES
+    all_events = Event.objects.all()
+
+    for event in all_events:
+        event.update_status()
+
+    # DISPLAY EVENTS
     events = Event.objects.all().order_by('-event_date', 'start_time')
 
     search_query = request.GET.get('search', '')
@@ -870,6 +1055,8 @@ def events_view(request):
     return render(request, 'accounts/events.html', context)
 
 
+
+
 @login_required(login_url='login')
 def events(request):
 
@@ -880,7 +1067,14 @@ def events(request):
 
     today = timezone.localdate()
 
-    all_events = get_student_visible_events(request.user).filter(
+    # AUTOMATICALLY UPDATE VISIBLE EVENT STATUSES
+    visible_events = get_student_visible_events(request.user)
+
+    for event in visible_events:
+        event.update_status()
+
+    # GET UPCOMING AND ONGOING EVENTS
+    all_events = visible_events.filter(
         Q(status='Upcoming', event_date__gte=today) |
         Q(status='Ongoing', event_date=today)
     ).order_by('event_date', 'start_time')
@@ -892,6 +1086,7 @@ def events(request):
             'events': all_events
         }
     )
+
 
 @staff_member_required(login_url='login')
 def event_detail_view(request, event_id):
@@ -930,7 +1125,10 @@ def add_event_view(request):
         if form.is_valid():
             event = form.save(commit=False)
             event.created_by = request.user
+            event.status = 'Upcoming'
             event.save()
+
+            event.update_status()
 
             messages.success(request, 'Event successfully created!')
             return redirect('events')

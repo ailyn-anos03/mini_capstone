@@ -47,7 +47,7 @@ class EventForm(forms.ModelForm):
             'latitude',
             'longitude',
             'attendance_radius',
-            'status',
+            
         ]
 
         widgets = {
