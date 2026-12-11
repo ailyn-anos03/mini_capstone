@@ -1,8 +1,8 @@
 
 /* ==========================================
    EVENTSYS - STUDENT DASHBOARD
-   MATCHING ADMIN LAYOUT
-   Minimal Glassmorphism
+   MATCHING ADMIN DASHBOARD DESIGN
+   Minimal Glassmorphism Theme
    Purple / Pink / Lavender
 ========================================== */
 
@@ -18,10 +18,10 @@
     --text: #29213A;
     --muted: #898398;
 
-    --glass: rgba(255, 255, 255, 0.82);
-    --border: rgba(70, 44, 125, 0.10);
+    --glass: rgba(255, 255, 255, 0.78);
+    --border: rgba(70, 44, 125, 0.09);
 
-    --shadow: 0 8px 30px rgba(70, 44, 125, 0.07);
+    --shadow: 0 8px 28px rgba(70, 44, 125, 0.07);
     --radius: 16px;
 }
 
@@ -38,14 +38,12 @@
 
 body {
     min-height: 100vh;
-
     background: linear-gradient(
         135deg,
         #F2EFF9 0%,
         #EAE5F5 50%,
         #F7EFF6 100%
     );
-
     color: var(--text);
     overflow-x: hidden;
 }
@@ -197,13 +195,10 @@ body {
 
 .sidebar-close {
     display: none;
-
     border: none;
     background: transparent;
-
     color: var(--primary);
     font-size: 25px;
-
     cursor: pointer;
 }
 
@@ -340,14 +335,14 @@ body {
 }
 
 /* ==========================================
-   SUMMARY CARDS
+   STATISTICS
 ========================================== */
 
 .stats-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
 }
 
 .stat-card {
@@ -416,7 +411,7 @@ body {
 .purple,
 .blue {
     background: rgba(70, 44, 125, 0.10);
-    color: var(--primary);
+    color: #462C7D;
 }
 
 .green {
@@ -439,7 +434,7 @@ body {
 ========================================== */
 
 .content-section {
-    margin-bottom: 35px;
+    margin-bottom: 25px;
 }
 
 .section-heading {
@@ -467,7 +462,7 @@ body {
     text-decoration: none;
     color: var(--secondary);
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 
     transition: 0.2s ease;
@@ -665,7 +660,6 @@ body {
 
     .sidebar {
         position: fixed;
-
         top: 0;
         left: 0;
 
@@ -696,7 +690,6 @@ body {
 
     .sidebar-close {
         display: block;
-
         margin-left: auto;
         margin-bottom: 12px;
     }
@@ -775,10 +768,6 @@ body {
     .event-card {
         gap: 12px;
     }
-
-    .registered {
-        margin-left: 60px;
-    }
 }
 
 /* ==========================================
@@ -819,7 +808,7 @@ body {
     }
 
     .section-heading h2 {
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .event-card {
@@ -837,10 +826,6 @@ body {
 
     .event-details p {
         font-size: 12px;
-    }
-
-    .registered {
-        margin-left: 0;
     }
 
     .empty-state {

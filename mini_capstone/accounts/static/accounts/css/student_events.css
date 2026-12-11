@@ -1,33 +1,102 @@
 
-/* GENERAL */
+/* ==========================================
+   EVENTSYS - STUDENT EVENTS
+   Minimal Glassmorphism Design
+   Purple / Pink / Lavender
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   ROOT VARIABLES
+============================== */
+
+:root {
+    --primary: #462C7D;
+    --secondary: #D552A3;
+    --accent: #831C91;
+    --pink: #FF70BF;
+
+    --background: #F2EFF9;
+    --text: #29213A;
+    --muted: #898398;
+
+    --glass: rgba(255, 255, 255, 0.82);
+    --border: rgba(70, 44, 125, 0.10);
+
+    --shadow: 0 8px 30px rgba(70, 44, 125, 0.07);
+}
+
+/* ==============================
+   GENERAL
+============================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f5f6fc;
-    color: #292943;
-}
-
-/* DASHBOARD LAYOUT */
-.dashboard-container {
-    display: flex;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #F2EFF9 0%,
+        #EAE5F5 50%,
+        #F7EFF6 100%
+    );
+    color: var(--text);
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
 .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
     width: 235px;
-    background: #1b3153;
+    height: 100vh;
+    height: 100dvh;
+
     padding: 25px 15px;
+
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    color: white;
+
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 5px 0 25px rgba(70, 44, 125, 0.05);
+
+    color: var(--text);
+    z-index: 100;
 }
+
+/* LOGO */
 
 .logo {
     text-align: center;
@@ -35,16 +104,19 @@ body {
 }
 
 .logo h2 {
-    color: white;
-    font-size: 20px;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .logo p {
-    color: #c5d2e5;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
     margin-top: 5px;
 }
+
+/* SIDEBAR NAVIGATION */
 
 .sidebar nav {
     display: flex;
@@ -56,19 +128,41 @@ body {
 .sidebar-bottom a {
     display: block;
     padding: 12px 15px;
+
     text-decoration: none;
-    color: white;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: 0.2s;
+    color: var(--muted);
+
+    border-radius: 9px;
+    border-left: 3px solid transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
 }
 
 .sidebar nav a:hover,
-.sidebar-bottom a:hover,
-.sidebar nav a.active {
-    background: #2d4b73;
-    color: white;
+.sidebar-bottom a:hover {
+    background: rgba(70, 44, 125, 0.07);
+    color: var(--primary);
+    transform: translateX(3px);
 }
+
+/* ACTIVE LINK */
+
+.sidebar nav a.active {
+    background: linear-gradient(
+        110deg,
+        rgba(70, 44, 125, 0.12),
+        rgba(213, 82, 163, 0.08)
+    );
+
+    color: var(--primary);
+    font-weight: 600;
+    border-left: 3px solid var(--secondary);
+}
+
+/* SIDEBAR BOTTOM */
 
 .sidebar-bottom {
     margin-top: auto;
@@ -78,16 +172,24 @@ body {
 }
 
 .sidebar-bottom .logout {
-    color: #ff7777;
+    color: #D65A78;
 }
 
-/* SIDEBAR CONTROLS */
+.sidebar-bottom .logout:hover {
+    background: rgba(214, 90, 120, 0.09);
+    color: #C43D62;
+}
+
+/* ==============================
+   SIDEBAR CONTROLS
+============================== */
+
 .sidebar-close {
     display: none;
     border: none;
     background: transparent;
-    color: white;
-    font-size: 26px;
+    color: var(--primary);
+    font-size: 28px;
     cursor: pointer;
 }
 
@@ -97,17 +199,29 @@ body {
 
 #sidebar-toggle {
     display: none;
-    border: none;
-    background: #2459a6;
-    color: white;
-    font-size: 22px;
+
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--primary);
+
+    font-size: 21px;
     width: 42px;
     height: 42px;
-    border-radius: 8px;
+
+    border-radius: 10px;
     cursor: pointer;
+
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+#sidebar-toggle:hover {
+    background: var(--primary);
+    color: white;
 }
 
 .dashboard-heading {
@@ -116,78 +230,130 @@ body {
     gap: 15px;
 }
 
-/* MAIN CONTENT */
+/* ==============================
+   MAIN CONTENT
+============================== */
+
 .main-content {
     flex: 1;
-    padding: 40px 43px;
+    width: calc(100% - 235px);
+    margin-left: 235px;
+
+    padding: 30px;
     min-width: 0;
 }
+
+/* ==============================
+   TOPBAR
+============================== */
 
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     margin-bottom: 30px;
     gap: 15px;
 }
 
 .topbar h2 {
     font-size: 24px;
-    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
 }
 
 .topbar p {
-    color: #888;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
 }
+
+/* ==============================
+   STUDENT INFO
+============================== */
 
 .student-info {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
-    font-weight: bold;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
 }
 
 .avatar {
-    width: 38px;
-    height: 38px;
-    background: #5545c7;
-    color: white;
+    width: 42px;
+    height: 42px;
+
+    background: linear-gradient(
+        135deg,
+        #E8DDF7,
+        #F7DCEC
+    );
+
+    color: var(--primary);
+    border: 2px solid white;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(70, 44, 125, 0.10);
 }
 
-/* WELCOME SECTION */
+/* ==============================
+   WELCOME SECTION
+============================== */
+
 .welcome-section {
-    background: white;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     padding: 25px;
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow);
 }
 
 .welcome-section h2 {
     font-size: 21px;
+    font-weight: 700;
+    color: var(--primary);
     margin-bottom: 8px;
 }
 
 .welcome-section p {
-    color: #888;
-    font-size: 14px;
-    line-height: 1.6;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-/* CONTENT SECTION */
+/* ==============================
+   CONTENT SECTION
+============================== */
+
 .content-section {
-    background: white;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     padding: 25px;
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
     margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow);
 }
+
+/* SECTION HEADING */
 
 .section-heading {
     margin-bottom: 20px;
@@ -195,61 +361,96 @@ body {
 
 .section-heading h2 {
     font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
     margin-bottom: 5px;
 }
 
 .section-heading p {
-    color: #888;
+    color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
-/* EVENT LIST */
+/* ==============================
+   EVENT LIST
+============================== */
+
 .event-list {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* EVENT CARD */
+/* ==============================
+   EVENT CARD
+============================== */
+
 .event-card {
     display: flex;
     align-items: center;
     gap: 20px;
+
     padding: 20px;
-    border: 1px solid #eee;
-    border-radius: 10px;
-    transition: 0.2s;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    transition: all 0.25s ease;
 }
 
 .event-card:hover {
-    border-color: #c7d5ec;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    background: #FFFFFF;
+    border-color: rgba(213, 82, 163, 0.35);
+
+    box-shadow: 0 8px 22px rgba(70, 44, 125, 0.08);
+    transform: translateY(-2px);
 }
 
-/* EVENT DATE */
+/* ==============================
+   EVENT DATE
+============================== */
+
 .event-date {
     width: 65px;
     height: 70px;
-    border-radius: 10px;
-    background: #eaf1ff;
-    color: #326bc0;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #E8DDF7,
+        #F7DCEC
+    );
+
+    color: var(--primary);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     flex-shrink: 0;
+    border: 1px solid rgba(70, 44, 125, 0.08);
 }
 
 .event-date strong {
     font-size: 25px;
+    font-weight: 700;
 }
 
 .event-date span {
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-/* EVENT DETAILS */
+/* ==============================
+   EVENT DETAILS
+============================== */
+
 .event-details {
     flex: 1;
     min-width: 0;
@@ -257,61 +458,74 @@ body {
 
 .event-details h3 {
     font-size: 16px;
+    font-weight: 600;
     margin-bottom: 10px;
-    color: #292943;
+    color: var(--primary);
+    overflow-wrap: anywhere;
 }
 
 .event-details p {
-    color: #888;
+    color: var(--muted);
     font-size: 13px;
     margin-top: 6px;
+    line-height: 1.7;
 }
 
 .detail-icon {
     margin-right: 5px;
+    color: var(--secondary);
 }
 
-/* EVENT STATUS */
+/* ==============================
+   EVENT STATUS
+============================== */
+
 .event-status {
     flex-shrink: 0;
 }
 
 .status {
     display: inline-block;
+
     padding: 7px 13px;
     border-radius: 20px;
-    background: #eeeaff;
-    color: #5545c7;
+
+    background: rgba(70, 44, 125, 0.10);
+    color: var(--primary);
+
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .status.upcoming {
-    background: #fff3dc;
-    color: #c88716;
+    background: #FFF2DC;
+    color: #B77A17;
 }
 
 .status.ongoing {
-    background: #e5f8ec;
-    color: #249653;
+    background: #E4F6EB;
+    color: #25864B;
 }
 
 .status.completed {
-    background: #eee;
-    color: #777;
+    background: #ECEAF0;
+    color: #77717F;
 }
 
 .status.cancelled {
-    background: #ffe8e8;
-    color: #d34b4b;
+    background: #FCE8EC;
+    color: #C84765;
 }
 
-/* EMPTY STATE */
+/* ==============================
+   EMPTY STATE
+============================== */
+
 .empty-state {
     text-align: center;
     padding: 45px 15px;
-    color: #888;
+    color: var(--muted);
 }
 
 .empty-icon {
@@ -320,23 +534,34 @@ body {
 }
 
 .empty-state h3 {
-    color: #444;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 .empty-state p {
+    color: var(--muted);
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
-/* TABLET */
+/* ==============================
+   TABLET
+============================== */
+
 @media (max-width: 900px) {
+
     .main-content {
         padding: 25px;
     }
+
 }
 
-/* MOBILE SIDEBAR */
+/* ==============================
+   MOBILE SIDEBAR
+============================== */
+
 @media (max-width: 768px) {
 
     .dashboard-container {
@@ -348,22 +573,30 @@ body {
         position: fixed;
         top: 0;
         left: 0;
+
         width: 260px;
         max-width: 85%;
         height: 100vh;
         height: 100dvh;
-        z-index: 1001;
+
+        z-index: 1002;
         padding: 25px 20px;
+
         overflow-y: auto;
+
         transform: translateX(-100%);
         visibility: hidden;
-        transition: transform 0.3s ease, visibility 0.3s ease;
+
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .sidebar.open {
         transform: translateX(0);
         visibility: visible;
-        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+
+        box-shadow: 5px 0 25px rgba(70, 44, 125, 0.18);
     }
 
     .sidebar-close {
@@ -376,11 +609,16 @@ body {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        z-index: 1000;
+
+        background: rgba(41, 33, 58, 0.40);
+
+        z-index: 1001;
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .sidebar-overlay.active {
@@ -394,6 +632,7 @@ body {
 
     .main-content {
         width: 100%;
+        margin-left: 0;
         padding: 25px;
     }
 
@@ -406,9 +645,13 @@ body {
     .student-info span {
         display: none;
     }
+
 }
 
-/* SMALL MOBILE */
+/* ==============================
+   SMALL MOBILE
+============================== */
+
 @media (max-width: 480px) {
 
     .main-content {
@@ -459,4 +702,5 @@ body {
         width: 100%;
         padding-left: 67px;
     }
+
 }
